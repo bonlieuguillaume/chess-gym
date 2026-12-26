@@ -29,7 +29,7 @@ def main(pgn, runs_path):
             count += 1
             b = node.board()
             name = f"{b.fullmove_number}{'.' if b.turn else '...'}{b.san(ch.move)}"
-            now_bad = bad or bool(BAD & ch.nags)
+            now_bad = bad or (b.turn and bool(BAD & ch.nags))
             if b.turn and not now_bad:
                 replies.setdefault(b.epd(), set()).add(b.san(ch.move))
             spans = seen.get(ch.board().board_fen())

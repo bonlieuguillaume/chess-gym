@@ -1,0 +1,53 @@
+[Event "Écossaise 4... Dh4"]
+[Site "https://www.youtube.com/watch?v=vijqNevs19A"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4
+{ [t=142] La variante Steinitz : la dame attaque e4. Dangereuse si on ne la connaît pas. } 5. Nc3
+{ [t=219] On défend e4 en se développant, sans s'accrocher au pion à tout prix. } ( 5. Bd3 $2
+{ [t=165] Défend e4, mais oublie le cavalier. } 5... Nxd4
+{ [t=168] Le cavalier d4 n'était plus défendu par la dame. } ) ( 5. Nxc6 $2
+{ [t=173] Perd un pion. } 5... Qxe4+ { [t=177] Échec intermédiaire. } 6. Qe2 Qxe2+ 7. Bxe2 bxc6
+{ [t=185] Les noirs ont un pion de plus en finale. } ) 5... Bb4
+{ [t=226] Cloue le cavalier et attaque e4 une deuxième fois. } ( 5... Bc5
+{ [t=236] Attaque d4 et menace un mat en f2. } 6. Be3
+{ [t=255] Défend tout, et menace Cf5 qui attaquerait la dame et découvrirait le fou c5. } ( 6. Nf5
+$4 { [t=245] Oublie la menace. } 6... Qxf2# { [t=247] Mat. } ) 6... Nge7 { [t=278] Empêche Cf5. }
+7. Nf3 { [t=290] Attaque la dame et découvre l'attaque sur le fou c5. } 7... Qh5
+{ [t=293] Défend le fou. } 8. g4 { [t=305] Dévie la dame, qui ne peut plus défendre c5. } 8... Qxg4
+9. Bxc5 { [t=321] Une pièce de plus. } ) 6. Be2
+{ [t=472] On laisse le pion e4 : on aura le roque, l'avance de développement et la dame noire exposée. }
+( 6. Nb5 $6 { [t=357] Trop tôt : le fou recule en défendant c7. } 6... Ba5 7. Bd3 a6 8. Na3 b5
+{ [t=385] Le cavalier a3 est mal placé. } ) 6... Qxe4
+{ [t=541] La suite la plus fréquente : les noirs prennent le pion. } ( 6... Nf6 7. O-O
+{ [t=492] On roque et on laisse encore le pion. } 7... Bxc3 8. Nf5
+{ [t=502] Coup intermédiaire qui attaque la dame. } 8... Qxe4 9. Bd3
+{ [t=506] Encore un temps gagné sur la dame. } 9... Qg4 10. f3 { [t=510] Et encore un. } 10... Qa4
+11. bxc3
+{ [t=514] On reprend enfin. Paire de fous et attaque contre un pion : très bon pour les blancs. } )
+7. Nb5 { [t=548] Maintenant c'est le bon moment : on menace c7, et la dame e4 est exposée. } 7...
+Bxc3+ { [t=752] Le mieux pour les noirs. } ( 7... Ba5 $2 { [t=553] Le fou a trop de tâches. } 8.
+Nxc7+ { [t=556] Le fou ne peut pas à la fois clouer le cavalier c3 et défendre c7. } 8... Bxc7 9.
+Nxe4 { [t=563] On gagne la dame. } ) ( 7... Qe5 $2 { [t=589] Défend c7 avec la dame. } 8. f4
+{ [t=591] On dévie la dame, et c7 tombe avec une fourchette. } ) ( 7... Qxg2 { [t=609] Gourmand. }
+8. Bf3 { [t=609] Défend la tour et attaque la dame : c7 n'est plus défendu. } ) ( 7... Kd8
+{ [t=629] Défend c7. } 8. O-O { [t=631] On met le roi à l'abri avant d'attaquer. } 8... Qg6 9. Nd5
+{ [t=641] Toutes les pièces arrivent avec des menaces. } 9... Ba5 10. Bf4 { [t=654] Vise c7. }
+10... d6 11. Bh5
+{ [t=676] Attaque la dame et l'empêche de défendre. Une idée à retenir : les sacrifices en c7 et d6 pour ouvrir le roi noir. }
+) 8. bxc3 { [t=755] On reprend du pion pour garder la menace en c7. } 8... Kd8
+{ [t=774] Forcé pour défendre c7 : les noirs ne roqueront plus. } ( 8... Qe5 $2
+{ [t=765] Encore la même faute. } 9. f4 { [t=767] La dame doit quitter la défense de c7. } ) 9. O-O
+{ [t=776] Un pion de moins, mais paire de fous, roi noir au centre et avance de développement. }
+9... Nf6 10. Re1 { [t=877] En face de la dame, pour préparer des découvertes. } 10... Re8 11. Be3
+{ [t=885] Le fou vise c5, d'où il empêchera les noirs de finir leur développement. Autre idée : c4-c5. }
+11... Qd5 { [t=976] Propose l'échange des dames. } ( 11... a6 $2
+{ [t=909] Le coup qui semble logique perd. } 12. Nd6 { [t=920] Fourchette. } 12... cxd6 13. Bf3
+{ [t=925] Attaque la dame. } 13... Qe5 14. Bb6+
+{ [t=940] Échec à la découverte, et la dame tombe. } ) 12. Qc1
+{ [t=985] On évite l'échange : la dame est la meilleure attaquante, et le roi noir est faible. }
+12... Qf5 13. Qa3 { [t=1006] La dame occupe la diagonale a3-f8. Ensuite Tad1 et c4-c5. } *

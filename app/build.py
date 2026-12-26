@@ -146,9 +146,11 @@ def build():
             for info in entry.values():
                 texts.update(x["text"] for x in [info, *info.get("refutation", [])] if x["text"])
         if " w " in epd:
-            good = [pos["legal"][u][0] for u, e in pos["book"].items() if any(not i["bad"] for i in e.values())]
-            if len(good) > 1:
-                warnings.append(f"plusieurs réponses blanches acceptées ({', '.join(good)}) dans {epd}")
+            # Deux ouvertures peuvent donner chacune leur coup (Petrov, Caro-Kann) ; un même fichier, non.
+            for c, chapter in enumerate(chapters):
+                good = [pos["legal"][u][0] for u, e in pos["book"].items() if c in e and not e[c]["bad"]]
+                if len(good) > 1:
+                    warnings.append(f"{chapter['name']} : plusieurs réponses blanches ({', '.join(good)}) dans {epd}")
 
     choices = read_choices()
     texts.update(cell for b in choices for row in b["rows"] for cell in row if cell)

@@ -1,0 +1,54 @@
+[Event "Petrov 3. Cc3 (vers l'Écossaise)"]
+[Site "https://www.youtube.com/watch?v=3wnX1K62FJU"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nc3
+{ [t=104] L'idée : revenir vers l'Écossaise qu'on connaît déjà. L'autre choix est 3. Cxe5 : voir l'autre fichier sur la Petrov. }
+3... Nc6 { [t=119] Le coup principal. } ( 3... Bb4
+{ [t=878] Un vrai joueur de Petrov peut éviter l'Écossaise ainsi. } 4. Nxe5
+{ [t=887] On prend le pion. C'est une Berlinoise inversée, avec un temps de plus. } 4... O-O 5. Be2
+{ [t=895] On bloque la colonne e avant Te8. } 5... Re8 6. Nd3
+{ [t=899] Le cavalier recule en attaquant le fou b4. } 6... Bxc3 ( 6... Nxe4 $2
+{ [t=986] Laisse le fou en prise. } 7. Nxb4
+{ [t=988] Une pièce : grâce à Fe2, il n'y a pas de découverte gênante. } ) ( 6... Bf8 $2 7. e5
+{ [t=1015] Le cavalier f6 est attaqué, et Fe2 ferme la colonne. } ) 7. dxc3
+{ [t=1028] On reprend vers l'extérieur pour ouvrir la colonne d et le fou c1. Pions doublés, mais pas graves. }
+7... Nxe4 8. O-O { [t=1042] Roi à l'abri. } 8... d5 ( 8... d6 9. Nf4
+{ [t=1049] Libère le fou et vise d5. } 9... Nd7 10. Re1 { [t=1052] On prend la colonne. } 10... h6
+) 9. f3 { [t=1127] Chasse le cavalier. } 9... Nf6 10. Bg5 { [t=1137] Cloue le cavalier. } 10... c6
+11. Qd2 { [t=1140] Relie les tours. } 11... Bf5 12. Rae1
+{ [t=1141] Une tour sur la colonne ouverte. } 12... Nbd7 13. Bd1
+{ [t=1144] Libère la colonne e tout en gardant la paire de fous. Petit avantage à long terme, sans risque. }
+) 4. d4 { [t=123] On transpose dans l'Écossaise. } 4... Bb4
+{ [t=291] Le seul coup supplémentaire à connaître. } ( 4... exd4 5. Nxd4
+{ [t=125] On est exactement dans l'Écossaise 4... Cf6 : la suite est dans ce fichier. } ) 5. Nxe5
+{ [t=309] Le mieux : on prend du cavalier. } 5... Nxe4
+{ [t=313] Suit la même logique, mais c'est risqué. } ( 5... Qe7
+{ [t=557] Plus solide : attaque le cavalier et e4. } 6. Qd3 { [t=610] Défend e4 et c3 d'un coup. }
+6... Nxe5 7. dxe5 { [t=620] On reprend. } 7... Qxe5 8. Bd2
+{ [t=622] Défend c3 et prépare le grand roque. } 8... O-O ( 8... Bxc3 9. Bxc3
+{ [t=629] Attaque la dame. } 9... Qxe4+ $6 10. Qxe4+
+{ [t=659] Après Cxe4, on joue Fxg7 : matériel égal, mais meilleurs pions et paire de fous. } ) 9.
+O-O-O { [t=667] Roques opposés, avec un plan connu : f3, g4, h4. } 9... Bxc3 10. Bxc3
+{ [t=773] Paire de fous. } 10... Qxe4 11. Qg3
+{ [t=786] Double attaque : c7 et le cavalier f6 avec g7. } 11... Qg6 12. Bd3
+{ [t=802] Encore plus fort que de prendre c7. } 12... Qh6+ ( 12... Qxg3 13. hxg3
+{ [t=808] La colonne h s'ouvre vers le roi noir, et la paire de fous domine. } ) 13. Bd2
+{ [t=830] Couvre en attaquant la dame. } 13... Qh5 14. Qxc7
+{ [t=834] On récupère le pion, avec la paire de fous. } ) 6. Qg4
+{ [t=322] Double attaque : g7 et le cavalier e4. } 6... Nxc3 7. Qxg7
+{ [t=330] Attaque la tour h8, et f7 est aussi menacé. } 7... Rf8 ( 7... Nxa2+
+{ [t=339] La découverte ne marche pas. } 8. c3
+{ [t=339] On couvre : trop de pièces noires sont attaquées. } ) 8. a3
+{ [t=369] L'astuce à retenir : on force le fou à se décider, et il ne pourra plus rester en b4. }
+8... Ba5 ( 8... Nxd4 { [t=378] Cherche les complications. } 9. axb4
+{ [t=383] On prend, et les fourchettes noires ne suffisent pas. } ) 9. Nxc6
+{ [t=478] On simplifie. } 9... dxc6 10. Qe5+
+{ [t=486] Échec double usage : on attaque aussi le fou a5. } 10... Qe7 11. Qxe7+
+{ [t=496] On échange les dames. } 11... Kxe7 12. Bd2
+{ [t=497] Le cavalier c3 est cloué, car le fou a5 est derrière lui sans défense : c'est l'utilité de a3. On gagne une pièce. }
+*

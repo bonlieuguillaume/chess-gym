@@ -124,7 +124,8 @@ const T = {
     anyNote: "L'adversaire pioche dans toutes tes ouvertures et peut jouer un coup que ton répertoire ne couvre pas encore.",
     hint: "Indice", why: "Pourquoi ce coup ?", back: "Revenir à la partie", replay: "Rejouer cette ligne", new: "Nouvelle partie", prev: "Coup précédent (flèche gauche)", fwd: "Coup suivant (flèche droite)",
     turn: "À toi de jouer.", wait: "L'adversaire joue…", wrong: m => `${m} n'est pas dans ton répertoire. Essaie encore.`, bad: m => `${m} est déconseillé. L'explication est affichée.`,
-    piece: "Indice : joue la pièce en surbrillance.", answer: m => `Le coup à jouer est ${m}.`,
+    piece: "Indice : joue la pièce en surbrillance.", pieces: "Indice : deux coups possibles, avec les pièces en surbrillance.", answer: m => `Le coup à jouer est ${m}.`, or: " ou ",
+    other: (m, o) => `${m} est un bon coup de ton répertoire, mais il se travaille dans « ${o} ». Joue celui de cette ouverture.`,
     done: "Ligne terminée sans faute.", doneF: n => `Ligne terminée, avec ${n} coup${n > 1 ? "s" : ""} raté${n > 1 ? "s" : ""} ou aidé${n > 1 ? "s" : ""}.`,
     off: m => `L'adversaire joue ${m} : ton répertoire ne couvre pas ce coup. La position est notée dans « À compléter ».`, view: "Tu regardes une position passée.",
     none: "Pas d'explication dans la source pour ce coup.", video: "Voir ce passage de la vidéo", follow: "La suite", untranslated: "",
@@ -134,7 +135,8 @@ const T = {
     anyNote: "The opponent draws from all your openings and may play a move your repertoire does not cover yet.",
     hint: "Hint", why: "Why this move?", back: "Back to the game", replay: "Replay this line", new: "New game", prev: "Previous move (left arrow)", fwd: "Next move (right arrow)",
     turn: "Your move.", wait: "The opponent is playing…", wrong: m => `${m} is not in your repertoire. Try again.`, bad: m => `${m} is not recommended. The explanation is shown.`,
-    piece: "Hint: move the highlighted piece.", answer: m => `The move to play is ${m}.`,
+    piece: "Hint: move the highlighted piece.", pieces: "Hint: two possible moves, with the highlighted pieces.", answer: m => `The move to play is ${m}.`, or: " or ",
+    other: (m, o) => `${m} is a good move from your repertoire, but it belongs to "${o}". Play the one from this opening.`,
     done: "Line completed without a mistake.", doneF: n => `Line completed, with ${n} missed or assisted move${n > 1 ? "s" : ""}.`,
     off: m => `The opponent plays ${m}: your repertoire does not cover this move. The position is saved under "To complete".`, view: "You are looking at an earlier position.",
     none: "The source gives no explanation for this move.", video: "Watch this part of the video", follow: "What follows", untranslated: "(not translated yet) ",
@@ -144,7 +146,8 @@ const T = {
     anyNote: "El rival elige entre todas tus aperturas y puede hacer una jugada que tu repertorio aún no cubre.",
     hint: "Pista", why: "¿Por qué esta jugada?", back: "Volver a la partida", replay: "Repetir esta línea", new: "Nueva partida", prev: "Jugada anterior (flecha izquierda)", fwd: "Jugada siguiente (flecha derecha)",
     turn: "Te toca jugar.", wait: "El rival está jugando…", wrong: m => `${m} no está en tu repertorio. Inténtalo de nuevo.`, bad: m => `${m} no es recomendable. Se muestra la explicación.`,
-    piece: "Pista: mueve la pieza resaltada.", answer: m => `La jugada es ${m}.`,
+    piece: "Pista: mueve la pieza resaltada.", pieces: "Pista: dos jugadas posibles, con las piezas resaltadas.", answer: m => `La jugada es ${m}.`, or: " o ",
+    other: (m, o) => `${m} es una buena jugada de tu repertorio, pero se practica en «${o}». Haz la de esta apertura.`,
     done: "Línea terminada sin errores.", doneF: n => `Línea terminada, con ${n} jugada${n > 1 ? "s" : ""} fallada${n > 1 ? "s" : ""} o con ayuda.`,
     off: m => `El rival juega ${m}: tu repertorio no cubre esta jugada. La posición queda anotada en «Por completar».`, view: "Estás viendo una posición anterior.",
     none: "La fuente no explica esta jugada.", video: "Ver esta parte del vídeo", follow: "Lo que sigue", untranslated: "(aún sin traducir) ",
@@ -249,6 +252,12 @@ function play(from, to) {
   if (!uci) return render();
   const b = book(game.epd).find(m => m.uci === uci), s = pos.legal[uci][0];
   if (b && !b.bad) { game.msg = null; game.why = null; push(uci); return next(); }
+  // Bon coup, mais d'une autre ouverture que celle qu'on travaille : signalé, sans compter de faute.
+  const other = Object.entries(pos.book[uci] || {}).find(([c, i]) => !chapterOn(+c) && !i.bad);
+  if (!b && other) {
+    game.msg = { cls: "warn", key: "other", san: s, opening: DATA.chapters[other[0]].name }; game.why = null;
+    return render();
+  }
   fault();
   game.msg = { cls: "bad", key: b ? "bad" : "wrong", san: s };
   game.why = b ? { san: s, info: b.info, white: true, number: number(game.moves.length) } : null;
@@ -256,13 +265,13 @@ function play(from, to) {
 }
 const myTurn = () => game.state === "play" && game.view === null && white(game.epd);
 function hint() {
-  const b = book(game.epd).find(m => !m.bad);
-  if (!myTurn() || !b) return;
+  const all = book(game.epd).filter(m => !m.bad);
+  if (!myTurn() || !all.length) return;
   fault(); game.hint = Math.min(2, game.hint + 1);
-  const s = DATA.positions[game.epd].legal[b.uci][0];
-  game.hintMove = b.uci; game.sel = null;
-  game.msg = { cls: "warn", key: game.hint === 1 ? "piece" : "answer", san: s };
-  game.why = game.hint === 2 ? { san: s, info: b.info, white: true, number: number(game.moves.length) } : null;
+  const sanOf = b => DATA.positions[game.epd].legal[b.uci][0];
+  game.hintMoves = all.map(b => b.uci); game.sel = null;
+  game.msg = { cls: "warn", key: game.hint === 2 ? "answer" : all.length > 1 ? "pieces" : "piece", sans: all.map(sanOf) };
+  game.why = game.hint === 2 ? all.map(b => ({ san: sanOf(b), info: b.info, white: true, number: number(game.moves.length) })) : null;
   render();
 }
 function saveGap() {
@@ -314,7 +323,7 @@ function drawBoard() {
     sq.dataset.sq = name;
     if (shown && (shown.uci.slice(0, 2) === name || shown.uci.slice(2, 4) === name)) sq.classList.add("last");
     if (game.sel === name) sq.classList.add("sel");
-    if (myTurn() && game.hint && game.hintMove.slice(0, 2) === name) sq.classList.add("hint");
+    if (myTurn() && game.hint && game.hintMoves.some(u => u.startsWith(name))) sq.classList.add("hint");
     if (dests.includes(name)) sq.classList.add("dest", ...(pcs[name] ? ["full"] : []));
     if (r === 1) sq.append(el("span", { className: "co f", textContent: "abcdefgh"[f] }));
     if (f === 0) sq.append(el("span", { className: "co r", textContent: r }));
@@ -323,9 +332,17 @@ function drawBoard() {
   }
   if (myTurn() && game.hint === 2) {
     const c = s => ["abcdefgh".indexOf(s[0]) * 10 + 5, (8 - s[1]) * 10 + 5];
-    const [x1, y1] = c(game.hintMove.slice(0, 2)), [x2, y2] = c(game.hintMove.slice(2, 4));
-    board.insertAdjacentHTML("beforeend", `<svg id="arrow" viewBox="0 0 80 80"><defs><marker id="h" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#b5480f"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b5480f" stroke-width="1.8" marker-end="url(#h)" opacity=".85"/></svg>`);
+    const lines = game.hintMoves.map(u => {
+      const [x1, y1] = c(u.slice(0, 2)), [x2, y2] = c(u.slice(2, 4));
+      return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b5480f" stroke-width="1.8" marker-end="url(#h)" opacity=".85"/>`;
+    }).join("");
+    board.insertAdjacentHTML("beforeend", `<svg id="arrow" viewBox="0 0 80 80"><defs><marker id="h" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#b5480f"/></marker></defs>${lines}</svg>`);
   }
+}
+function messageText() {
+  const L = t(), m = game.msg, text = L[m.key];
+  if (typeof text === "string") return text;
+  return text((m.sans || [m.san]).map(san).join(L.or), m.opening);
 }
 function render() {
   drawBoard();
@@ -334,7 +351,7 @@ function render() {
   if (game.view !== null) msg = L.view;
   else if (game.state === "offbook") [msg, cls] = [L.off(numbered(number(game.moves.length - 1), false, last.san)), "warn"];
   else if (game.state === "done") [msg, cls] = [game.faults ? L.doneF(game.faults) : L.done, "good"];
-  else if (game.msg) [msg, cls] = [game.msg.key === "piece" ? L.piece : L[game.msg.key](san(game.msg.san)), game.msg.cls];
+  else if (game.msg) [msg, cls] = [messageText(), game.msg.cls];
   else if (white(game.epd)) msg = L.turn;
   $("status").textContent = msg; $("status").className = cls;
   $("hint").disabled = !myTurn() || game.hint === 2;

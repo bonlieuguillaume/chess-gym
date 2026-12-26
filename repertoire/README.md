@@ -6,7 +6,7 @@ Ce fichier explique pourquoi on joue ces coups, ce qu'on a écarté, et ce qu'on
 
 - **Simple d'abord** : on préfère un plan facile à retenir au coup le plus joué, quand celui-ci demande plus de théorie.
 - **Le même plan partout** : quand la source ne répond pas à un coup, on garde le plan des lignes voisines.
-- **Une seule réponse blanche par position**, pour que l'entraînement soit sans ambiguïté.
+- **Une seule réponse blanche par position**, pour que l'entraînement soit sans ambiguïté. Deux exceptions voulues : la Petrov au 3e coup et la Caro-Kann au 2e coup.
 - Source principale : la série de Blitzstream « Répertoire d'ouverture facile pour les blancs ».
 
 ## Écossaise, 4... Fc5
@@ -23,10 +23,35 @@ Ligne de base : 1. e4 e5 2. Cf3 Cc6 3. d4 exd4 4. Cxd4 Fc5 5. Fe3 Df6 6. c3 Cge7
 | Après 6... Cge7 | 7. g3 | 7. Fc4, le coup le plus joué | Très bon aussi, mais plus compliqué : les noirs peuvent attaquer e4 et g2 par Dg6. |
 | Après 6... d6 | 7. g3 | | Choix personnel : la vidéo ne donne pas de réponse. Si les noirs jouent ensuite d5, ils ont perdu un temps. |
 
+## Écossaise, les autres réponses
+
+| Réponse noire | Fichier | L'idée |
+|---|---|---|
+| 4... Cf6 | ecossaise-4-Cf6 | 5. Cc3, les quatre cavaliers. On a écarté 5. Cxc6 suivi de e5 : très bon, mais trop compliqué pour débuter. |
+| 4... Dh4 | ecossaise-4-Dh4 | 5. Cc3 puis Fe2 : on laisse le pion e4 contre le roque et une forte avance de développement. |
+| Coups rares | ecossaise-annexes | 4... Fb4+, Df6, Cge7 et g6 : développement simple, puis on retrouve nos plans habituels. |
+| Vue d'ensemble | ecossaise-introduction | Les idées de base et les premières erreurs. |
+
+## Contre les autres défenses
+
+| Défense | On joue | On a écarté | Pourquoi |
+|---|---|---|---|
+| Petrov | 3. Cc3 ou 3. Cxe5 | | 3. Cc3 ramène souvent à l'Écossaise. 3. Cxe5 prend le pion et mène à un jeu propre à la Petrov. |
+| Petrov, 3. Cxe5 | 5. Cc3 | 5. d4, le coup le plus joué | Développement rapide plutôt qu'une théorie longue. |
+| Caro-Kann | 2. Cf3 puis 3. Cc3, ou 2. c4 | 2. d4, le coup le plus joué | Le premier est plus simple, avec un piège fréquent contre 4... Ff5. Le second est plus agressif, avec un pion isolé. |
+| Française | 3. exd5 | 3. Cc3 et 3. Cd2, les plus joués | Plans simples : colonne e et cavalier en e5. |
+| Pirc | 4. g3 | Fe3 avec Dd2, ou f4 | Même plan que dans l'Écossaise : Fg2, h3, f4, g4. |
+| Alekhine | 4. c4 puis 5. exd6 | f4 avec quatre pions | Un centre compact, avec moins de faiblesses. |
+
+**Deux coups possibles** : contre la Petrov et la Caro-Kann, on garde les deux coups blancs. Chacun a son fichier et mène à ses propres variantes.
+
 ## Pour évoluer ensuite
 
 Une fois ces lignes maîtrisées, dans l'ordre conseillé :
 
-1. **Combler les trous** : 5... Fb6 et 5... Fxd4 ne sont pas traités dans la vidéo.
-2. **7. Fc4** à la place de 7. g3 : le coup le plus joué, avec plus de théorie.
-3. **5. Cxc6** ou **5. Cb3** : pour changer de type de position dès le 5e coup.
+1. **Écossaise 4... Fc5, les trous** : 5... Fb6 et 5... Fxd4 ne sont pas traités dans la vidéo. Contre 5... Fb6, 6. Cf5 est une piste : les vidéos jouent cette idée dans des positions proches.
+2. **Sicilienne** : absente de la playlist, alors que c'est une réponse très fréquente. La vidéo de présentation annonce 2. c3.
+3. **Scandinave et Philidor** : absentes aussi.
+4. **Petrov 3. Cxe5** : la réponse principale 5... Cxc3 n'est pas traitée dans la vidéo.
+5. **7. Fc4** à la place de 7. g3 dans l'Écossaise 4... Fc5 : le coup le plus joué, avec plus de théorie.
+6. **5. Cxc6** ou **5. Cb3** dans la même ligne : pour changer de type de position dès le 5e coup.
