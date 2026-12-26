@@ -47,8 +47,13 @@ Qb6 7. Qxb6 { [t=1254] On accepte l'échange, qui double les pions b. } 7... axb
 { [t=1256] Il faut le jouer tout de suite : les noirs ne peuvent plus pousser d6 sans abîmer leurs pions. }
 ( 8. Be2 $6 { [t=1324] Trop lent. } 8... d6 { [t=1325] Les noirs se libèrent et égalisent. } ) ) 6.
 Nc3 { [t=858] Développement naturel, qui prépare le grand roque. } 6... Nf6 7. f3
-{ [t=881] Protège e4, empêche Cg4 et prépare g4. L'autre plan est 7. Fc4 suivi du petit roque et de f4 : bon aussi, mais on ne l'a pas choisi. }
-7... Be7 8. Be3
+{ [t=881] Protège e4, empêche Cg4 et prépare g4. } ( 7. Bc4
+{ [t=1097] Autre choix de la vidéo, avec le petit roque : le fou vise f7. } 7... Be7 8. Be3
+{ [t=1103] Développement. Fc4 et la dame d4 visent f7 et g7 : Cg4 devient une faute. } 8... O-O (
+8... Ng4 $4 9. Qxg7 { [t=1118] On prend le pion, et la tour h8 est attaquée. } 9... Bf6
+10. Qxf7# { [t=1121] Mat. } ) 9. h3 { [t=1133] Maintenant il faut empêcher Cg4. } 9... Re8 10. O-O
+{ [t=1151] Roi à l'abri. } 10... a6 11. a4 { [t=1157] Empêche b5, qui chasserait le fou. } 11...
+Bf8 12. f4 { [t=1168] On prend l'espace au centre. } ) 7... Be7 8. Be3
 { [t=892] Le fou soutient l'attaque sans gêner g4-g5 : en g5, il bloquerait les pions. } 8... O-O
 9. O-O-O { [t=896] Roques opposés : place à l'attaque sur le roi. } 9... Be6 10. g4
 { [t=909] Plan : h4, h5, g5 et g6 pour ouvrir des colonnes. Le fou f1 peut attendre. } *

@@ -14,9 +14,14 @@
 { [t=130] En e2, il laisse la voie libre au pion f et offre un soutien si b5-b4 chasse le cavalier c3. }
 6... e5 ( 6... c6 { [t=164] Prépare b5. } 7. O-O { [t=169] On roque. } 7... Nbd7 8. h3
 { [t=174] Le coup multifonction : pas de Cg4, une case h2 pour le roi, et g4 en réserve. } 8... e5
-9. Be3 { [t=183] La mise en place est complète. } 9... Re8 10. Qd2 { [t=239] Relie les tours. }
-10... Qc7 11. f4 { [t=252] Le coup thématique. } 11... b5 12. a3 { [t=264] Freine b4. } 12... a5
-13. g4 { [t=291] On avance avant que b4 n'arrive : Cg3 défendra e4. } 13... Nb6 14. b3
+9. Be3 { [t=183] La mise en place est complète. } ( 9. a4
+{ [t=378] Autre choix de la vidéo : on freine b5. } 9... b6 10. Be3 { [t=384] Développement. }
+10... Bb7 11. g4 { [t=386] Le plan habituel : gagner de l'espace. } 11... a6 12. Ng3
+{ [t=391] Défend e4 et contrôle h5. } 12... b5 13. g5
+{ [t=394] Chasse le cavalier, qui n'a pas la case h5. } 13... Ne8 ) 9... Re8 10. Qd2
+{ [t=239] Relie les tours. } 10... Qc7 11. f4 { [t=252] Le coup thématique. } 11... b5 12. a3
+{ [t=264] Freine b4. } 12... a5 13. g4
+{ [t=291] On avance avant que b4 n'arrive : Cg3 défendra e4. } 13... Nb6 14. b3
 { [t=309] Prend c4 au cavalier. } 14... Bb7 15. dxe5 { [t=321] On échange avant de pousser. } 15...
 dxe5 16. f5 { [t=322] Le plan : gagner de l'espace, puis g5. } 16... Rad8 17. Qe1
 { [t=342] La dame ira en h4 pour l'attaque. } ) ( 6... c5 { [t=707] Attaque d4. } 7. dxc5

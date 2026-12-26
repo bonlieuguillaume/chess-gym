@@ -58,10 +58,26 @@ Bd7 13. Rxc6 { [t=1259] On élimine le défenseur. } 13... bxc6 14. Qf3
 { [t=1295] On prend le centre. } 8... Bg7 9. Bd3
 { [t=1296] Développement simple, puis petit roque, Te1, Fg5 et Dd2. Le plan h4-h5 attaque le roi. }
 ) 7. Bc4
-{ [t=303] Le plus simple : on attaque d5. Les autres coups possibles sont 7. d4 et 7. Fb5, mais on ne les a pas choisis. }
-( 7. d4 $6 { [t=905] Jouable, mais permet une finale connue et égale. } 7... Bg4 8. Qb3 Bxf3 9.
-gxf3 e6 10. Qxb7 Nxd4 11. Bb5+ Nxb5 12. Qc6+ Ke7 13. Qxb5 Qd7 ) 7... e6
-{ [t=552] Défend le cavalier. } ( 7... Nf6 { [t=313] Le recul naturel. } 8. d4
+{ [t=303] Le plus simple : on attaque d5. La vidéo cite aussi 7. Fb5, sans le développer. } ( 7. d4
+{ [t=905] Autre choix de la vidéo : on prend le centre d'abord. Les noirs peuvent entrer dans une finale connue et égale. }
+7... Bg4 { [t=924] Entre dans la variante forcée. } ( 7... Nf6 8. Bc4
+{ [t=318] On retrouve la ligne 7. Fc4 Cf6 8. d4. } ) ( 7... g6 { [t=985] Le fou ira en g7. } 8. Bc4
+{ [t=992] Attaque le cavalier d5. } 8... Nb6 9. Bb3 { [t=994] Le fou garde sa diagonale. } 9... Bg7
+10. O-O { [t=997] On roque. } 10... O-O 11. d5
+{ [t=1002] Le plus vite possible : tant que le pion e7 est là, le pion d5 gêne beaucoup les noirs. }
+11... Na5 12. Re1 { [t=1052] Pression sur e7. } 12... Nxb3 13. axb3
+{ [t=1058] On reprend et on ouvre la colonne a. } 13... Bxc3
+{ [t=1061] Gagne un pion, mais affaiblit beaucoup les cases noires. } 14. bxc3
+{ [t=1062] On a perdu un pion, mais le roi noir n'a plus son fou. } 14... Nxd5 15. Bh6
+{ [t=1078] On profite des cases noires. } 15... Re8 16. c4
+{ [t=1084] On chasse le cavalier et on ouvre la grande diagonale. } ) 8. Qb3
+{ [t=928] Attaque b7 et d5. } 8... Bxf3 9. gxf3 { [t=933] On reprend. } 9... e6 10. Qxb7
+{ [t=934] On prend le pion. } 10... Nxd4 11. Bb5+ { [t=937] Échec intermédiaire. } 11... Nxb5 12.
+Qc6+ { [t=940] Avant de reprendre, on force le roi à sortir. } 12... Ke7 13. Qxb5
+{ [t=946] On a récupéré la pièce. } 13... Qd7 14. Nxd5+ { [t=949] On simplifie. } 14... Qxd5 15.
+Qxd5 { [t=951] On échange les dames. } 15... exd5 16. Be3
+{ [t=954] Finale égale : on veut bloquer le pion d5 et avancer la majorité à l'aile dame. } ) 7...
+e6 { [t=552] Défend le cavalier. } ( 7... Nf6 { [t=313] Le recul naturel. } 8. d4
 { [t=318] Le pion isolé : il donne de l'espace et des pièces actives. } 8... e6 ( 8... Bg4 $2 9. d5
 { [t=339] Le cavalier c6 est attaqué. } 9... Ne5 10. Nxe5 { [t=353] On laisse la dame. } 10... Bxd1
 11. Bb5+ { [t=355] Après Cd7, on prend tout en d7 et on garde une pièce de plus. } ) ( 8... Bf5 $2
@@ -75,9 +91,11 @@ gxf3 e6 10. Qxb7 Nxd4 11. Bb5+ Nxb5 12. Qc6+ Ke7 13. Qxb5 Qd7 ) 7... e6
 { [t=785] Possible ici, car la dame ne peut plus venir en b3. } ( 8... g6 9. d4
 { [t=994] Prépare la poussée d5, à jouer dès que possible contre g6. } 9... Bg7 ) 9. d4
 { [t=798] Le centre. } 9... e6 10. O-O { [t=802] On roque. } 10... Be7 11. Be3
-{ [t=861] On garde du jeu, avec Tc1, a3 et Dd2. } ( 11. d5 $6
-{ [t=806] Simplifie vers une égalité totale. } ) 11... O-O ) 8. O-O { [t=558] On roque. } 8... Be7
-9. d4 { [t=559] Le pion isolé. } 9... O-O 10. Re1
+{ [t=861] On garde du jeu, avec Tc1, a3 et Dd2. } ( 11. d5
+{ [t=806] Autre choix de la vidéo, sans risque : on échange tout au centre et la position est égale. }
+11... exd5 12. Nxd5 { [t=809] On reprend. } 12... Nxd5 13. Bxd5
+{ [t=811] Le fou est bien au centre. } 13... O-O 14. Be3 { [t=813] On finit le développement. } )
+11... O-O ) 8. O-O { [t=558] On roque. } 8... Be7 9. d4 { [t=559] Le pion isolé. } 9... O-O 10. Re1
 { [t=599] On garde les options au lieu d'échanger tout de suite. } ( 10. Nxd5 $6
 { [t=573] Trop tôt : la structure devient symétrique. } 10... exd5 11. Bb3 Bg4
 { [t=576] Les pièces noires sont bien placées. } ) 10... b6 ( 10... Bf6 { [t=680] Prépare Cce7. }

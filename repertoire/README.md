@@ -6,7 +6,7 @@ Ce fichier explique pourquoi on joue ces coups, ce qu'on a écarté, et ce qu'on
 
 - **Simple d'abord** : on préfère un plan facile à retenir au coup le plus joué, quand celui-ci demande plus de théorie.
 - **Le même plan partout** : quand la source ne répond pas à un coup, on garde le plan des lignes voisines.
-- **Une seule réponse blanche par position**, pour que l'entraînement soit sans ambiguïté. Deux exceptions voulues : la Petrov au 3e coup et la Caro-Kann au 2e coup.
+- **Une réponse principale par position**, et parfois une deuxième quand la vidéo la propose vraiment comme option. Les deux sont alors justes et mènent à des variantes différentes.
 - Source principale : la série de Blitzstream « Répertoire d'ouverture facile pour les blancs ».
 
 ## Écossaise, 4... Fc5
@@ -44,6 +44,20 @@ Ligne de base : 1. e4 e5 2. Cf3 Cc6 3. d4 exd4 4. Cxd4 Fc5 5. Fe3 Df6 6. c3 Cge7
 | Alekhine | 4. c4 puis 5. exd6 | f4 avec quatre pions | Un centre compact, avec moins de faiblesses. |
 
 **Deux coups possibles** : contre la Petrov et la Caro-Kann, on garde les deux coups blancs. Chacun a son fichier et mène à ses propres variantes.
+
+## Positions où deux coups sont possibles
+
+| Ouverture | Premier choix | Autre choix |
+|---|---|---|
+| Écossaise 4... Cxd4, après 6... Cf6 | 7. f3, grand roque et attaque | 7. Fc4, petit roque puis f4 |
+| Petrov, 3e coup | 3. Cc3 | 3. Cxe5 |
+| Caro-Kann, 2e coup | 2. Cf3 | 2. c4 |
+| Caro-Kann deux cavaliers, 3... Fg4 et Fxf3 | 6. d4 | 6. Fe2 |
+| Caro-Kann deux cavaliers, 3... Cf6 et 4... Ce4 | 5. d4 | 5. Ce2 |
+| Caro-Kann deux cavaliers, 3... d4 et 7... d3 | 8. Cf4 | 8. Ced4 |
+| Caro-Kann 2. c4, après 6... Cc6 | 7. Fc4 | 7. d4 |
+| Caro-Kann 2. c4, 7... Cb6 et 10... Fe7 | 11. Fe3, on garde du jeu | 11. d5, égalité sans risque |
+| Pirc, 6... c6 et 8... e5 | 9. Fe3 | 9. a4 |
 
 ## Pour évoluer ensuite
 

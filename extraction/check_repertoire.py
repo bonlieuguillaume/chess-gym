@@ -1,4 +1,5 @@
-"""Vérifie un répertoire PGN : légalité, présence à l'écran, une seule réponse blanche par position.
+"""Vérifie un répertoire PGN : légalité, présence à l'écran, une seule réponse blanche par position,
+sauf les coups dont le commentaire contient « Autre choix » (alternative proposée par la vidéo).
 
 Un coup absent de la vidéo est admis si son commentaire contient « Choix personnel ».
 
@@ -30,7 +31,7 @@ def main(pgn, runs_path):
             b = node.board()
             name = f"{b.fullmove_number}{'.' if b.turn else '...'}{b.san(ch.move)}"
             now_bad = bad or (b.turn and bool(BAD & ch.nags))
-            if b.turn and not now_bad:
+            if b.turn and not now_bad and not any("Autre choix" in c for c in ch.comments):
                 replies.setdefault(b.epd(), set()).add(b.san(ch.move))
             spans = seen.get(ch.board().board_fen())
             if not spans and any("Choix personnel" in c for c in ch.comments):
