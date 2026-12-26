@@ -1,0 +1,70 @@
+[Event "1. d4 d5 sans 2. c4 (Londres et autres)"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Adversaire"]
+[Black "Répertoire"]
+[Result "*"]
+
+1. d4 d5 { On prend notre part du centre. Ligne proposée par Claude, pas tirée d'une vidéo. } 2.
+Bf4 { Le système de Londres, très courant en ligne. } ( 2. Nf3 Nf6
+{ On développe et on attend de voir le plan blanc. } 3. Bf4 ( 3. e3 Bf5 { Le fou sort avant e6. }
+4. Bd3 ( 4. c4 c6 { On retrouve la Slave tranquille. } ) ( 4. Be2 e6 { Très solide. } ) 4... Bxd3
+{ L'échange nous arrange : le fou d3 est leur meilleure pièce. } 5. Qxd3 ( 5. cxd3 e6
+{ Très solide. } ) 5... e6 { Très solide. } 6. O-O c5 { On attaque le centre. } ) ( 3. g3 Bf5
+{ Le fou sort avant e6. } 4. Bg2 e6 { Très solide. } 5. O-O Be7 { On se prépare à roquer. } 6. c4
+c6 { Une structure de Slave, avec le fou déjà dehors. } ) ( 3. c4 c6 { On retrouve la Slave. } ) (
+3. Bg5 Ne4 { Attaque le fou et occupe le centre. } 4. Bf4 c5 { On attaque le centre. } ) ( 3. Nc3
+Bf5 { Le fou sort avant e6 et freine e4. } 4. Bf4 e6 { Très solide. } ) 3... c5
+{ On attaque le centre : contre le Londres, il faut être actif. } 4. e3 ( 4. dxc5 e6
+{ On récupérera le pion c5 avec un bon développement. } ) ( 4. c3 Nc6
+{ Encore de la pression sur d4. } ) ( 4. c4 cxd4
+{ On ouvre le centre pendant que le fou f4 est loin de l'aile dame. } ) 4... Nc6
+{ Encore de la pression sur d4. } 5. c3 ( 5. Nc3 cxd4 { On fixe le centre. } 6. exd4 a6
+{ Empêche Cb5. } ) ( 5. Nbd2 Qb6 { Vise b2, abandonné par le fou. } ) 5... Qb6
+{ Vise b2, abandonné par le fou. } ) ( 2. Nc3 Nf6 { Contrôle e4. } 3. Bg5 ( 3. Bf4
+{ Le système Jobava : attention à Cb5. } 3... Bf5 { Vise c2 et freine e4. } 4. f3 ( 4. e3 e6
+{ Très solide. } ) ( 4. Nb5 { Menace la fourchette en c7. } 4... Na6
+{ Le seul bon coup : il défend c7. Ensuite c6 chassera le cavalier. } ) 4... e6 { Très solide. } 5.
+g4 Bg6 { Le fou recule sans dommage. } 6. h4 h5 { On bloque l'avance des pions. } ) ( 3. e4 dxe4
+{ C'est le gambit Blackmar-Diemer : on prend. } 4. f3 exf3 { On accepte : un pion est un pion. } 5.
+Nxf3 c6 { La suite est dans le fichier des autres coups contre la Scandinave. } ) ( 3. Nf3 Bf5
+{ Le fou sort avant e6 et freine e4. } ) 3... Bf5 { Le fou sort avant e6 et freine e4. } 4. f3 ( 4.
+e3 e6 { Très solide. } ) ( 4. Bxf6 exf6 { On a la paire de fous et une position saine. } 5. e3 c6
+{ Soutient d5. } ) 4... Nbd7 { Soutient f6. } 5. Nxd5 { Un petit coup tactique à connaître. } 5...
+Nxd5 { On reprend. } 6. e4 { Fourchette sur le cavalier et le fou. } 6... h6
+{ La réponse : on attaque le fou g5 à notre tour. } 7. Bh4 Ne3
+{ Le cavalier s'échappe en attaquant la dame et le fou f1. } ) ( 2. e4
+{ Le gambit Blackmar-Diemer. } 2... dxe4 { On prend le pion : le gambit n'est pas correct. } 3. Nc3
+( 3. f3 $6 e5 { On contre-attaque au centre tout de suite. } ) 3... Nf6 { On défend le pion e4. }
+4. f3 exf3
+{ On accepte : un pion est un pion. La suite est dans le fichier des autres coups contre la Scandinave. }
+) ( 2. Bg5 h6 { On demande au fou où il va. } 3. Bh4 c6 { Prépare Db6. } 4. e3 ( 4. Nf3 Qb6
+{ Vise b2, abandonné par le fou. } ) 4... Qb6 { Vise b2, abandonné par le fou. } ) ( 2. e3 Nf6
+{ On développe et on attend de voir le plan blanc. } 3. Bd3 ( 3. f4
+{ Le mur de pierre : la case e4 devient faible. } 3... Bf5 { Le fou prend la diagonale avant Fd3. }
+4. Nf3 e6 { Très solide. } ) ( 3. Nf3 Bf5 { Le fou sort avant e6. } ) ( 3. c4 c6
+{ On retrouve la Slave. } ) 3... c5 { On attaque le centre. } 4. c3 ( 4. f4 Nc6
+{ Encore de la pression sur d4. } ) 4... Nc6 { Encore de la pression sur d4. } 5. f4 Bg4
+{ Le fou sort avant e6 en attaquant la dame. } ) 2... Nf6
+{ On développe et on attend de voir le plan blanc. } 3. e3 ( 3. Nf3 c5
+{ On attaque le centre : contre le Londres, il faut être actif. } ) ( 3. Nc3 Bf5
+{ Vise c2 et freine e4. } ) ( 3. c4 c6 { On retrouve la Slave. } ) 3... c5
+{ On attaque le centre : contre le Londres, il faut être actif. } 4. c3 ( 4. Nf3 Nc6
+{ Encore de la pression sur d4. } ) ( 4. dxc5 e6
+{ On récupérera le pion c5 avec un bon développement. } ) 4... Nc6
+{ Encore de la pression sur d4. } 5. Nd2 ( 5. Nf3 Qb6 { Vise b2, abandonné par le fou. } 6. Qb3 (
+6. Qc2 cxd4 { On échange d'abord : le fou sortira ensuite avec un gain de temps. } 7. exd4 Bf5
+{ Attaque la dame. Si elle prend le fou, on prend b2 et la tour a1 tombe. } ) ( 6. Qc1 Bf5
+{ La dame blanche est passive : on se développe. } ) ( 6. b3 Bf5 { Le fou sort avant e6. } ) 6...
+c4 { On gagne de l'espace avec un temps sur la dame. } 7. Qc2 Bf5
+{ Le piège à retenir : le fou est intouchable. } 8. Qxf5 $4 ( 8. Qc1 h6
+{ Donne une case de repli au fou f5. } 9. Nbd2 e6 { Très solide. } ) 8... Qxb2
+{ La tour a1 est perdue. } ) 5... Qb6 { Vise b2, abandonné par le fou. } ( 5... Bf5
+{ Plus calme : le fou sort avant e6. } 6. Ngf3 e6 { Très solide. } ) 6. Qb3 ( 6. Rb1 $6 cxd4
+{ On échange d'abord : le fou sortira ensuite avec un gain de temps. } 7. exd4 ( 7. cxd4 Bf5
+{ Attaque la tour b1. } ) 7... Bf5 { Attaque la tour b1. } ) 6... c4
+{ On gagne de l'espace avec un temps sur la dame. } 7. Qc2 ( 7. Qxb6 axb6
+{ La colonne a s'ouvre pour notre tour, et b5-b4 arrive. } ) 7... g6
+{ Prépare Ff5. Tout de suite, 7... Ff5 perdrait le fou : ici, le cavalier d2 change tout. } 8. Ngf3
+Bf5 { Maintenant le fou est défendu, et la dame doit bouger. } *

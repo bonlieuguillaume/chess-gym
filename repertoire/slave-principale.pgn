@@ -1,0 +1,52 @@
+[Event "Slave, ligne principale 4... dxc4"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Adversaire"]
+[Black "Répertoire"]
+[Result "*"]
+
+1. d4 d5 { On prend notre part du centre. Ligne proposée par Claude, pas tirée d'une vidéo. } 2. c4
+c6 { La Slave : on soutient d5 sans enfermer le fou c8. } 3. Nf3 Nf6
+{ On développe et on défend encore d5. } 4. Nc3 dxc4
+{ On prend au bon moment : b5 menace de garder le pion. } 5. a4
+{ Empêche b5 : c'est le coup principal. } ( 5. e4
+{ Un gambit : les blancs prennent tout le centre. } 5... b5 { On garde le pion. } 6. e5 Nd5
+{ Au centre, et bien défendu. } 7. a4 e6 { Soutient d5 et ouvre le fou f8. } 8. axb5 $6 ( 8. Ng5 h6
+{ On chasse le cavalier avant Dh5 ou Df3. } ) ( 8. Ne4 a6
+{ On consolide b5 : le pion de plus est solide. } ) ( 8. Be2 Bb7 { On défend c6 et la tour a8. } )
+8... Nxc3 { On échange d'abord, puis on reprend en b5. } 9. bxc3 cxb5
+{ On garde un pion de plus et une majorité à l'aile dame. } 10. Ng5 Bb7
+{ La grande diagonale est à nous : le fou vise g2. } 11. Qh5 g6 { Couvre f7 et chasse la dame. }
+12. Qg4 Be7 { Attaque le cavalier g5 et prépare le roque. Les noirs sont mieux. } ) ( 5. e3 b5
+{ On défend le pion, et a4 ne suffit plus à le reprendre gratuitement. } 6. a4 b4
+{ On avance avec attaque du cavalier c3. On rend le pion, mais on gagne de l'espace. } 7. Na2 ( 7.
+Nb1 Ba6 { Défend c4 : les blancs doivent encore travailler. } 8. Be2 e6 { Ouvre le fou f8. } ) ( 7.
+Ne2 e6 { Ouvre le fou f8. } ) 7... e6 { Ouvre le fou f8. } 8. Bxc4 Bb7
+{ Le fou sera fort après c5. } 9. O-O Be7 { On roque, puis on joue c5. } ) ( 5. Bg5 b5
+{ On garde le pion. } 6. a4 b4 { On avance avec attaque du cavalier c3. } ) ( 5. g3 b5
+{ On garde le pion. } 6. Bg2 Bb7 { Le fou protège c6 sur la grande diagonale. } ) ( 5. Ne5 b5
+{ On garde le pion. } ) 5... Bf5 { Le fou sort avant e6 et empêche e4. } 6. e3 ( 6. Ne5
+{ Prépare f3 et e4. } 6... Nbd7
+{ On s'attaque au cavalier e5. 6... e6 est très joué aussi, avec plus de théorie. } 7. Nxc4 Nb6
+{ On propose l'échange du cavalier c4. } ( 7... Qc7 { Prépare e5. } 8. g3 e5
+{ On ouvre le centre pour nos pièces. } ) 8. Ne5 a5 { Fixe a4 et prend la case b4. } 9. f3 Nfd7
+{ On échange le cavalier e5 avant e4. } ) ( 6. Nh4 { Veut échanger notre fou. } 6... e6
+{ On laisse faire : la colonne e s'ouvrira pour nous. } 7. Nxf5 exf5 { Le pion f5 contrôle e4. } 8.
+e3 Bb4 { Cloue le cavalier c3. } 9. Bxc4 O-O
+{ Roi à l'abri : position solide, avec Cbd7 à suivre. } ) ( 6. Bg5 Nbd7
+{ On développe et on évite les pions doublés. } 7. e3 e6 { Ouvre le fou f8. } ) ( 6. g3 e6
+{ Ouvre le fou f8. } 7. Bg2 Bb4 { Profite de la case b4, affaiblie par a4. } ) 6... e6
+{ Ouvre le fou f8. } 7. Bxc4 Bb4 { Profite de la case b4, affaiblie par a4, et freine e4. } 8. O-O
+( 8. Qb3 a5 { Défend le fou et fixe a4. } ) 8... O-O { Roi à l'abri. } ( 8... Nbd7
+{ Un autre ordre de coups, aussi bon. } 9. Qe2 O-O { Roi à l'abri. } ) 9. Qe2 { Prépare e4. } ( 9.
+Nh4 Bg4 { Le fou s'échappe en attaquant la dame. } 10. f3 Bh5
+{ f3 affaiblit e3 : on garde le fou. } ) ( 9. Qb3 a5 { Défend le fou et fixe a4. } ) ( 9. Ne5 Nbd7
+{ On s'attaque au cavalier e5. } ) 9... Bg6 { On recule d'avance : e4 n'attaquera plus rien. } (
+9... Nbd7 { On développe et on laisse venir e4. } 10. e4 Bg6 { Le fou vise toujours e4. } 11. Bd3
+Bh5 { Cloue le cavalier f3. } ) 10. e4 ( 10. Ne5 Nbd7 { On s'attaque au cavalier e5. } 11. Nxg6
+hxg6 { On reprend vers le centre : roi solide. } ) ( 10. Rd1 Nbd7
+{ On développe et on prépare c5 ou e5. } ) ( 10. h3 Nbd7 { On développe et on prépare c5 ou e5. } )
+10... Bxc3 { On élimine le défenseur de e4. } 11. bxc3 Nxe4
+{ On prend le pion central : il faut oser. } 12. Ba3 Re8
+{ La tour sort de l'attaque du fou. Les blancs doivent prouver qu'ils ont assez pour le pion. } *
