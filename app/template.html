@@ -73,7 +73,6 @@ summary { cursor: pointer; }
 header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
 @media (max-width: 860px) {
   main { grid-template-columns: minmax(0, 1fr); } .board-wrap { max-width: 560px; }
-  .side { display: flex; flex-direction: column; } #whyPanel { order: -1; } /* explication juste sous l'échiquier */
   header { gap: 8px; } header button { padding: 8px; }
 }
 </style>
@@ -84,13 +83,16 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
   <div class="board-wrap">
     <div id="board"></div>
     <p id="status" role="status"></p>
-    <div class="row nav"><button id="prev">←</button><button id="fwd">→</button><button id="back"></button></div>
-    <div class="row">
-      <button id="hint"></button><button id="solution"></button><button id="whyBtn"></button>
-      <button id="replay"></button><button id="new" class="main"></button>
-    </div>
   </div>
   <div class="side">
+    <section class="panel">
+      <div class="row nav"><button id="prev">←</button><button id="fwd">→</button><button id="back"></button></div>
+      <div class="row">
+        <button id="hint"></button><button id="solution"></button><button id="whyBtn"></button>
+        <button id="replay"></button><button id="new" class="main"></button>
+      </div>
+    </section>
+    <section class="panel" id="whyPanel" hidden aria-live="polite"><div id="why"></div></section>
     <section class="panel">
       <div class="modes"><button id="mTarget"></button><button id="mAny"></button></div>
       <div id="targetOpts">
@@ -103,7 +105,6 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
         <p class="note" id="anyNote"></p>
       </div>
     </section>
-    <section class="panel" id="whyPanel" hidden aria-live="polite"><div id="why"></div></section>
     <section class="panel"><div id="score"></div><div id="moves"></div></section>
     <details class="panel" id="gapPanel"><summary id="gapTitle"></summary><ol id="gaps"></ol><button id="gapClear"></button></details>
   </div>
