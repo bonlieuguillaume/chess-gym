@@ -56,6 +56,11 @@ kbd { font-family: inherit; font-size: .8rem; border: 1px solid currentColor; bo
 label.f { display: block; margin-top: 12px; font-size: .9rem; color: var(--soft); }
 label.f select { display: block; width: 100%; margin-top: 4px; color: var(--text); }
 label.c { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.list { max-height: 320px; overflow: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 0 12px 8px; }
+.list fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.list .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 1; background: var(--panel); padding: 8px 0 4px; font-weight: 600; }
+.list .head button { font-weight: 400; font-size: .9rem; min-height: 32px; padding: 4px 10px; }
+.list label { display: flex; gap: 8px; align-items: center; padding: 5px 0; cursor: pointer; }
 .note { color: var(--soft); font-size: .9rem; margin: 12px 0 0; }
 #moves { display: grid; grid-template-columns: 2.2em 1fr 1fr; gap: 2px 4px; max-height: 210px; overflow: auto; margin-top: 12px; align-items: center; font-variant-numeric: tabular-nums; }
 #moves span { color: var(--soft); }
@@ -98,8 +103,9 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
     <section class="panel">
       <div class="modes"><button id="mTarget"></button><button id="mAny"></button></div>
       <div id="targetOpts">
-        <label class="f"><span id="lOpening"></span><select id="chapter"></select></label>
-        <label class="f"><span id="lCase"></span><select id="case"></select></label>
+        <div class="list" id="chapters" role="group"></div>
+        <p class="note" id="pickNote" role="status"></p>
+        <label class="f" id="caseRow"><span id="lCase"></span><select id="case"></select></label>
         <label class="c"><input type="checkbox" id="skip"><span id="lSkip"></span></label>
       </div>
       <div id="anyOpts">
@@ -123,38 +129,38 @@ const OFF_BOOK = { stop: () => { game.state = "offbook"; saveGap(); } };
 const OFF_BOOK_CHOICE = "stop";
 
 const T = {
-  fr: { target: "Une ouverture", any: "Adversaire quelconque", opening: "Ouverture", case: "Cas travaillé", allCases: "Tous les cas", skip: "Commencer directement à l'embranchement",
+  fr: { target: "Ouvertures choisies", any: "Adversaire quelconque", opening: "Ouvertures à travailler", all: "Tout cocher", nothing: "Tout décocher", noPick: "Coche au moins une ouverture.", picked: n => `${n} ouvertures cochées : chaque partie en tire une au hasard.`, case: "Cas travaillé", allCases: "Tous les cas", skip: "Commencer directement à l'embranchement",
     side: "Je joue", w: "Les blancs", b: "Les noirs", r: "Au hasard", withW: "Avec les blancs", withB: "Avec les noirs", source: "Voir la source",
     surprise: "Coups hors répertoire", s0: "Jamais", s1: "Parfois (une partie sur trois)", s2: "Souvent (deux parties sur trois)",
     anyNote: "L'adversaire pioche dans toutes tes ouvertures de cette couleur et peut jouer un coup que ton répertoire ne couvre pas encore.",
     hint: "Indice", solution: "Montrer le coup", why: "Pourquoi ce coup ?", back: "Revenir à la partie", replay: "Rejouer cette ligne", new: "Nouvelle partie", prev: "Coup précédent (flèche gauche)", fwd: "Coup suivant (flèche droite)",
     turn: "À toi de jouer.", wait: "L'adversaire joue…", wrong: m => `${m} n'est pas dans ton répertoire. Essaie encore.`, bad: m => `${m} est déconseillé. L'explication est affichée.`,
     piece: "Indice : joue la pièce en surbrillance.", pieces: "Indice : plusieurs coups possibles, avec les pièces en surbrillance.", answer: m => `Le coup à jouer est ${m}.`, or: " ou ",
-    other: (m, o) => `${m} est un bon coup de ton répertoire, mais il se travaille dans « ${o} ». Joue celui de cette ouverture.`,
+    other: (m, o) => `${m} est un bon coup de ton répertoire, mais il se travaille dans « ${o} », que tu n'as pas cochée. Joue un autre coup.`,
     done: "Ligne terminée sans faute.", doneF: n => `Ligne terminée, avec ${n} coup${n > 1 ? "s" : ""} raté${n > 1 ? "s" : ""} ou aidé${n > 1 ? "s" : ""}.`,
     off: m => `L'adversaire joue ${m} : ton répertoire ne couvre pas ce coup. La position est notée dans « À compléter ».`, view: "Tu regardes une position passée.",
     none: "Pas d'explication dans la source pour ce coup.", video: "Voir ce passage de la vidéo", follow: "La suite", untranslated: "",
     score: (l, c) => `Lignes terminées : ${l}, dont ${c} sans faute`, gaps: n => `À compléter (${n})`, clear: "Vider la liste", noGaps: "Aucune position notée.", white: "Toi", black: "Adversaire" },
-  en: { target: "One opening", any: "Any opponent", opening: "Opening", case: "Line to practise", allCases: "All lines", skip: "Start directly at the branching point",
+  en: { target: "Chosen openings", any: "Any opponent", opening: "Openings to practise", all: "Select all", nothing: "Clear all", noPick: "Select at least one opening.", picked: n => `${n} openings selected: each game draws one at random.`, case: "Line to practise", allCases: "All lines", skip: "Start directly at the branching point",
     side: "I play", w: "White", b: "Black", r: "Random", withW: "With White", withB: "With Black", source: "See the source",
     surprise: "Moves outside the repertoire", s0: "Never", s1: "Sometimes (one game in three)", s2: "Often (two games in three)",
     anyNote: "The opponent draws from all your openings for this colour and may play a move your repertoire does not cover yet.",
     hint: "Hint", solution: "Show the move", why: "Why this move?", back: "Back to the game", replay: "Replay this line", new: "New game", prev: "Previous move (left arrow)", fwd: "Next move (right arrow)",
     turn: "Your move.", wait: "The opponent is playing…", wrong: m => `${m} is not in your repertoire. Try again.`, bad: m => `${m} is not recommended. The explanation is shown.`,
     piece: "Hint: move the highlighted piece.", pieces: "Hint: several possible moves, with the highlighted pieces.", answer: m => `The move to play is ${m}.`, or: " or ",
-    other: (m, o) => `${m} is a good move from your repertoire, but it belongs to "${o}". Play the one from this opening.`,
+    other: (m, o) => `${m} is a good move from your repertoire, but it belongs to "${o}", which is not selected. Play another move.`,
     done: "Line completed without a mistake.", doneF: n => `Line completed, with ${n} missed or assisted move${n > 1 ? "s" : ""}.`,
     off: m => `The opponent plays ${m}: your repertoire does not cover this move. The position is saved under "To complete".`, view: "You are looking at an earlier position.",
     none: "The source gives no explanation for this move.", video: "Watch this part of the video", follow: "What follows", untranslated: "(not translated yet) ",
     score: (l, c) => `Lines completed: ${l}, ${c} without a mistake`, gaps: n => `To complete (${n})`, clear: "Clear the list", noGaps: "No position saved.", white: "You", black: "Opponent" },
-  es: { target: "Una apertura", any: "Cualquier rival", opening: "Apertura", case: "Caso a practicar", allCases: "Todos los casos", skip: "Empezar directamente en la bifurcación",
+  es: { target: "Aperturas elegidas", any: "Cualquier rival", opening: "Aperturas a practicar", all: "Marcar todas", nothing: "Desmarcar todas", noPick: "Marca al menos una apertura.", picked: n => `${n} aperturas marcadas: cada partida elige una al azar.`, case: "Caso a practicar", allCases: "Todos los casos", skip: "Empezar directamente en la bifurcación",
     side: "Juego con", w: "Las blancas", b: "Las negras", r: "Al azar", withW: "Con blancas", withB: "Con negras", source: "Ver la fuente",
     surprise: "Jugadas fuera del repertorio", s0: "Nunca", s1: "A veces (una partida de cada tres)", s2: "A menudo (dos partidas de cada tres)",
     anyNote: "El rival elige entre todas tus aperturas de este color y puede hacer una jugada que tu repertorio aún no cubre.",
     hint: "Pista", solution: "Mostrar la jugada", why: "¿Por qué esta jugada?", back: "Volver a la partida", replay: "Repetir esta línea", new: "Nueva partida", prev: "Jugada anterior (flecha izquierda)", fwd: "Jugada siguiente (flecha derecha)",
     turn: "Te toca jugar.", wait: "El rival está jugando…", wrong: m => `${m} no está en tu repertorio. Inténtalo de nuevo.`, bad: m => `${m} no es recomendable. Se muestra la explicación.`,
     piece: "Pista: mueve la pieza resaltada.", pieces: "Pista: varias jugadas posibles, con las piezas resaltadas.", answer: m => `La jugada es ${m}.`, or: " o ",
-    other: (m, o) => `${m} es una buena jugada de tu repertorio, pero se practica en «${o}». Haz la de esta apertura.`,
+    other: (m, o) => `${m} es una buena jugada de tu repertorio, pero se practica en «${o}», que no está marcada. Haz otra jugada.`,
     done: "Línea terminada sin errores.", doneF: n => `Línea terminada, con ${n} jugada${n > 1 ? "s" : ""} fallada${n > 1 ? "s" : ""} o con ayuda.`,
     off: m => `El rival juega ${m}: tu repertorio no cubre esta jugada. La posición queda anotada en «Por completar».`, view: "Estás viendo una posición anterior.",
     none: "La fuente no explica esta jugada.", video: "Ver esta parte del vídeo", follow: "Lo que sigue", untranslated: "(aún sin traducir) ",
@@ -179,7 +185,12 @@ const white = epd => epd.split(" ")[1] === "w";
 const mine = epd => white(epd) === (game.color === "w"); // à moi de jouer dans cette position ?
 
 /* ---------- Répertoire ---------- */
-const chapterOn = c => (mode === "any" ? DATA.chapters[c].color === game.color : c === +$("chapter").value);
+// Ouvertures cochées, retenues par leur nom : leur numéro change quand on ajoute un fichier.
+const names = store.get("openings", []);
+const checked = new Set(DATA.chapters.flatMap((c, i) => (names.includes(c.name) ? [i] : [])));
+if (!checked.size) checked.add(0);
+// Les ouvertures acceptées dans la partie en cours : toutes celles de ma couleur, ou celles cochées.
+const chapterOn = c => DATA.chapters[c].color === game.color && (game.chapter === null || c === game.chapter || checked.has(c));
 // Coups du répertoire dans une position, limités aux ouvertures travaillées.
 function book(epd) {
   const out = [];
@@ -194,13 +205,25 @@ function book(epd) {
 }
 
 /* ---------- Partie ---------- */
-function newGame(forced, color) {
-  if (mode === "target") color = DATA.chapters[+$("chapter").value].color;
-  else color ||= $("side").value === "r" ? pick(["w", "b"]) : $("side").value;
+// Au hasard, en favorisant ce qui a été le moins vu depuis l'ouverture de la page.
+function pickLeastSeen(items, key) {
+  const w = items.map(x => 1 / (1 + (visits[key(x)] || 0)));
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  return items.find((_, i) => (r -= w[i]) <= 0) ?? items[0];
+}
+function newGame(forced, color, chapter = null) {
+  if (mode === "target") {
+    if (chapter === null) {
+      if (!checked.size) return;
+      chapter = pickLeastSeen([...checked], c => "opening" + c);
+      visits["opening" + chapter] = (visits["opening" + chapter] || 0) + 1;
+    }
+    color = DATA.chapters[chapter].color;
+  } else color ||= $("side").value === "r" ? pick(["w", "b"]) : $("side").value;
   clearTimeout(timer);
-  const cases = DATA.chapters[+$("chapter").value].cases;
-  const only = mode === "target" && $("case").value ? $("case").value : null;
-  game = { color, epd: DATA.start, moves: [], faults: 0, missed: false, hint: 0, state: "play", view: null, sel: null, only, cases, why: null,
+  const cases = chapter === null ? null : DATA.chapters[chapter].cases;
+  const only = chapter !== null && checked.size === 1 && $("case").value ? $("case").value : null;
+  game = { color, chapter, epd: DATA.start, moves: [], faults: 0, missed: false, hint: 0, state: "play", view: null, sel: null, only, cases, why: null,
     forced: forced ? [...forced] : null, surpriseAt: -1, oppPly: 0, msg: null };
   if (mode === "any" && !forced && Math.random() < [0, 1 / 3, 2 / 3][+$("surprise").value]) game.surpriseAt = Math.floor(Math.random() * 6);
   if (mode === "target" && $("skip").checked && cases) for (const u of cases.path) push(u);
@@ -238,10 +261,9 @@ function opponent() {
       if (!replies.length) { finish(); return render(); }
       if (game.only && game.epd === game.cases.epd) uci = game.only;
       else {
-        // Au hasard, en favorisant les réponses les moins vues depuis l'ouverture de la page.
-        const w = replies.map(u => 1 / (1 + (visits[game.epd + u] || 0)));
-        let r = Math.random() * w.reduce((a, b) => a + b, 0);
-        uci = replies.find((_, i) => (r -= w[i]) <= 0) || replies[0];
+        // D'abord les coups de l'ouverture tirée au sort, tant qu'on y est encore.
+        const drawn = replies.filter(u => { const e = pos.book[u][game.chapter]; return e && !e.bad; });
+        uci = pickLeastSeen(drawn.length ? drawn : replies, u => game.epd + u);
       }
     }
   }
@@ -462,15 +484,39 @@ addEventListener("pointercancel", () => { if (drag) { drag = null; drawBoard(); 
 
 /* ---------- Réglages ---------- */
 function fillCases() {
-  const keep = $("case").value, c = DATA.chapters[+$("chapter").value].cases;
+  // Le choix d'un cas n'a de sens que pour une seule ouverture.
+  const one = checked.size === 1, keep = $("case").value, c = one ? DATA.chapters[[...checked][0]].cases : null;
   $("case").replaceChildren(new Option(t().allCases, ""));
   for (const u of c?.moves || []) $("case").add(new Option(numbered(c.number, white(c.epd), DATA.positions[c.epd].legal[u][0]), u));
   $("case").value = keep; if ($("case").selectedIndex < 0) $("case").value = "";
-  $("case").disabled = $("skip").disabled = !c;
+  $("case").disabled = !c; $("caseRow").hidden = !one;
+  $("skip").disabled = ![...checked].some(i => DATA.chapters[i].cases);
+}
+function drawChapters() {
+  const L = t();
+  for (const box of $("chapters").querySelectorAll("input")) box.checked = checked.has(+box.value);
+  for (const color of ["w", "b"]) {
+    const group = $("group-" + color);
+    if (!group) continue;
+    group.querySelector(".head span").textContent = color === "w" ? L.withW : L.withB;
+    group.querySelector(".head button").textContent = [...group.querySelectorAll("input")].every(x => x.checked) ? L.nothing : L.all;
+  }
+  $("chapters").setAttribute("aria-label", L.opening);
+  $("pickNote").textContent = checked.size ? L.picked(checked.size) : L.noPick;
+  $("pickNote").hidden = checked.size === 1;
+  $("new").disabled = mode === "target" && !checked.size;
+}
+// Coche ou décoche des ouvertures. En ajouter laisse la partie en cours ; en retirer en lance une autre.
+function setChecked(ids, on) {
+  const wasEmpty = !checked.size;
+  for (const i of ids) if (on) checked.add(i); else checked.delete(i);
+  store.set("openings", [...checked].map(i => DATA.chapters[i].name));
+  fillCases(); drawChapters();
+  if (wasEmpty || !on) newGame(); else render();
 }
 function labels() {
   const L = t(); document.documentElement.lang = lang;
-  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", lOpening: "opening", lCase: "case", lSkip: "skip", lSurprise: "surprise", lSide: "side", anyNote: "anyNote", hint: "hint", solution: "solution", whyBtn: "why", back: "back", replay: "replay", new: "new", gapClear: "clear" })) $(id).textContent = L[k];
+  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", lCase: "case", lSkip: "skip", lSurprise: "surprise", lSide: "side", anyNote: "anyNote", hint: "hint", solution: "solution", whyBtn: "why", back: "back", replay: "replay", new: "new", gapClear: "clear" })) $(id).textContent = L[k];
   for (const [key, id, name] of KEYS) {
     if (id === "prev" || id === "fwd") continue;
     $(id).append(el("kbd", { textContent: name?.[lang] || key.toUpperCase(), ariaHidden: "true" }));
@@ -478,27 +524,27 @@ function labels() {
   }
   for (const id of ["prev", "fwd"]) { $(id).title = L[id]; $(id).setAttribute("aria-label", L[id]); }
   for (const o of $("side").options) o.textContent = L[o.value];
-  for (const g of $("chapter").querySelectorAll("optgroup")) g.label = g.id === "group-w" ? L.withW : L.withB;
   const s = $("surprise").value || String(store.get("surprise", 1));
   $("surprise").replaceChildren(...[0, 1, 2].map(i => new Option(L["s" + i], i))); $("surprise").value = s;
   $("mTarget").setAttribute("aria-pressed", mode === "target"); $("mAny").setAttribute("aria-pressed", mode === "any");
   $("targetOpts").hidden = mode !== "target"; $("anyOpts").hidden = mode !== "any";
   for (const b of $("langs").children) b.setAttribute("aria-pressed", b.value === lang);
-  fillCases(); drawChoices();
+  fillCases(); drawChapters(); drawChoices();
 }
 for (const [v, name] of [["fr", "Français"], ["en", "English"], ["es", "Español"]])
   $("langs").append(el("button", { value: v, textContent: name, onclick: () => { lang = v; store.set("lang", v); labels(); render(); } }));
 for (const color of ["w", "b"]) {
-  const group = el("optgroup", { id: "group-" + color });
-  DATA.chapters.forEach((c, i) => { if (c.color === color) group.append(new Option(c.name, i)); });
-  if (group.children.length) $("chapter").append(group);
+  const ids = DATA.chapters.flatMap((c, i) => (c.color === color ? [i] : []));
+  if (!ids.length) continue;
+  const toggle = el("button", { type: "button", onclick: () => setChecked(ids, !ids.every(i => checked.has(i))) });
+  $("chapters").append(el("fieldset", { id: "group-" + color }, el("div", { className: "head" }, el("span"), toggle),
+    ...ids.map(i => el("label", {}, el("input", { type: "checkbox", value: i, onchange: e => setChecked([i], e.target.checked) }), DATA.chapters[i].name))));
 }
 $("side").append(...["w", "b", "r"].map(v => new Option("", v)));
 $("side").value = store.get("side", "w");
 if (!DATA.chapters.some(c => c.color === "b")) { $("side").value = "w"; $("side").disabled = true; }
-const setMode = m => { mode = m; store.set("mode", m); labels(); newGame(); };
+const setMode = m => { mode = m; if (!checked.size) checked.add(0); store.set("mode", m); labels(); newGame(); };
 $("mTarget").onclick = () => setMode("target"); $("mAny").onclick = () => setMode("any");
-$("chapter").onchange = () => { fillCases(); newGame(); };
 $("case").onchange = $("skip").onchange = () => newGame();
 $("side").onchange = () => { store.set("side", $("side").value); newGame(); };
 $("surprise").onchange = () => { store.set("surprise", +$("surprise").value); newGame(); };
@@ -517,7 +563,7 @@ $("new").onclick = () => newGame();
 $("replay").onclick = () => {
   // Coups adverses de la partie, sans ceux joués d'office avant l'embranchement.
   const auto = mode === "target" && $("skip").checked && game.cases ? game.cases.path.length : 0;
-  newGame(game.moves.slice(auto).filter(m => !m.mine).map(m => m.uci), game.color);
+  newGame(game.moves.slice(auto).filter(m => !m.mine).map(m => m.uci), game.color, game.chapter);
 };
 $("gapClear").onclick = () => { gaps = []; store.set("gaps", gaps); render(); };
 labels(); newGame();
