@@ -35,21 +35,41 @@
     "en": "**Simple first**: we prefer a plan that is easy to remember over the most played move, when the latter requires more theory.",
     "es": "**Primero, lo sencillo**: preferimos un plan fácil de recordar a la jugada más común, cuando esta exige más teoría."
   },
-  "**Une seule réponse blanche par position**, pour que l'entraînement soit sans ambiguïté. Deux exceptions voulues : la Petrov au 3e coup et la Caro-Kann au 2e coup.": {
-    "en": "**Only one White reply per position**, so that training is unambiguous. Two deliberate exceptions: the Petrov at move 3 and the Caro-Kann at move 2.",
-    "es": "**Una sola respuesta blanca por posición**, para que el entrenamiento no sea ambiguo. Dos excepciones deliberadas: la Petrov en la jugada 3 y la Caro-Kann en la jugada 2."
+  "**Une réponse principale par position**, et parfois une deuxième quand la vidéo la propose vraiment comme option. Les deux sont alors justes et mènent à des variantes différentes.": {
+    "en": "**One main reply per position**, and sometimes a second one when the video really offers it as an option. Both are then correct and lead to different lines.",
+    "es": "**Una respuesta principal por posición**, y a veces una segunda cuando el vídeo la propone realmente como opción. Ambas son entonces correctas y llevan a variantes distintas."
   },
   "**Écossaise 4... Fc5, les trous** : 5... Fb6 et 5... Fxd4 ne sont pas traités dans la vidéo. Contre 5... Fb6, 6. Cf5 est une piste : les vidéos jouent cette idée dans des positions proches.": {
     "en": "**Scotch 4... Bc5, the gaps**: 5... Bb6 and 5... Bxd4 are not covered in the video. Against 5... Bb6, 6. Nf5 is a lead: the videos play this idea in similar positions.",
     "es": "**Escocesa 4... Ac5, los huecos**: 5... Ab6 y 5... Axd4 no se tratan en el vídeo. Contra 5... Ab6, 6. Cf5 es una pista: los vídeos usan esa idea en posiciones parecidas."
   },
+  "11. Fe3, on garde du jeu": {
+    "en": "11. Be3, we keep some play",
+    "es": "11. Ae3, conservamos juego"
+  },
+  "11. d5, égalité sans risque": {
+    "en": "11. d5, equality without risk",
+    "es": "11. d5, igualdad sin riesgo"
+  },
+  "2. Cf3": {
+    "en": "2. Nf3",
+    "es": "2. Cf3"
+  },
   "2. Cf3 puis 3. Cc3, ou 2. c4": {
     "en": "2. Nf3 then 3. Nc3, or 2. c4",
     "es": "2. Cf3 y luego 3. Cc3, o 2. c4"
   },
+  "2. c4": {
+    "en": "2. c4",
+    "es": "2. c4"
+  },
   "2. d4, le coup le plus joué": {
     "en": "2. d4, the most played move",
     "es": "2. d4, la jugada más común"
+  },
+  "3. Cc3": {
+    "en": "3. Nc3",
+    "es": "3. Cc3"
   },
   "3. Cc3 et 3. Cd2, les plus joués": {
     "en": "3. Nc3 and 3. Nd2, the most played",
@@ -62,6 +82,10 @@
   "3. Cc3 ramène souvent à l'Écossaise. 3. Cxe5 prend le pion et mène à un jeu propre à la Petrov.": {
     "en": "3. Nc3 often leads back to the Scotch. 3. Nxe5 takes the pawn and leads to play specific to the Petrov.",
     "es": "3. Cc3 suele volver a la Escocesa. 3. Cxe5 captura el peón y lleva a un juego propio de la Petrov."
+  },
+  "3. Cxe5": {
+    "en": "3. Nxe5",
+    "es": "3. Cxe5"
   },
   "3. exd5": {
     "en": "3. exd5",
@@ -103,6 +127,10 @@
     "en": "5. Nc3, the four knights. We ruled out 5. Nxc6 followed by e5: very good, but too complicated for beginners.",
     "es": "5. Cc3, los cuatro caballos. Descartamos 5. Cxc6 seguido de e5: muy bueno, pero demasiado complicado para empezar."
   },
+  "5. Ce2": {
+    "en": "5. Ne2",
+    "es": "5. Ce2"
+  },
   "5. Cf5": {
     "en": "5. Nf5",
     "es": "5. Cf5"
@@ -115,17 +143,61 @@
     "en": "5. Be3",
     "es": "5. Ae3"
   },
+  "5. d4": {
+    "en": "5. d4",
+    "es": "5. d4"
+  },
   "5. d4, le coup le plus joué": {
     "en": "5. d4, the most played move",
     "es": "5. d4, la jugada más común"
+  },
+  "6. Fe2": {
+    "en": "6. Be2",
+    "es": "6. Ae2"
+  },
+  "6. d4": {
+    "en": "6. d4",
+    "es": "6. d4"
+  },
+  "7. Fc4": {
+    "en": "7. Bc4",
+    "es": "7. Ac4"
   },
   "7. Fc4, le coup le plus joué": {
     "en": "7. Bc4, the most played move",
     "es": "7. Ac4, la jugada más común"
   },
+  "7. Fc4, petit roque puis f4": {
+    "en": "7. Bc4, kingside castling then f4",
+    "es": "7. Ac4, enroque corto y luego f4"
+  },
+  "7. d4": {
+    "en": "7. d4",
+    "es": "7. d4"
+  },
+  "7. f3, grand roque et attaque": {
+    "en": "7. f3, queenside castling and attack",
+    "es": "7. f3, enroque largo y ataque"
+  },
   "7. g3": {
     "en": "7. g3",
     "es": "7. g3"
+  },
+  "8. Ced4": {
+    "en": "8. Ned4",
+    "es": "8. Ced4"
+  },
+  "8. Cf4": {
+    "en": "8. Nf4",
+    "es": "8. Cf4"
+  },
+  "9. Fe3": {
+    "en": "9. Be3",
+    "es": "9. Ae3"
+  },
+  "9. a4": {
+    "en": "9. a4",
+    "es": "9. a4"
   },
   "Alekhine": {
     "en": "Alekhine",
@@ -154,6 +226,10 @@
   "Après cxd4, l'échec Da4 gagne le pion.": {
     "en": "After cxd4, the check Qa4 wins the pawn.",
     "es": "Después de cxd4, el jaque Da4 gana el peón."
+  },
+  "Attaque b7 et d5.": {
+    "en": "Attacks b7 and d5.",
+    "es": "Ataca b7 y d5."
   },
   "Attaque c5.": {
     "en": "Attacks c5.",
@@ -275,6 +351,38 @@
     "en": "Watch out for the king.",
     "es": "Cuidado con el rey."
   },
+  "Autre choix": {
+    "en": "Other choice",
+    "es": "Otra opción"
+  },
+  "Autre choix de la vidéo : on bloque la colonne d, et le pion d3 va tomber.": {
+    "en": "Other choice from the video: we block the d-file, and the d3 pawn will fall.",
+    "es": "Otra opción del vídeo: bloqueamos la columna d, y el peón de d3 va a caer."
+  },
+  "Autre choix de la vidéo : on freine b5.": {
+    "en": "Other choice from the video: we hold back b5.",
+    "es": "Otra opción del vídeo: frenamos b5."
+  },
+  "Autre choix de la vidéo : on prend le centre d'abord. Les noirs peuvent entrer dans une finale connue et égale.": {
+    "en": "Other choice from the video: we take the centre first. Black can enter a well-known, equal endgame.",
+    "es": "Otra opción del vídeo: primero tomamos el centro. Las negras pueden entrar en un final conocido e igualado."
+  },
+  "Autre choix de la vidéo, avec le petit roque : le fou vise f7.": {
+    "en": "Other choice from the video, with kingside castling: the bishop eyes f7.",
+    "es": "Otra opción del vídeo, con el enroque corto: el alfil apunta a f7."
+  },
+  "Autre choix de la vidéo, plus fin : on refuse l'échange, puis d3 attaquera le cavalier e4. Plus théorique.": {
+    "en": "Other choice from the video, more subtle: we decline the trade, then d3 will attack the e4 knight. More theoretical.",
+    "es": "Otra opción del vídeo, más fina: rechazamos el cambio y luego d3 atacará el caballo de e4. Más teórica."
+  },
+  "Autre choix de la vidéo, sans risque : on échange tout au centre et la position est égale.": {
+    "en": "Other choice from the video, without risk: we trade everything in the centre and the position is equal.",
+    "es": "Otra opción del vídeo, sin riesgo: cambiamos todo en el centro y la posición está igualada."
+  },
+  "Autre choix de la vidéo, très simple : petit roque d'abord, et d4 un peu plus tard.": {
+    "en": "Other choice from the video, very simple: kingside castling first, and d4 a little later.",
+    "es": "Otra opción del vídeo, muy sencilla: primero enroque corto, y d4 un poco más tarde."
+  },
   "Autre type de position. La vidéo le cite sans le développer.": {
     "en": "A different type of position. The video mentions it without going into it.",
     "es": "Otro tipo de posición. El vídeo la menciona sin desarrollarla."
@@ -283,6 +391,10 @@
     "en": "Before Nc3: the bishop is better on e3 than on d2, where it would have to go after a pin with Bb4.",
     "es": "Antes de Cc3: el alfil está mejor en e3 que en d2, adonde tendría que ir tras una clavada con Ab4."
   },
+  "Avant de reprendre, on force le roi à sortir.": {
+    "en": "Before recapturing, we force the king out.",
+    "es": "Antes de recapturar, obligamos al rey a salir."
+  },
   "Avec Df6, on retrouverait les lignes de 4... Fc5.": {
     "en": "With Qf6, we would be back in the 4... Bc5 lines.",
     "es": "Con Df6 volveríamos a las líneas de 4... Ac5."
@@ -290,6 +402,30 @@
   "Caro-Kann": {
     "en": "Caro-Kann",
     "es": "Caro-Kann"
+  },
+  "Caro-Kann 2. c4, 7... Cb6 et 10... Fe7": {
+    "en": "Caro-Kann 2. c4, 7... Nb6 and 10... Be7",
+    "es": "Caro-Kann 2. c4, 7... Cb6 y 10... Ae7"
+  },
+  "Caro-Kann 2. c4, après 6... Cc6": {
+    "en": "Caro-Kann 2. c4, after 6... Nc6",
+    "es": "Caro-Kann 2. c4, después de 6... Cc6"
+  },
+  "Caro-Kann deux cavaliers, 3... Cf6 et 4... Ce4": {
+    "en": "Caro-Kann two knights, 3... Nf6 and 4... Ne4",
+    "es": "Caro-Kann dos caballos, 3... Cf6 y 4... Ce4"
+  },
+  "Caro-Kann deux cavaliers, 3... Fg4 et Fxf3": {
+    "en": "Caro-Kann two knights, 3... Bg4 and Bxf3",
+    "es": "Caro-Kann dos caballos, 3... Ag4 y Axf3"
+  },
+  "Caro-Kann deux cavaliers, 3... d4 et 7... d3": {
+    "en": "Caro-Kann two knights, 3... d4 and 7... d3",
+    "es": "Caro-Kann dos caballos, 3... d4 y 7... d3"
+  },
+  "Caro-Kann, 2e coup": {
+    "en": "Caro-Kann, move 2",
+    "es": "Caro-Kann, jugada 2"
   },
   "Ce fichier explique pourquoi on joue ces coups, ce qu'on a écarté, et ce qu'on pourra apprendre une fois ce répertoire maîtrisé.": {
     "en": "This file explains why we play these moves, what we ruled out, and what we can learn once this repertoire is mastered.",
@@ -302,6 +438,10 @@
   "Chasse la dame, mais laisse un pion arriéré en d6.": {
     "en": "Chases the queen, but leaves a backward pawn on d6.",
     "es": "Expulsa la dama, pero deja un peón retrasado en d6."
+  },
+  "Chasse le cavalier, qui n'a pas la case h5.": {
+    "en": "Chases the knight, which cannot use the h5 square.",
+    "es": "Expulsa el caballo, que no dispone de la casilla h5."
   },
   "Chasse le cavalier.": {
     "en": "Chases the knight.",
@@ -499,6 +639,10 @@
     "en": "Defends e4 and c3 in one go.",
     "es": "Defiende e4 y c3 de una vez."
   },
+  "Défend e4 et contrôle h5.": {
+    "en": "Defends e4 and controls h5.",
+    "es": "Defiende e4 y controla h5."
+  },
   "Défend e4 simplement.": {
     "en": "Simply defends e4.",
     "es": "Defiende e4 de forma sencilla."
@@ -603,6 +747,10 @@
     "en": "Development.",
     "es": "Desarrollo."
   },
+  "Développement. Fc4 et la dame d4 visent f7 et g7 : Cg4 devient une faute.": {
+    "en": "Development. Bc4 and the queen on d4 are aimed at f7 and g7: Ng4 becomes a mistake.",
+    "es": "Desarrollo. Ac4 y la dama de d4 apuntan a f7 y g7: Cg4 se convierte en un error."
+  },
   "Dévie la dame, qui ne peut plus défendre c5.": {
     "en": "Deflects the queen, which can no longer defend c5.",
     "es": "Desvía la dama, que ya no puede defender c5."
@@ -630,6 +778,10 @@
   "Empêche Fg4 : les pièces noires manquent de cases. Plan : petit roque, Ce2-g3 et c3, avec toutes les pièces vers le roi noir.": {
     "en": "Prevents Bg4: the black pieces are short of squares. Plan: kingside castling, Ne2-g3 and c3, with all the pieces towards the black king.",
     "es": "Impide Ag4: a las piezas negras les faltan casillas. Plan: enroque corto, Ce2-g3 y c3, con todas las piezas hacia el rey negro."
+  },
+  "Empêche b5, qui chasserait le fou.": {
+    "en": "Prevents b5, which would chase the bishop.",
+    "es": "Impide b5, que expulsaría el alfil."
   },
   "En e2 plutôt qu'en f3, pour ne pas être cloué par Fg4 : on pourrait répondre f3.": {
     "en": "To e2 rather than f3, so as not to be pinned by Bg4: we could answer with f3.",
@@ -675,6 +827,10 @@
     "en": "Next come f4, Qd2 and the rooks to the centre.",
     "es": "Después f4, Dd2 y las torres al centro."
   },
+  "Entre dans la variante forcée.": {
+    "en": "Enters the forced line.",
+    "es": "Entra en la variante forzada."
+  },
   "Et encore un.": {
     "en": "And another one.",
     "es": "Y otro más."
@@ -707,6 +863,10 @@
     "en": "A simple endgame: the queenside majority can advance, and Nb5 is an idea.",
     "es": "Final sencillo: la mayoría del flanco de dama puede avanzar, y Cb5 es una idea."
   },
+  "Finale égale : on veut bloquer le pion d5 et avancer la majorité à l'aile dame.": {
+    "en": "An equal endgame: we want to block the d5 pawn and advance the queenside majority.",
+    "es": "Final igualado: queremos bloquear el peón de d5 y avanzar la mayoría del flanco de dama."
+  },
   "Force l'adversaire à se couvrir.": {
     "en": "Forces the opponent to block.",
     "es": "Obliga al rival a cubrirse."
@@ -738,6 +898,10 @@
   "Fréquent chez les amateurs, mais la dame blanche arrive au centre.": {
     "en": "Common among amateurs, but the white queen reaches the centre.",
     "es": "Frecuente entre aficionados, pero la dama blanca llega al centro."
+  },
+  "Gagne un pion, mais affaiblit beaucoup les cases noires.": {
+    "en": "Wins a pawn, but badly weakens the dark squares.",
+    "es": "Gana un peón, pero debilita mucho las casillas negras."
   },
   "Gagne un temps sur le cavalier, mais ce pion devient une cible.": {
     "en": "Gains a tempo on the knight, but this pawn becomes a target.",
@@ -790,10 +954,6 @@
   "Important avant Fe3, pour éviter Cg4.": {
     "en": "Important before Be3, to avoid Ng4.",
     "es": "Importante antes de Ae3, para evitar Cg4."
-  },
-  "Jouable, mais permet une finale connue et égale.": {
-    "en": "Playable, but allows a well-known, equal endgame.",
-    "es": "Jugable, pero permite un final conocido e igualado."
   },
   "Jouer en miroir est une erreur, mais pas aussi grave qu'on le croit.": {
     "en": "Playing in mirror fashion is a mistake, but not as serious as people think.",
@@ -1207,9 +1367,9 @@
     "en": "The move to remember: we prepare Ra3 or a5-a6 so that the queen can get back out.",
     "es": "La jugada para recordar: preparamos Ta3 o a5-a6 para que la dama pueda volver a salir."
   },
-  "Le développement simple, suivi de Fd3. Le coup le plus fin est 5. Ce2, qui refuse l'échange et cherche à piéger le cavalier, mais on ne l'a pas choisi : plus théorique.": {
-    "en": "Simple development, followed by Bd3. The subtlest move is 5. Ne2, which declines the trade and tries to trap the knight, but we did not choose it: more theoretical.",
-    "es": "El desarrollo sencillo, seguido de Ad3. La jugada más fina es 5. Ce2, que rechaza el cambio y busca atrapar el caballo, pero no la hemos elegido: es más teórica."
+  "Le développement simple, suivi de Fd3.": {
+    "en": "Simple development, followed by Bd3.",
+    "es": "El desarrollo sencillo, seguido de Ad3."
   },
   "Le fou a trop de tâches.": {
     "en": "The bishop has too many jobs.",
@@ -1226,6 +1386,10 @@
   "Le fou empêche d5.": {
     "en": "The bishop prevents d5.",
     "es": "El alfil impide d5."
+  },
+  "Le fou est bien au centre.": {
+    "en": "The bishop is well placed in the centre.",
+    "es": "El alfil está bien en el centro."
   },
   "Le fou est très actif.": {
     "en": "The bishop is very active.",
@@ -1355,9 +1519,9 @@
     "en": "The isolated pawn.",
     "es": "El peón aislado."
   },
-  "Le pion trop avancé va tomber. 8. Ced4 est aussi montré, mais on ne l'a pas choisi.": {
-    "en": "The overextended pawn will fall. 8. Ned4 is also shown, but we did not choose it.",
-    "es": "El peón demasiado avanzado va a caer. También se muestra 8. Ced4, pero no la hemos elegido."
+  "Le pion trop avancé va tomber.": {
+    "en": "The overextended pawn will fall.",
+    "es": "El peón demasiado avanzado va a caer."
   },
   "Le plan : gagner de l'espace, puis g5.": {
     "en": "The plan: gain space, then g5.",
@@ -1366,6 +1530,10 @@
   "Le plan facile : roque, puis Te1.": {
     "en": "The easy plan: castle, then Re1.",
     "es": "El plan fácil: enroque y luego Te1."
+  },
+  "Le plan habituel : gagner de l'espace.": {
+    "en": "The usual plan: gain space.",
+    "es": "El plan habitual: ganar espacio."
   },
   "Le plus gênant des petits coups : les noirs provoquent c3 pour nous priver de Cc3.": {
     "en": "The most annoying of the minor moves: Black provokes c3 to deny us Nc3.",
@@ -1383,9 +1551,13 @@
     "en": "The most logical.",
     "es": "La más lógica."
   },
-  "Le plus simple : on attaque d5. Les autres coups possibles sont 7. d4 et 7. Fb5, mais on ne les a pas choisis.": {
-    "en": "The simplest: we attack d5. The other possible moves are 7. d4 and 7. Bb5, but we did not choose them.",
-    "es": "La más sencilla: atacamos d5. Las otras jugadas posibles son 7. d4 y 7. Ab5, pero no las hemos elegido."
+  "Le plus simple : on attaque d5. La vidéo cite aussi 7. Fb5, sans le développer.": {
+    "en": "The simplest: we attack d5. The video also mentions 7. Bb5, without going into it.",
+    "es": "La más sencilla: atacamos d5. El vídeo también cita 7. Ab5, sin desarrollarla."
+  },
+  "Le plus vite possible : tant que le pion e7 est là, le pion d5 gêne beaucoup les noirs.": {
+    "en": "As quickly as possible: as long as the e7 pawn is there, the d5 pawn really hampers Black.",
+    "es": "Lo antes posible: mientras el peón de e7 siga ahí, el peón de d5 molesta mucho a las negras."
   },
   "Le premier est plus simple, avec un piège fréquent contre 4... Ff5. Le second est plus agressif, avec un pion isolé.": {
     "en": "The first is simpler, with a common trap against 4... Bf5. The second is more aggressive, with an isolated pawn.",
@@ -1535,6 +1707,10 @@
     "en": "Now it is a real threat, because the mate on f2 is gone.",
     "es": "Ahora es una amenaza real, porque ya no existe el mate en f2."
   },
+  "Maintenant il faut empêcher Cg4.": {
+    "en": "Now we must prevent Ng4.",
+    "es": "Ahora hay que impedir Cg4."
+  },
   "Maintenant il n'y a plus Da4 avec échec.": {
     "en": "Now there is no longer Qa4 with check.",
     "es": "Ahora ya no hay Da4 con jaque."
@@ -1651,6 +1827,10 @@
     "en": "We have the bishop pair, without any risk.",
     "es": "Tenemos la pareja de alfiles, sin ningún riesgo."
   },
+  "On a perdu un pion, mais le roi noir n'a plus son fou.": {
+    "en": "We have lost a pawn, but the black king no longer has his bishop.",
+    "es": "Hemos perdido un peón, pero el rey negro ya no tiene su alfil."
+  },
   "On a plus d'espace : e4 contre d6.": {
     "en": "We have more space: e4 against d6.",
     "es": "Tenemos más espacio: e4 contra d6."
@@ -1662,6 +1842,10 @@
   "On a récupéré la pièce, avec un pion de plus.": {
     "en": "We have won the piece back, with an extra pawn.",
     "es": "Hemos recuperado la pieza, con un peón de más."
+  },
+  "On a récupéré la pièce.": {
+    "en": "We have won the piece back.",
+    "es": "Hemos recuperado la pieza."
   },
   "On a récupéré le matériel.": {
     "en": "We have won the material back.",
@@ -1747,6 +1931,10 @@
     "en": "We chase the queen.",
     "es": "Expulsamos la dama."
   },
+  "On chasse le cavalier et on ouvre la grande diagonale.": {
+    "en": "We chase the knight and open the long diagonal.",
+    "es": "Expulsamos el caballo y abrimos la gran diagonal."
+  },
   "On chasse le cavalier qui contrôle e5.": {
     "en": "We chase away the knight that controls e5.",
     "es": "Expulsamos el caballo que controla e5."
@@ -1830,6 +2018,10 @@
   "On ferme et on garde l'espace.": {
     "en": "We close the position and keep the space.",
     "es": "Cerramos y conservamos el espacio."
+  },
+  "On finit le développement.": {
+    "en": "We complete development.",
+    "es": "Terminamos el desarrollo."
   },
   "On force la reprise.": {
     "en": "We force the recapture.",
@@ -1987,6 +2179,10 @@
     "en": "We take g4 away from the knight and the bishop. Next we will push the black pieces back.",
     "es": "Quitamos g4 al caballo y al alfil. Después haremos retroceder las piezas negras."
   },
+  "On prend l'espace au centre.": {
+    "en": "We take space in the centre.",
+    "es": "Ganamos espacio en el centro."
+  },
   "On prend l'espace, comme dans l'Écossaise.": {
     "en": "We take space, as in the Scotch.",
     "es": "Ganamos espacio, como en la Escocesa."
@@ -2007,9 +2203,9 @@
     "en": "We take the rook.",
     "es": "Capturamos la torre."
   },
-  "On prend le centre, comme Étienne Bacrot. 6. Fe2 puis petit roque est aussi simple, mais on ne l'a pas choisi.": {
-    "en": "We take the centre, like Étienne Bacrot. 6. Be2 then kingside castling is just as simple, but we did not choose it.",
-    "es": "Tomamos el centro, como Étienne Bacrot. 6. Ae2 y luego enroque corto es igual de sencillo, pero no lo hemos elegido."
+  "On prend le centre, comme Étienne Bacrot.": {
+    "en": "We take the centre, like Étienne Bacrot.",
+    "es": "Tomamos el centro, como Étienne Bacrot."
   },
   "On prend le centre.": {
     "en": "We take the centre.",
@@ -2026,6 +2222,14 @@
   "On prend le pion resté sans défense.": {
     "en": "We take the undefended pawn.",
     "es": "Capturamos el peón que quedó sin defensa."
+  },
+  "On prend le pion, et la tour h8 est attaquée.": {
+    "en": "We take the pawn, and the h8 rook is attacked.",
+    "es": "Capturamos el peón, y la torre de h8 está atacada."
+  },
+  "On prend le pion.": {
+    "en": "We take the pawn.",
+    "es": "Capturamos el peón."
   },
   "On prend le pion. C'est une Berlinoise inversée, avec un temps de plus.": {
     "en": "We take the pawn. It is a reversed Berlin, with an extra tempo.",
@@ -2058,6 +2262,10 @@
   "On profite de la diagonale ouverte.": {
     "en": "We take advantage of the open diagonal.",
     "es": "Aprovechamos la diagonal abierta."
+  },
+  "On profite des cases noires.": {
+    "en": "We take advantage of the dark squares.",
+    "es": "Aprovechamos las casillas negras."
   },
   "On propose l'échange, qui aide notre développement.": {
     "en": "We offer the trade, which helps our development.",
@@ -2103,6 +2311,10 @@
     "en": "We recapture and keep the file.",
     "es": "Recapturamos y conservamos la columna."
   },
+  "On reprend et on ouvre la colonne a.": {
+    "en": "We recapture and open the a-file.",
+    "es": "Recapturamos y abrimos la columna a."
+  },
   "On reprend vers l'extérieur pour ouvrir la colonne d et le fou c1. Pions doublés, mais pas graves.": {
     "en": "We recapture away from the centre to open the d-file and the c1 bishop. Doubled pawns, but nothing serious.",
     "es": "Recapturamos hacia fuera para abrir la columna d y el alfil de c1. Peones doblados, pero sin gravedad."
@@ -2114,6 +2326,10 @@
   "On retrouve exactement la position de la vidéo sur 4... Fc5.": {
     "en": "We get exactly the position from the video on 4... Bc5.",
     "es": "Llegamos exactamente a la posición del vídeo sobre 4... Ac5."
+  },
+  "On retrouve la ligne 7. Fc4 Cf6 8. d4.": {
+    "en": "We are back in the line 7. Bc4 Nf6 8. d4.",
+    "es": "Volvemos a la línea 7. Ac4 Cf6 8. d4."
   },
   "On roque avant de prendre la colonne e.": {
     "en": "We castle before taking the e-file.",
@@ -2263,6 +2479,10 @@
     "en": "Forgets the danger to the queen.",
     "es": "Olvida el peligro para la dama."
   },
+  "Ouverture": {
+    "en": "Opening",
+    "es": "Apertura"
+  },
   "Ouvre la chasse à la dame.": {
     "en": "Starts the hunt for the queen.",
     "es": "Abre la caza de la dama."
@@ -2295,6 +2515,10 @@
     "en": "Petrov, 3. Nxe5",
     "es": "Petrov, 3. Cxe5"
   },
+  "Petrov, 3e coup": {
+    "en": "Petrov, move 3",
+    "es": "Petrov, jugada 3"
+  },
   "Pions blancs abîmés, sans compensation.": {
     "en": "White's pawns are damaged, with no compensation.",
     "es": "Peones blancos dañados, sin compensación."
@@ -2302,6 +2526,10 @@
   "Pirc": {
     "en": "Pirc",
     "es": "Pirc"
+  },
+  "Pirc, 6... c6 et 8... e5": {
+    "en": "Pirc, 6... c6 and 8... e5",
+    "es": "Pirc, 6... c6 y 8... e5"
   },
   "Plan : Dd3, Tad1, Ce5, puis viser h7 ou pousser d5 au bon moment.": {
     "en": "Plan: Qd3, Rad1, Ne5, then aim at h7 or push d5 at the right moment.",
@@ -2327,6 +2555,10 @@
     "en": "Position",
     "es": "Posición"
   },
+  "Positions où deux coups sont possibles": {
+    "en": "Positions where two moves are possible",
+    "es": "Posiciones con dos jugadas posibles"
+  },
   "Possible ici, car la dame ne peut plus venir en b3.": {
     "en": "Possible here, because the queen can no longer come to b3.",
     "es": "Posible aquí, porque la dama ya no puede ir a b3."
@@ -2338,6 +2570,10 @@
   "Pourquoi": {
     "en": "Why",
     "es": "Por qué"
+  },
+  "Premier choix": {
+    "en": "First choice",
+    "es": "Primera opción"
   },
   "Prend c4 au cavalier.": {
     "en": "Takes c4 away from the knight.",
@@ -2359,6 +2595,10 @@
     "en": "Pressure on c6. Taking on c5 was also possible, with good play against the isolated pawn.",
     "es": "Presión sobre c6. También era posible capturar en c5, con buen juego contra el peón aislado."
   },
+  "Pression sur e7.": {
+    "en": "Pressure on e7.",
+    "es": "Presión sobre e7."
+  },
   "Principes": {
     "en": "Principles",
     "es": "Principios"
@@ -2379,9 +2619,9 @@
     "en": "Protects e4 once more.",
     "es": "Protege e4 una vez más."
   },
-  "Protège e4, empêche Cg4 et prépare g4. L'autre plan est 7. Fc4 suivi du petit roque et de f4 : bon aussi, mais on ne l'a pas choisi.": {
-    "en": "Protects e4, prevents Ng4 and prepares g4. The other plan is 7. Bc4 followed by kingside castling and f4: also good, but we did not choose it.",
-    "es": "Protege e4, impide Cg4 y prepara g4. El otro plan es 7. Ac4 seguido del enroque corto y de f4: también bueno, pero no lo hemos elegido."
+  "Protège e4, empêche Cg4 et prépare g4.": {
+    "en": "Protects e4, prevents Ng4 and prepares g4.",
+    "es": "Protege e4, impide Cg4 y prepara g4."
   },
   "Protège encore d5 : on garde un pion de plus.": {
     "en": "Protects d5 again: we stay a pawn up.",
@@ -2530,10 +2770,6 @@
   "Simple et sain : les quatre cavaliers. Le coup de Kasparov, 5. Cxc6 puis e5, est très bon, mais on ne l'a pas choisi : trop compliqué pour débuter.": {
     "en": "Simple and healthy: the four knights. Kasparov's move, 5. Nxc6 then e5, is very good, but we did not choose it: too complicated for beginners.",
     "es": "Sencilla y sana: los cuatro caballos. La jugada de Kasparov, 5. Cxc6 y luego e5, es muy buena, pero no la hemos elegido: demasiado complicada para empezar."
-  },
-  "Simplifie vers une égalité totale.": {
-    "en": "Simplifies towards complete equality.",
-    "es": "Simplifica hacia una igualdad total."
   },
   "Solide mais passif.": {
     "en": "Solid but passive.",
@@ -2866,6 +3102,10 @@
   "Échec, et le pion b7 va tomber.": {
     "en": "Check, and the b7 pawn will fall.",
     "es": "Jaque, y el peón de b7 va a caer."
+  },
+  "Écossaise 4... Cxd4, après 6... Cf6": {
+    "en": "Scotch 4... Nxd4, after 6... Nf6",
+    "es": "Escocesa 4... Cxd4, después de 6... Cf6"
   },
   "Écossaise, 4... Fc5": {
     "en": "Scotch Game, 4... Bc5",
