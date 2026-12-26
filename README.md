@@ -18,6 +18,7 @@ Les vidéos, l'audio et les sous-titres téléchargés restent en local, dans `s
 ## Organisation
 
 - `repertoire/` : le répertoire, un fichier PGN par ouverture. `[t=…]` dans un commentaire donne le moment de la vidéo, en secondes. Les coups marqués `$2`, `$4` ou `$6` sont des erreurs à expliquer, pas des coups du répertoire.
+- `repertoire/README.md` : les choix d'ouverture, leurs raisons et les évolutions possibles.
 - `extraction/read_board.py` : lit l'échiquier dans une vidéo et reconstruit les coups joués.
 - `extraction/check_repertoire.py` : vérifie que chaque coup est légal, a été vu à l'écran, et qu'il n'y a qu'une réponse blanche par position.
 
