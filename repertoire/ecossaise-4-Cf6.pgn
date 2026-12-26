@@ -1,0 +1,50 @@
+[Event "Écossaise 4... Cf6"]
+[Site "https://www.youtube.com/watch?v=yYHPT29F6zc"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6
+{ [t=265] Attaque e4. L'un des deux coups principaux avec 4... Fc5. } 5. Nc3
+{ [t=306] Simple et sain : les quatre cavaliers. Le coup de Kasparov, 5. Cxc6 puis e5, est très bon, mais on ne l'a pas choisi : trop compliqué pour débuter. }
+5... Bb4 { [t=641] Le meilleur : e4 est à nouveau menacé. } ( 5... d6
+{ [t=335] Solide mais passif. } 6. Be2 { [t=372] Développement tranquille. } 6... Be7 7. O-O
+{ [t=373] Le roi est à l'abri. } 7... O-O 8. Be3
+{ [t=377] La dame protège encore g4 : pas de Cg4. } 8... Re8 9. f4 { [t=382] On prend l'espace. }
+9... Bd7 10. Bf3
+{ [t=398] Renforce e4, le seul point faible. Plans : h3 pour éviter Cg4, tours au centre, et un cavalier en d5. }
+) ( 5... Bc5 { [t=500] Attaque d4. } 6. Be3
+{ [t=507] Défend, et menace Cxc6 qui découvre l'attaque sur c5. } 6... Bb6 7. Nf5
+{ [t=520] Attaque g7 et propose l'échange des fous. } 7... O-O 8. Bxb6
+{ [t=531] On échange les fous de cases noires. } 8... axb6 9. Ne3
+{ [t=533] Très bonne case : il contrôle d5, f5 et g4. } 9... Re8 10. Bd3
+{ [t=602] Défend e4 simplement. } ( 10. f3 $6
+{ [t=550] Tentant, mais le roi est encore au centre. } 10... d5
+{ [t=554] La position s'ouvre et le jeu devient très tendu. } 11. Ncxd5 Nxd5 12. Nxd5 Be6 13. Nc3
+Qh4+ { [t=569] Échec gênant : il faut affaiblir le roque. } ) 10... d6 11. O-O
+{ [t=610] Ensuite f4, Dd2 et les tours au centre. } ) 6. Nxc6
+{ [t=655] Il faut échanger d'abord : après 6. Fd3 tout de suite, le cavalier d4 ne serait plus défendu par la dame. }
+6... bxc6 { [t=689] Reprend vers le centre. } ( 6... dxc6 7. Qxd8+
+{ [t=660] On échange les dames : les noirs ont des pions c doublés. } 7... Kxd8 8. Bd2
+{ [t=662] Défend le cavalier. Finale agréable pour les blancs, qui ont quatre pions contre trois à l'aile roi. }
+) 7. Bd3 { [t=693] Maintenant on défend e4. } 7... d5 { [t=695] Les noirs contestent le centre. }
+8. exd5 { [t=706] On échange pour ouvrir le jeu. } 8... cxd5 9. O-O { [t=709] Roi à l'abri. } 9...
+O-O 10. Bg5 { [t=713] Cloue le cavalier f6 et menace le pion d5. } 10... c6
+{ [t=899] Le plus joué : défend d5. } ( 10... Re8 { [t=733] Oublie la menace. } 11. Bxf6
+{ [t=737] On supprime le défenseur de d5. } 11... Qxf6 ( 11... gxf6 12. Nxd5
+{ [t=755] Un pion de plus, et la structure noire est détruite. } ) 12. Nxd5
+{ [t=742] Attaque la dame et le fou b4. } ) ( 10... Bxc3
+{ [t=769] Double les pions, mais donne la paire de fous. } 11. bxc3
+{ [t=775] Dans une position ouverte, les deux fous sont un avantage durable. } 11... c6 12. Qf3
+{ [t=785] Garde la pression sur f6. } 12... h6 13. Bh4 { [t=849] On garde le clouage. } 13... g5
+14. Bg3 { [t=853] Les pions noirs avancés laissent des cases faibles, et le fou ira en e5. } ) 11.
+Qf3
+{ [t=936] Garde le clouage et libère d1 et e1 pour les tours. Il ne faut pas prendre en f6 sans raison : on perdrait la paire de fous. }
+11... Be7 { [t=981] Fd6 est bon aussi. } ( 11... Re8 12. h3
+{ Choix personnel, d'après l'explication de la vidéo : h3 empêche Fg4. } ( 12. Rad1 $2
+{ [t=1024] Oublie le danger pour la dame. } 12... h6 13. Bh4 g5 14. Bg3 Bg4
+{ [t=1035] Fourchette sur la dame et la tour. } ) ) 12. h3
+{ [t=1005] Coup préventif très utile : sans lui, h6, g5 et Fg4 peuvent enfermer la dame. Ensuite Tfe1, puis Ce2-d4-f5 vers le roi noir. }
+12... h6 { [t=1127] Regarde toujours si le sacrifice Fxh6 marche. } *

@@ -1,0 +1,54 @@
+[Event "Écossaise : introduction"]
+[Site "https://www.youtube.com/watch?v=QRSg2GNkcRA"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4
+{ [t=30] L'Écossaise : on ouvre le centre tout de suite et on menace de gagner le pion e5. } 3...
+exd4 { [t=554] La réponse normale. } ( 3... d6
+{ [t=44] Défend e5, mais permet l'échange des dames. } 4. dxe5
+{ [t=56] On échange, puis on prend en d8 pour priver le roi noir du roque. } 4... dxe5 ( 4... Nxe5
+5. Nxe5 { [t=511] On échange aussi les cavaliers : même finale, encore meilleure pour les blancs. }
+5... dxe5 6. Qxd8+ { [t=515] Le roi noir ne pourra plus roquer. } 6... Kxd8 7. Bc4
+{ [t=524] Attaque f7 tout de suite. Ensuite Fe3, grand roque et f4. } 7... f6 ) 5. Qxd8+
+{ [t=65] Le roi doit reprendre : si le cavalier reprend, e5 tombe. } 5... Kxd8 6. Bc4
+{ [t=124] Développe le fou en attaquant f7. } 6... f6
+{ [t=265] Défend e5, et il n'y a plus de pion en f7 à attaquer. } ( 6... Be6
+{ [t=139] Propose l'échange des fous, au prix de pions doublés. } 7. Bxe6
+{ [t=144] On double les pions e. } 7... fxe6 8. Be3
+{ [t=197] Puis grand roque et Cb1-d2-c4 pour attaquer e5. En c3, le cavalier n'aurait pas d'avenir, car e6 contrôle d5. }
+) 7. Be3
+{ [t=285] Avant Cc3 : le fou est mieux en e3 qu'en d2, où il devrait aller après un clouage par Fb4. }
+( 7. Nc3 $6 { [t=289] Moins précis. } 7... Bb4 { [t=291] Le clouage gêne les blancs. } ) 7... Bd6
+8. Nc3 { [t=321] Le cavalier vise d5 et b5. } 8... a6 9. O-O-O
+{ [t=331] L'avance de développement est temporaire : il faut ouvrir le jeu, par exemple avec Ch4, g3 et f4. }
+9... b5 10. Be2 { [t=437] On recule, puis a4 attaquera les pions noirs. Autre idée : Cd2-c4. } ) (
+3... f6 $6 { [t=559] Très affaiblissant : la diagonale a2-g8 et la case h5 s'ouvrent. } 4. Bc4
+{ [t=579] On profite de la diagonale ouverte. } ) 4. Nxd4
+{ [t=613] On reprend du cavalier, bien placé au centre. } 4... Nxd4
+{ [t=627] Fréquent chez les amateurs, mais la dame blanche arrive au centre. } 5. Qxd4
+{ [t=629] La dame ne peut plus être chassée par un cavalier en c6, et elle gêne la sortie du fou f8 en visant g7. }
+5... d6 { [t=844] Le coup le plus courant à ce niveau : il évite e5 après Cf6. } ( 5... Nf6 6. e5
+{ [t=686] On chasse le cavalier, qui n'a pas de bonne case. } 6... Nh5 ( 6... Ng8
+{ [t=727] Un retour à la maison : les blancs ont une grande avance de développement. } ) 7. g4
+{ [t=711] Le cavalier est enfermé. } ) ( 5... c5 $6
+{ [t=742] Chasse la dame, mais laisse un pion arriéré en d6. } 6. Qd3
+{ [t=755] On garde la dame sur la colonne d, face au futur pion faible. } 6... d6 7. Nc3
+{ [t=758] Puis Ff4 et grand roque pour attaquer d6. } ) ( 5... Ne7
+{ [t=805] Veut chasser la dame par Cc6. } 6. Nc3
+{ [t=817] On se développe pendant que les noirs perdent des temps. } 6... Nc6 7. Qe3
+{ [t=821] Une bonne case pour la dame. } 7... Be7
+{ [t=827] Ensuite Fd2, grand roque et attaque sur l'aile roi. } ) ( 5... Qf6
+{ [t=1236] Propose l'échange des dames. } 6. e5 { [t=1243] On gagne un temps sur la dame. } 6...
+Qb6 7. Qxb6 { [t=1254] On accepte l'échange, qui double les pions b. } 7... axb6 8. Bf4
+{ [t=1256] Il faut le jouer tout de suite : les noirs ne peuvent plus pousser d6 sans abîmer leurs pions. }
+( 8. Be2 $6 { [t=1324] Trop lent. } 8... d6 { [t=1325] Les noirs se libèrent et égalisent. } ) ) 6.
+Nc3 { [t=858] Développement naturel, qui prépare le grand roque. } 6... Nf6 7. f3
+{ [t=881] Protège e4, empêche Cg4 et prépare g4. L'autre plan est 7. Fc4 suivi du petit roque et de f4 : bon aussi, mais on ne l'a pas choisi. }
+7... Be7 8. Be3
+{ [t=892] Le fou soutient l'attaque sans gêner g4-g5 : en g5, il bloquerait les pions. } 8... O-O
+9. O-O-O { [t=896] Roques opposés : place à l'attaque sur le roi. } 9... Be6 10. g4
+{ [t=909] Plan : h4, h5, g5 et g6 pour ouvrir des colonnes. Le fou f1 peut attendre. } *

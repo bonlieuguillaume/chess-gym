@@ -1,0 +1,89 @@
+[Event "Caro-Kann, 2. c4 (agressif)"]
+[Site "https://www.youtube.com/watch?v=U43qc4v9wC4"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 c6 2. c4
+{ [t=74] Un coup rare et agressif : on sort les noirs de leurs positions solides. Le prix à payer : un adversaire bien préparé peut égaliser. }
+2... d5 ( 2... e5 { [t=1742] Très rare : les noirs renoncent à d5. } 3. Nf3
+{ [t=1751] On développe en attaquant e5. } 3... d6 4. d4 { [t=1752] On prend tout le centre. } 4...
+Nd7 5. Nc3
+{ [t=1754] Développement tranquille : les noirs sont à l'étroit. Ensuite Fe2, petit roque, h3 et Fe3. }
+) 3. cxd5 { [t=86] On échange. } 3... cxd5 4. exd5
+{ [t=88] Les blancs auront un pion d isolé et des pièces actives. } 4... Nf6 ( 4... Qxd5 $6
+{ [t=1392] La dame sort trop tôt. } 5. Nc3 { [t=1397] On gagne un temps. } 5... Qa5 ( 5... Qd8 6.
+d4 { [t=1403] La dame a fait un aller-retour : on a deux temps d'avance. } ) 6. d4
+{ [t=1434] On prend le centre. } 6... Nf6 7. Nf3 { [t=1436] Développement. } 7... e6 8. Bd3
+{ [t=1438] Ici le fou est bien en d3 : il n'y a plus de pièce en d5 à attaquer. } 8... Be7 9. O-O
+{ [t=1440] On roque. } 9... O-O 10. Re1
+{ [t=1442] La tour servira contre la dame, sur la case e5. } 10... Nc6 11. a3
+{ [t=1446] Évite Cb4 et prépare b4, qui attaquera la dame. } 11... Rd8 ( 11... Nb4 $2 12. axb4
+{ [t=1453] On sacrifie la tour. } 12... Qxa1 13. Qb3 { [t=1455] La dame noire est enfermée. } ) 12.
+Bf4 { [t=1473] La dame n'a presque plus de cases. } 12... Qh5 ( 12... Bd7 $2 13. b4
+{ [t=1485] On attaque la dame. } 13... Qh5 ( 13... Qb6 14. Na4 { [t=1490] La dame est perdue. } )
+14. b5 { [t=1498] On chasse le cavalier qui contrôle e5. } 14... Nb8 15. Re5
+{ [t=1501] Maintenant la tour attaque la dame. } 15... Qg4 16. Be3
+{ [t=1509] La dame est enfermée : h3 arrive. } ) ( 12... b6 $2 13. Ne5
+{ [t=1530] Ouvre la chasse à la dame. } 13... Nxe5 14. Rxe5 { [t=1534] La dame n'a plus de case. }
+) 13. Bc7 { [t=1549] Attaque la tour. } 13... Rd7 14. Bg3
+{ [t=1551] Le fou revient, la tour noire est mal placée. } 14... b6 15. Bb5
+{ [t=1553] Attaque le cavalier c6 et gêne tout le camp noir. } ) 5. Nc3
+{ [t=99] On développe en défendant d5. } 5... Nxd5 ( 5... g6 $6
+{ [t=1612] Une inversion de coups fréquente, mais elle nous laisse garder d5. } 6. Bc4
+{ [t=1622] On protège le pion d5. } 6... Bg7 7. Nf3 { [t=1625] Développement. } 7... Nbd7 8. d3
+{ [t=1627] Très important : d3 et non d4. Les noirs n'auront pas de cible en d4 pour récupérer le pion. }
+8... Nb6 9. Qb3 { [t=1640] Protège encore d5 : on garde un pion de plus. } ) 6. Nf3
+{ [t=109] La position de base. } 6... Nc6 ( 6... Bg4 $2 { [t=128] Le clouage ne marche pas. } 7.
+Bc4 { [t=162] Attaque le cavalier d5. } 7... e6 ( 7... Nf6 8. Bxf7+ { [t=175] Le classique. } 8...
+Kxf7 9. Ne5+ { [t=177] Fourchette. } 9... Kg8 10. Nxg4
+{ [t=180] On a récupéré la pièce, avec un pion de plus. } 10... Nxg4 $2 11. Qb3+
+{ [t=185] Attention au roi. } 11... e6 12. Qxe6# { [t=188] Mat. } ) 8. Qa4+
+{ [t=210] Le fou g4 ne peut plus revenir en d7. } 8... Nc6 9. Bxd5
+{ [t=218] L'ordre est important. } 9... exd5 10. Qxg4 { [t=225] Une pièce de plus. } ) ( 6... Bf5
+$6 { [t=237] Le fou quitte la défense de b7. } 7. Qb3 { [t=240] Double attaque sur b7 et d5. } 7...
+Nb6 8. Bb5+ { [t=250] On gagne un temps. } 8... Nc6 9. Ne5
+{ [t=261] On attaque c6 et f7 : la défense est très difficile. } ) ( 6... Nxc3 7. bxc3
+{ [t=1200] Des pions c3 et d4 côte à côte, et de l'espace au centre. } 7... g6 ( 7... Qc7
+{ [t=1216] Veut empêcher d4. } 8. d4 { [t=1220] On le joue quand même. } 8... Qxc3+ $2
+{ [t=1224] Le pion est empoisonné. } 9. Bd2 { [t=1228] On gagne un temps. } 9... Qc7 10. Rc1
+{ [t=1234] Encore un temps, et la colonne c. } 10... Qd8 ( 10... Nc6 11. d5
+{ [t=1241] Le cavalier est cloué devant la dame. } ) 11. Ne5
+{ [t=1249] Toutes nos pièces arrivent. } 11... Nc6 12. Bb5 { [t=1258] Cloue le cavalier. } 12...
+Bd7 13. Rxc6 { [t=1259] On élimine le défenseur. } 13... bxc6 14. Qf3
+{ [t=1263] Menace mat en f7. } 14... f6 15. Qh5+ { [t=1270] Le roi est exposé. } 15... g6 16. Nxg6
+{ [t=1272] Menace l'échec à la découverte. } 16... hxg6 17. Qxg6# { [t=1275] Mat. } ) 8. d4
+{ [t=1295] On prend le centre. } 8... Bg7 9. Bd3
+{ [t=1296] Développement simple, puis petit roque, Te1, Fg5 et Dd2. Le plan h4-h5 attaque le roi. }
+) 7. Bc4
+{ [t=303] Le plus simple : on attaque d5. Les autres coups possibles sont 7. d4 et 7. Fb5, mais on ne les a pas choisis. }
+( 7. d4 $6 { [t=905] Jouable, mais permet une finale connue et égale. } 7... Bg4 8. Qb3 Bxf3 9.
+gxf3 e6 10. Qxb7 Nxd4 11. Bb5+ Nxb5 12. Qc6+ Ke7 13. Qxb5 Qd7 ) 7... e6
+{ [t=552] Défend le cavalier. } ( 7... Nf6 { [t=313] Le recul naturel. } 8. d4
+{ [t=318] Le pion isolé : il donne de l'espace et des pièces actives. } 8... e6 ( 8... Bg4 $2 9. d5
+{ [t=339] Le cavalier c6 est attaqué. } 9... Ne5 10. Nxe5 { [t=353] On laisse la dame. } 10... Bxd1
+11. Bb5+ { [t=355] Après Cd7, on prend tout en d7 et on garde une pièce de plus. } ) ( 8... Bf5 $2
+9. Qb3 { [t=377] Double attaque sur f7 et b7. } ) 9. O-O { [t=392] On roque. } 9... Be7 10. Re1
+{ [t=400] La tour prend la colonne e. } 10... O-O 11. Bf4
+{ [t=440] On garde les pièces : les noirs manquent de place. } 11... b6 ( 11... Bd7
+{ [t=445] Le fou reste enfermé derrière ses pions. } ) 12. a3 { [t=460] Empêche Cb4. } 12... Bb7
+{ [t=465] Plan : Dd3, Tad1, Ce5, puis viser h7 ou pousser d5 au bon moment. } ) ( 7... Nb6
+{ [t=769] Le meilleur coup : gagne un temps sur le fou. } 8. Bb3
+{ [t=773] Le fou garde sa diagonale. } 8... Bf5
+{ [t=785] Possible ici, car la dame ne peut plus venir en b3. } ( 8... g6 9. d4
+{ [t=994] Prépare la poussée d5, à jouer dès que possible contre g6. } 9... Bg7 ) 9. d4
+{ [t=798] Le centre. } 9... e6 10. O-O { [t=802] On roque. } 10... Be7 11. Be3
+{ [t=861] On garde du jeu, avec Tc1, a3 et Dd2. } ( 11. d5 $6
+{ [t=806] Simplifie vers une égalité totale. } ) 11... O-O ) 8. O-O { [t=558] On roque. } 8... Be7
+9. d4 { [t=559] Le pion isolé. } 9... O-O 10. Re1
+{ [t=599] On garde les options au lieu d'échanger tout de suite. } ( 10. Nxd5 $6
+{ [t=573] Trop tôt : la structure devient symétrique. } 10... exd5 11. Bb3 Bg4
+{ [t=576] Les pièces noires sont bien placées. } ) 10... b6 ( 10... Bf6 { [t=680] Prépare Cce7. }
+11. Bb3 { [t=686] Le fou se met à l'abri. } 11... Nce7 12. Ne5
+{ [t=699] La belle case du cavalier. } 12... b6 13. Ng4
+{ [t=735] Le cavalier va attaquer le fou f6 : on obtient souvent la paire de fous. } ) 11. Nxd5
+{ [t=605] Maintenant oui : b6 a affaibli c6. } 11... exd5 12. Bb5
+{ [t=608] On gagne un temps sur le cavalier c6. } 12... Bb7 13. Bf4
+{ [t=634] Nos pièces sont mieux placées. La suite : Tc1 et Ce5. } *

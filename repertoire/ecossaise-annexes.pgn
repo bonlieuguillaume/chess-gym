@@ -1,0 +1,35 @@
+[Event "Écossaise : variantes annexes"]
+[Site "https://www.youtube.com/watch?v=TDP2whVWgZs"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bb4+
+{ [t=375] Le plus gênant des petits coups : les noirs provoquent c3 pour nous priver de Cc3. } (
+4... Qf6 { [t=139] Attaque d4 une deuxième fois. } 5. Be3 { [t=151] On défend en se développant. }
+5... Bc5 ( 5... Bb4+ 6. c3
+{ [t=196] Chasse le fou. Avec la dame en f6, cet échec n'a pas de sens pour les noirs. } ) 6. c3
+{ [t=161] On retrouve exactement la position de la vidéo sur 4... Fc5. } ) ( 4... Nge7
+{ [t=211] Soutient c6, mais bloque le fou f8. } 5. Nc3 { [t=225] Développement naturel. } 5... Nxd4
+6. Qxd4 { [t=240] La dame arrive au centre avec gain de temps. } 6... Nc6 7. Qe3
+{ [t=242] Ensuite Fd2 et grand roque, comme dans la vidéo d'introduction. } ) ( 4... g6
+{ [t=267] Le fou ira en g7. } 5. Nc3 { [t=269] Développement naturel. } 5... Bg7 6. Be3
+{ [t=273] Défend d4 contre le fou g7. } 6... Nge7 7. Qd2 { [t=281] Prépare le grand roque et Fh6. }
+7... O-O 8. O-O-O { [t=284] Roques opposés. } 8... d6 9. h4
+{ [t=312] Attaque classique : h5, Fh6, puis mat sur la colonne h. } 9... h5 10. f3
+{ [t=343] Prépare g4 pour ouvrir quand même des lignes. } ) 5. c3 { [t=379] On chasse le fou. }
+5... Bc5 6. Be3 { [t=384] Défend d4, comme contre 4... Fc5. } 6... Bb6
+{ [t=399] Avec Df6, on retrouverait les lignes de 4... Fc5. } 7. Nf5
+{ [t=413] Attaque g7 et propose l'échange des fous de cases noires. } 7... Bxe3 ( 7... g6 8. Bxb6
+{ [t=422] On échange d'abord. } 8... axb6 9. Ne3
+{ [t=425] Même plan que dans la ligne principale : f3, puis c4. } 9... Nf6 ) 8. Nxe3
+{ [t=445] Le cavalier contrôle d5 et f5, comme souvent dans l'Écossaise. } 8... Nf6 9. f3
+{ [t=466] Important : soutient e4 et empêche les noirs de se libérer par d5. } ( 9. Bd3 $6
+{ [t=472] Défend e4, mais laisse passer d5. } 9... d5 { [t=474] Les noirs se libèrent d'un coup. }
+) 9... O-O 10. c4
+{ [t=545] L'étau : les noirs n'auront plus la poussée d5, et c3 redevient libre pour le cavalier. }
+10... d6 11. Nc3 { [t=560] Sa meilleure case. } 11... Be6 12. Qd2
+{ [t=567] Puis Fe2, petit roque, Tad1, et un jour Cd5 ou f4. Rien ne presse : les noirs n'ont pas de plan actif. }
+*

@@ -1,0 +1,71 @@
+[Event "Française, variante d'échange"]
+[Site "https://www.youtube.com/watch?v=mEbo4CeJtbE"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 e6 { [t=78] La Française : les noirs préparent d5, mais leur fou c8 est enfermé. } 2. d4
+{ [t=79] On prend le centre. } 2... d5 3. exd5
+{ [t=173] La variante d'échange. Les coups les plus joués sont 3. Cc3 et 3. Cd2, mais on ne les a pas choisis : ici, les plans sont plus simples. }
+3... exd5 4. Nf3
+{ [t=183] Structure symétrique, mais on a un temps d'avance. Les clés : la colonne e et la case e5. }
+4... Nf6 { [t=759] Le plus logique. } ( 4... Bg4
+{ [t=232] Un clouage naturel, mais on a une bonne réponse. } 5. h3
+{ [t=242] On pose la question au fou. } 5... Bh5 ( 5... Bxf3 6. Qxf3
+{ [t=248] On a la paire de fous dans une position ouverte. } ) 6. Qe2+
+{ [t=282] L'astuce : un échec qui casse l'harmonie des pièces noires. Notre fou f1 sortira par g2. }
+6... Qe7 ( 6... Be7 $2 7. Qb5+ { [t=298] Échec, et le pion b7 va tomber. } ) 7. Be3
+{ [t=329] On garde les dames et on prépare le grand roque. } 7... Nc6 ( 7... Qb4+ 8. c3
+{ [t=348] On défend b2 et on chasse la dame : aucun danger. } ) 8. g4
+{ [t=363] On peut se le permettre, car on ne fera pas le petit roque. } 8... Bg6 9. Nc3
+{ [t=366] Attaque d5. } 9... O-O-O 10. O-O-O
+{ [t=382] On a une pièce mieux placée, et les noirs ne savent pas sortir leur fou f8. } 10... f6
+{ [t=443] Empêche Ce5. } ( 10... a6 $2 11. Ne5
+{ [t=416] Le cavalier s'installe : g6 et c6 sont attaqués. } ) 11. a3
+{ [t=456] Une précaution utile : retire la case b4 aux noirs. } 11... Qd7 12. Nd2
+{ [t=496] Prépare f4-f5, et Fg2 qui attaquera d5. } 12... Bd6 ) ( 4... Bf5 5. Bd3
+{ [t=562] On propose l'échange, qui aide notre développement. } 5... Bxd3 6. Qxd3
+{ [t=565] On reprend en développant la dame, qui vise b5. } 6... c6 7. O-O
+{ [t=574] On roque avant de prendre la colonne e. } 7... Bd6 ( 7... Nf6 8. Re1+
+{ [t=580] L'échec gênant. } 8... Be7 9. Qe2
+{ [t=584] Le fou e7 est cloué : les noirs ne peuvent pas roquer facilement. } ) 8. Re1+
+{ [t=610] On prend la colonne ouverte. } 8... Ne7 9. b3 { [t=614] Prépare c4. } 9... O-O 10. c4
+{ [t=617] On attaque le centre. } 10... Nd7 ( 10... dxc4 11. bxc4
+{ [t=620] On a deux pions centraux côte à côte. } ) 11. Bg5 { [t=634] Provoque f6. } 11... f6 12.
+Bd2 { [t=646] On recule content : la case e6 est affaiblie. } ) ( 4... c5 $6
+{ [t=683] Trop ambitieux sans développement. } 5. Bb5+ { [t=693] Développe avec échec. } 5... Nc6
+6. O-O { [t=698] On roque. } 6... Nf6 7. Re1+ { [t=700] Encore un échec. } 7... Be7 8. Ne5
+{ [t=706] Pression sur c6. Prendre en c5 était possible aussi, avec un bon jeu contre le pion isolé. }
+) 5. Bd3 { [t=762] Le fou vise h7. } 5... Bd6 6. O-O { [t=829] Le plan facile : roque, puis Te1. }
+6... O-O ( 6... Bg4 $6 { [t=859] Les noirs oublient leur roi. } 7. Re1+
+{ [t=861] L'échec est très gênant avant le roque. } ) 7. h3
+{ [t=837] Une précaution : interdit Fg4, le clouage le plus gênant. } 7... h6 ( 7... Re8 8. Bg5
+{ [t=879] On cloue, alors que les noirs ne peuvent plus le faire. } 8... h6 9. Bh4
+{ [t=889] On garde le clouage. } 9... Nbd7 10. Nc3 { [t=893] Développement. } 10... c6 11. Qd2
+{ [t=896] Relie les tours. } 11... Qc7 ( 11... Nf8 { [t=949] Libère le fou c8. } 12. Rae1
+{ [t=949] Les tours sur la colonne e. } 12... Be6 13. Ne5 { [t=971] La case clé. Ensuite f4-f5. } )
+12. Rae1 { [t=903] Toutes nos pièces jouent, pas la tour a8 ni le fou c8. } 12... Rxe1 13. Rxe1
+{ [t=905] On garde la colonne e. } 13... b5 14. Ne5
+{ [t=918] Le cavalier sur sa case de rêve : si les noirs le prennent, la colonne e les punit. } )
+8. Re1 { [t=997] On prend la colonne ouverte. } 8... Re8 9. Nc3 { [t=1000] Attaque d5. } 9... c6
+{ [t=1114] Consolide d5. } ( 9... Nc6 $2 { [t=1006] Copier une fois de trop. } 10. Rxe8+
+{ [t=1009] On échange d'abord. } 10... Qxe8 ( 10... Nxe8 11. Nxd5
+{ [t=1013] Le pion d5 n'est plus défendu. } ) 11. Nb5
+{ [t=1022] On va prendre le fou d6 ou le pion c7. } 11... Nb4 ) ( 9... Rxe1+ 10. Qxe1
+{ [t=1042] On reprend et on garde la colonne. } 10... Nc6 11. a3
+{ [t=1050] Empêche Cb4, qui attaquerait notre fou. } 11... a6 12. Ne2
+{ [t=1061] Souplesse : le cavalier va en g3 et libère c3. } 12... Ne7 13. Ng3
+{ [t=1076] Vise f5 et h5. } 13... Ng6 14. Ne5 { [t=1084] On arrive le premier sur la case clé. }
+14... Qe8 15. f4 { [t=1091] On soutient le cavalier : petit avantage d'espace. } ) 10. Ne5
+{ [t=1130] Le cavalier sur sa case de rêve. } 10... Nbd7 11. Bf4 { [t=1137] On le soutient. } 11...
+Qc7 { [t=1141] Attaque encore e5. } 12. Qf3
+{ [t=1145] Le coup à retenir : le pion ou le cavalier e5 est défendu tactiquement. } 12... Nxe5 13.
+dxe5 { [t=1154] On reprend. } 13... Rxe5 { [t=1190] Le mieux, mais il donne la qualité. } ( 13...
+Bxe5 $2 14. Rxe5 { [t=1157] On maintient la pression. } 14... Rxe5 15. Qg3
+{ [t=1161] Double menace : la tour e5 est clouée devant la dame, et h6 est faible. } 15... Nd7 16.
+Bxh6 { [t=1168] Le pion g7 est cloué. } 16... g6 17. Bxg6
+{ [t=1172] L'attaque passe : après fxg6, on reprend avec la dame. } 17... fxg6 ) 14. Bxe5
+{ [t=1192] On prend la tour. } 14... Bxe5 15. Re2
+{ [t=1195] On garde une qualité de plus et on doublera les tours. } 15... Bd7 *

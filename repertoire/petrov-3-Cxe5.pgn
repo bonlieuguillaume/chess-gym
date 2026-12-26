@@ -1,0 +1,58 @@
+[Event "Petrov 3. Cxe5"]
+[Site "https://www.youtube.com/watch?v=v--PnkVe_ZY"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nf6
+{ [t=65] La Petrov, ou défense russe : les noirs contre-attaquent e4 au lieu de défendre e5. } 3.
+Nxe5
+{ [t=193] On prend le pion. L'autre choix cohérent est 3. Cc3, qui peut mener à l'Écossaise : voir l'autre fichier sur la Petrov. }
+3... d6 { [t=661] Le bon coup : on chasse le cavalier avant de reprendre e4. } ( 3... Nxe4
+{ [t=200] Jouer en miroir est une erreur, mais pas aussi grave qu'on le croit. } 4. Qe2
+{ [t=208] Attaque le cavalier e4. } 4... Qe7 { [t=241] La meilleure défense. } ( 4... Nf6 $4
+{ [t=212] Le réflexe qui perd. } 5. Nc6+ { [t=214] Échec à la découverte : la dame d8 est perdue. }
+) ( 4... d5 $2 { [t=234] Défend le cavalier, mais il est cloué sur la colonne e. } 5. d3
+{ [t=234] On attaque la pièce clouée. } ) 5. Qxe4 { [t=246] On prend, et la dame défend e5. } 5...
+d6 { [t=254] Le cavalier e5 est cloué : les noirs regagnent la pièce. } 6. d4
+{ [t=261] On soutient e5 : on gardera un pion de plus. } 6... dxe5 7. dxe5 Nc6 8. Nc3
+{ [t=288] Simple et fort : Cd5 arrive. } 8... Qxe5 ( 8... Nxe5 $6 9. Nd5
+{ [t=302] Attaque la dame et c7. } ) 9. Qxe5+
+{ [t=293] On échange : l'avance de développement compte aussi en finale. } 9... Nxe5 10. Bf4
+{ [t=317] Développe en attaquant le cavalier. } 10... Bd6 ( 10... f6 11. O-O-O
+{ [t=366] On mobilise les tours. } 11... Bd7 12. Nb5 { [t=368] On cherche la paire de fous. } 12...
+Bxb5 13. Bxb5+ { [t=375] Voilà la paire de fous, dans une position ouverte. } 13... c6 14. Ba4
+{ [t=376] On la garde. } ) 11. Bg3
+{ [t=328] D'abord ce recul : Cb5 tout de suite permettrait Cf3+ et le fou f4 tomberait. } 11... Bd7
+12. Ne4 { [t=335] Va prendre le fou d6. } 12... O-O-O 13. Nxd6+
+{ [t=338] Paire de fous et pion d6 faible : un avantage sans risque. } ) ( 3... d5 $6
+{ [t=424] Un gambit douteux, mais piégeux en blitz. } 4. exd5 { [t=436] On accepte. } 4... Qxd5 5.
+d4
+{ [t=489] On défend le cavalier au lieu de le reculer : pas de Fg4 gênant. C'est la recette de Maxime Vachier-Lagrave. }
+5... Nc6 6. Nxc6 { [t=518] On simplifie. } 6... Qxc6 7. Qe2+
+{ [t=523] Force l'adversaire à se couvrir. } 7... Be7 8. Qb5
+{ [t=529] On échange les dames, avec un pion de plus en finale. Elle demande encore de la technique. }
+) ( 3... Qe7 $6 { [t=602] La dame bloque son propre fou. } 4. d4
+{ [t=611] Développement logique. Ensuite Fe2, Cc3 et Te1 feront perdre des temps à la dame. } ) 4.
+Nf3
+{ [t=664] Le coup sérieux. Le sacrifice 4. Cxf7 est amusant en blitz, mais on ne l'a pas choisi. }
+( 4. Nxf7 $6
+{ [t=669] Deux pions pour la pièce : amusant en blitz, mais normalement les noirs sont bien. } 4...
+Kxf7 5. d4 ) 4... Nxe4 5. Nc3
+{ [t=746] Un plan simple au lieu de la théorie : on échange en c3 et on se développe vite. Le coup le plus joué est 5. d4, mais on ne l'a pas choisi : plus symétrique et plus théorique. }
+5... Nf6
+{ [t=1029] Recule en restant solide. Attention : la réponse principale 5... Cxc3 n'est pas traitée dans cette vidéo. }
+( 5... Bf5 $4 { [t=848] Une faute célèbre, jouée même par des maîtres. } 6. Qe2
+{ [t=917] Le cavalier est cloué sur la colonne e. } 6... Qe7 ( 6... d5 7. d3
+{ [t=927] Le cavalier cloué est perdu. } ) 7. Nd5 { [t=937] Attaque la dame et c7. } 7... Qd7 8. d3
+{ [t=944] Le cavalier e4 est perdu. } ) ( 5... d5 $2
+{ [t=989] Défend le cavalier, mais permet le clouage. } 6. Qe2
+{ [t=992] Cloue le cavalier et menace d3. } 6... Be7 7. Nxe4 { [t=1002] On gagne un pion. } 7...
+dxe4 8. Qxe4 { [t=1004] Un pion de plus sans raison. } 8... O-O 9. Bc4
+{ [t=1008] Et on se développe. } ) 6. d4 { [t=1035] On prend le centre. } 6... Be7 ( 6... d5
+{ [t=1038] On arrive dans une Française d'échange : voir ce fichier. } ) 7. Bd3
+{ [t=1085] Le fou vise h7. } 7... O-O 8. h3
+{ [t=1089] Empêche Fg4 : les pièces noires manquent de cases. Plan : petit roque, Ce2-g3 et c3, avec toutes les pièces vers le roi noir. }
+*

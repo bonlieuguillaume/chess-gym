@@ -1,0 +1,58 @@
+[Event "Défense Alekhine"]
+[Site "https://www.youtube.com/watch?v=tSPF5klmL8g"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Répertoire"]
+[Black "Adversaire"]
+[Result "*"]
+
+1. e4 Nf6 { [t=38] L'Alekhine : les noirs attaquent e4 et nous provoquent pour qu'on avance trop. }
+2. e5 { [t=45] On chasse le cavalier. } 2... Nd5 3. d4 { [t=58] On prend le centre. } 3... d6
+{ [t=61] Les noirs contestent le centre et libèrent leur fou. } 4. c4
+{ [t=100] On gagne encore un temps sur le cavalier. } 4... Nb6 5. exd6
+{ [t=116] Un choix simple : on garde un centre compact. Le coup agressif f4, avec quatre pions, n'a pas été choisi : trop de faiblesses derrière soi. }
+5... exd6 { [t=134] La reprise symétrique. } ( 5... cxd6
+{ [t=394] La reprise asymétrique : le fou ira en g7. } 6. Nc3 { [t=406] Développement naturel. }
+6... g6 7. Be3 { [t=415] Défend d4 contre le futur fou g7. } 7... Bg7 8. Rc1
+{ [t=423] La tour quitte la grande diagonale et soutient c4. } 8... O-O 9. b3
+{ [t=426] Défend c4 et vide la diagonale : la position est prête. } 9... Nc6
+{ [t=435] Le plus joué. } ( 9... e5 { [t=588] Conteste d4. } 10. dxe5 { [t=601] On échange. } 10...
+dxe5 11. Qxd8 { [t=603] La finale est agréable pour les blancs. } 11... Rxd8 12. c5
+{ [t=604] On avance la majorité et on libère c4 pour le fou. } 12... N6d7 13. Bc4
+{ [t=615] Le fou est très actif. } 13... Nc6 14. Nf3 { [t=618] Développement. } 14... Na5 15. Be2
+{ [t=621] On garde le bon fou. } 15... b6 16. cxb6 { [t=628] On échange avant de roquer. } 16...
+Nxb6 17. O-O
+{ [t=630] Finale simple : la majorité à l'aile dame peut avancer, et Cb5 est une idée. } ) 10. d5
+{ [t=437] On gagne un temps sur le cavalier. } 10... Ne5 11. Be2
+{ [t=450] Prépare f4, qui menace d'enfermer le cavalier. } 11... f5
+{ [t=524] Le seul coup propre : garde g4 pour le cavalier. } ( 11... Bd7 $2
+{ [t=453] Naturel, mais perd une pièce. } 12. f4 { [t=453] Le cavalier n'a plus de case. } ) (
+11... Bf5 { [t=463] Naturel aussi, mais le fou devient une cible. } 12. f4
+{ [t=469] On chasse le cavalier. } 12... Ned7 13. g4 { [t=471] Et maintenant le fou. } 13... Bxc3+
+14. Rxc3 { [t=480] Les noirs ont perdu leur fou de cases noires. } 14... Be4 15. Nf3
+{ [t=482] Très bonne position : Dd4 visera les cases noires autour du roi. } ) 12. f4
+{ [t=527] On empêche f4 et on chasse le cavalier. } 12... Ng4 13. Bxg4
+{ [t=535] On abîme les pions noirs. } 13... fxg4 14. Nge2 { [t=542] Le cavalier vise d4 et e6. }
+14... e5 15. dxe6 { [t=546] Prise en passant. } 15... Bxe6 16. O-O { [t=547] Roi à l'abri. } 16...
+Qe7 17. Bd4 { [t=549] On échange les fous : d6 est isolé et la case d5 est à nous. } ) 6. Nc3
+{ [t=142] Développement naturel. } 6... Be7 7. Bd3 { [t=146] Le fou vise h7. } 7... Nc6 8. Nge2
+{ [t=171] En e2 plutôt qu'en f3, pour ne pas être cloué par Fg4 : on pourrait répondre f3. } 8...
+O-O ( 8... Nb4 { [t=177] Attaque le fou d3. } 9. Bb1
+{ [t=183] On garde le fou : c4 est protégé par une tactique. } 9... Nxc4 $2 10. Qa4+
+{ [t=191] Double attaque. } 10... Nc6 11. Qxc4 { [t=196] Une pièce de plus. } ) 9. O-O
+{ [t=207] On roque. } 9... Bg4 ( 9... Nb4 { [t=208] Maintenant il n'y a plus Da4 avec échec. } 10.
+Bb1 { [t=228] On recule quand même. } 10... Nxc4 $2 11. a3
+{ [t=231] D'abord chasser le cavalier b4. } 11... Nc6 12. Qd3
+{ [t=235] Double attaque : mat en h7 et le cavalier c4. } ) 10. b3
+{ [t=289] Le coup clé : défend c4 pour de bon. Fd3, Cge2, petit roque et b3 : c'est la mise en place à retenir. }
+( 10. Be3 $6 { [t=266] Naturel, mais la tactique ne marche plus. } 10... Nb4 11. Bb1 Nxc4 12. a3
+Nxe3 { [t=275] Le cavalier prend le fou au passage. } ) 10... Bf6 { [t=336] Attaque d4. } ( 10...
+Nxd4 $2 { [t=320] Semble gagner un pion. } 11. Bxh7+ { [t=322] On rend le fou pour dévier le roi. }
+11... Kxh7 12. Qxd4 { [t=325] On a récupéré le matériel. } 12... Bxe2 13. Nxe2
+{ [t=329] On reprend. } 13... Bf6 14. Qd3+
+{ [t=330] Échec : la dame quitte la diagonale avec gain de temps, et la tour a1 est sauvée. } ) 11.
+Be3 { [t=337] Défend d4 et termine le développement. } 11... Nxd4 12. Bxd4 { [t=339] On prend. }
+12... Bxd4 13. Bxh7+ { [t=341] Le même thème. } 13... Kxh7 14. Qxd4
+{ [t=343] On récupère la pièce. } 14... Bxe2 15. Nxe2
+{ [t=344] Matériel égal, mais le roi noir est plus faible : tours au centre, puis Td3 et Cg3 ou Cf4. }
+*

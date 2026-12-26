@@ -11,14 +11,17 @@ from pathlib import Path
 import chess
 import numpy as np
 
-# Cadre de l'échiquier dans l'image 640x360, puis taille d'une case après mise à l'échelle
-CROP, SQ = "353:353:3:6", 45
+from board_grid import find_grid
+
+SQ = 45  # taille d'une case après mise à l'échelle
 N = 8 * SQ
 GLYPHS = "RNBQKBNR"
 
 
-def frames(path, fps=2):
-    cmd = ["ffmpeg", "-v", "error", "-i", path, "-vf", f"fps={fps},scale=640:360,crop={CROP}:exact=1,scale={N}:{N}",
+def frames(path, grid, fps=4):
+    x, y, size = (round(2 * v) for v in grid)  # agrandi 2 fois : cadrage au demi-pixel
+    cmd = ["ffmpeg", "-v", "error", "-i", path, "-vf",
+           f"fps={fps},scale=1280:720,crop={size}:{size}:{x}:{y}:exact=1,scale={N}:{N}",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE)
     i = 0
@@ -36,7 +39,7 @@ def masks(img, r, c):
 
 
 def learn(img):
-    """Modèles appris sur la position de départ."""
+    """Modèles des pièces, appris sur une image de la position de départ."""
     t = {}
     for c, g in enumerate(GLYPHS):
         t.setdefault(g, []).append(masks(img, 7, c)[0])
@@ -45,6 +48,12 @@ def learn(img):
         t.setdefault("P", []).append(masks(img, 6, c)[0])
         t.setdefault("p", []).append(masks(img, 1, c)[1])
     return t
+
+
+def templates():
+    """Pièces « Neo » de Chess.com, gardées dans pieces.npz (la casse devient un préfixe)."""
+    with np.load(Path(__file__).with_name("pieces.npz")) as z:
+        return {k[1] if k[0] == "b" else k[1].upper(): list(z[k]) for k in z.files}
 
 
 def read(img, templates):
@@ -100,10 +109,8 @@ def link(boards, target, maxply=3):
 
 def read_runs(video):
     """Suite des positions affichées, avec leur début et leur fin en secondes."""
-    runs, tpl, prev = [], None, None
-    for t, board in frames(video):
-        if tpl is None:
-            tpl = learn(board)
+    runs, tpl, prev = [], templates(), None
+    for t, board in frames(video, find_grid(video)):
         if prev is not None and np.abs(board - prev).max() < 40 and runs:
             runs[-1]["end"] = t
             continue
@@ -134,7 +141,7 @@ def main(video, out):
             continue
         # 3 coups d'affilée : seulement pour l'ouverture jouée vite au début de la vidéo.
         # Ensuite, c'est presque toujours une pièce cachée par une flèche ou une case coloriée.
-        found = link(boards, r["fen"], 3 if len(boards) < 8 else 2) if r["conf"] > 0.5 and r["end"] - r["start"] >= 0.5 else None
+        found = link(boards, r["fen"], 3 if len(boards) < 8 else 2) if r["conf"] > 0.2 and r["end"] - r["start"] >= 0.5 else None
         if not found:
             lost.append(r)
             continue
