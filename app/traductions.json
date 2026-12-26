@@ -1,0 +1,198 @@
+{
+  "Le fou se développe et attaque le cavalier d4.": {
+    "en": "The bishop develops and attacks the d4 knight.",
+    "es": "El alfil se desarrolla y ataca el caballo de d4."
+  },
+  "On défend d4 en se développant, et on menace Cxc6 : le fou c5 ne serait plus défendu.": {
+    "en": "We defend d4 while developing, and threaten Nxc6: the c5 bishop would no longer be defended.",
+    "es": "Defendemos d4 desarrollando y amenazamos Cxc6: el alfil de c5 quedaría sin defensa."
+  },
+  "Le meilleur coup : une attaque de plus sur d4, et la menace sur c6 est parée.": {
+    "en": "The best move: one more attacker on d4, and the threat on c6 is parried.",
+    "es": "La mejor jugada: un atacante más sobre d4, y la amenaza en c6 queda parada."
+  },
+  "On soutient d4. Si les noirs prennent, on reprend du pion et on a un grand centre.": {
+    "en": "We support d4. If Black captures, we recapture with the pawn and get a big centre.",
+    "es": "Apoyamos d4. Si las negras capturan, recapturamos de peón y tenemos un gran centro."
+  },
+  "Prépare la poussée d5, la grande idée des noirs.": {
+    "en": "Prepares the d5 push, Black's main idea.",
+    "es": "Prepara el avance d5, la gran idea de las negras."
+  },
+  "Le fou ira en g2 pour défendre e4 et freiner d5, puis on roque et on prépare f4. Le coup le plus joué est 7. Fc4, mais il est plus compliqué.": {
+    "en": "The bishop will go to g2 to defend e4 and hold back d5, then we castle and prepare f4. The most played move is 7. Bc4, but it is more complicated.",
+    "es": "El alfil irá a g2 para defender e4 y frenar d5; luego enrocamos y preparamos f4. La jugada más común es 7. Ac4, pero es más complicada."
+  },
+  "Le coup que tu devrais rencontrer le plus souvent.": {
+    "en": "The move you should meet most often.",
+    "es": "La jugada que deberías encontrar más a menudo."
+  },
+  "Le fou empêche d5.": {
+    "en": "The bishop prevents d5.",
+    "es": "El alfil impide d5."
+  },
+  "Plan : f4 pour prendre l'espace, puis finir le développement. Autre idée : Cc2 pour échanger les fous de cases noires, puis Ce3-d5.": {
+    "en": "Plan: f4 to gain space, then finish development. Another idea: Nc2 to trade the dark-squared bishops, then Ne3-d5.",
+    "es": "Plan: f4 para ganar espacio y luego terminar el desarrollo. Otra idea: Cc2 para cambiar los alfiles de casillas negras, y después Ce3-d5."
+  },
+  "Vise g4 et c4.": {
+    "en": "Eyes g4 and c4.",
+    "es": "Apunta a g4 y c4."
+  },
+  "On prend g4 au cavalier et au fou. On repoussera ensuite les pièces noires.": {
+    "en": "We take g4 away from the knight and the bishop. Next we will push the black pieces back.",
+    "es": "Quitamos g4 al caballo y al alfil. Después haremos retroceder las piezas negras."
+  },
+  "Attaque e3 et b2.": {
+    "en": "Attacks e3 and b2.",
+    "es": "Ataca e3 y b2."
+  },
+  "Reculer pour mieux sauter : ensuite b3, De2, f4, et le fou revient.": {
+    "en": "One step back, two steps forward: next come b3, Qe2, f4, and the bishop returns.",
+    "es": "Retroceder para tomar impulso: después b3, De2, f4, y el alfil vuelve."
+  },
+  "Le cavalier quitte le centre.": {
+    "en": "The knight leaves the centre.",
+    "es": "El caballo abandona el centro."
+  },
+  "Très pénible : les noirs vont s'installer en f3.": {
+    "en": "Very annoying: Black is going to settle on f3.",
+    "es": "Muy molesto: las negras se van a instalar en f3."
+  },
+  "Les noirs craignent Cb5.": {
+    "en": "Black is worried about Nb5.",
+    "es": "Las negras temen Cb5."
+  },
+  "Contrôle c4 : le cavalier e5 n'aura plus de bonne case.": {
+    "en": "Controls c4: the e5 knight will have no good square left.",
+    "es": "Controla c4: el caballo de e5 ya no tendrá una buena casilla."
+  },
+  "Prend g4, avant de chasser le cavalier par f4.": {
+    "en": "Takes away g4, before chasing the knight with f4.",
+    "es": "Quita g4, antes de expulsar el caballo con f4."
+  },
+  "Défend d'abord e3, car f4 tout de suite permettrait Dxg3.": {
+    "en": "Defends e3 first, because an immediate f4 would allow Qxg3.",
+    "es": "Primero defiende e3, porque f4 de inmediato permitiría Dxg3."
+  },
+  "Le rouleau compresseur démarre.": {
+    "en": "The steamroller gets going.",
+    "es": "La apisonadora se pone en marcha."
+  },
+  "Puis Cf3, f5 et g5.": {
+    "en": "Then Nf3, f5 and g5.",
+    "es": "Luego Cf3, f5 y g5."
+  },
+  "La partie montrée.": {
+    "en": "The game shown in the video.",
+    "es": "La partida mostrada en el vídeo."
+  },
+  "Garde la paire de fous et défend g3. Ensuite Cf3, Tad1 et g4.": {
+    "en": "Keeps the bishop pair and defends g3. Next come Nf3, Rad1 and g4.",
+    "es": "Conserva la pareja de alfiles y defiende g3. Después Cf3, Tad1 y g4."
+  },
+  "Le meilleur coup théorique, avant que Fg2 ne contrôle d5.": {
+    "en": "The best move in theory, before Bg2 controls d5.",
+    "es": "La mejor jugada teórica, antes de que Ag2 controle d5."
+  },
+  "On continue le développement en menaçant d5.": {
+    "en": "We keep developing while threatening d5.",
+    "es": "Seguimos desarrollando y amenazamos d5."
+  },
+  "On ne se presse pas : on reprendra en e4 avec un cavalier.": {
+    "en": "No rush: we will recapture on e4 with a knight.",
+    "es": "Sin prisa: recapturaremos en e4 con un caballo."
+  },
+  "c7 ne tombe plus avec échec, donc Cb5 perd son intérêt.": {
+    "en": "c7 no longer falls with check, so Nb5 loses its point.",
+    "es": "c7 ya no cae con jaque, así que Cb5 pierde su interés."
+  },
+  "On récupère e4.": {
+    "en": "We win back e4.",
+    "es": "Recuperamos e4."
+  },
+  "Structure symétrique, mais les pièces blanches sont mieux placées.": {
+    "en": "Symmetrical structure, but White's pieces are better placed.",
+    "es": "Estructura simétrica, pero las piezas blancas están mejor colocadas."
+  },
+  "Les noirs s'accrochent au pion e4.": {
+    "en": "Black hangs on to the e4 pawn.",
+    "es": "Las negras se aferran al peón de e4."
+  },
+  "Maintenant c'est une vraie menace, car le mat en f2 n'existe plus.": {
+    "en": "Now it is a real threat, because the mate on f2 is gone.",
+    "es": "Ahora es una amenaza real, porque ya no existe el mate en f2."
+  },
+  "On vise e4. La suite est un exemple, rien n'est forcé.": {
+    "en": "We aim at e4. What follows is an example, nothing is forced.",
+    "es": "Apuntamos a e4. Lo que sigue es un ejemplo, nada es forzado."
+  },
+  "Paire de fous et pion d6 faible.": {
+    "en": "Bishop pair and a weak d6 pawn.",
+    "es": "Pareja de alfiles y peón débil en d6."
+  },
+  "On gagne la tour.": {
+    "en": "We win the rook.",
+    "es": "Ganamos la torre."
+  },
+  "Le cavalier ressort.": {
+    "en": "The knight gets back out.",
+    "es": "El caballo vuelve a salir."
+  },
+  "Tentant, mais trop tôt.": {
+    "en": "Tempting, but too early.",
+    "es": "Tentador, pero demasiado pronto."
+  },
+  "Le cavalier noir arrive avec gain de temps sur e3.": {
+    "en": "The black knight arrives with tempo on e3.",
+    "es": "El caballo negro llega ganando tiempo sobre e3."
+  },
+  "Grand centre blanc.": {
+    "en": "A big white centre.",
+    "es": "Gran centro blanco."
+  },
+  "Puis sortir le fou et roquer.": {
+    "en": "Then bring out the bishop and castle.",
+    "es": "Luego sacar el alfil y enrocar."
+  },
+  "Ne marche plus.": {
+    "en": "No longer works.",
+    "es": "Ya no funciona."
+  },
+  "Coup intermédiaire qui menace aussi mat en f2.": {
+    "en": "An in-between move that also threatens mate on f2.",
+    "es": "Jugada intermedia que además amenaza mate en f2."
+  },
+  "Pions blancs abîmés, sans compensation.": {
+    "en": "White's pawns are damaged, with no compensation.",
+    "es": "Peones blancos dañados, sin compensación."
+  },
+  "Mat.": {
+    "en": "Checkmate.",
+    "es": "Mate."
+  },
+  "Naturel, mais perd une pièce.": {
+    "en": "Natural, but loses a piece.",
+    "es": "Natural, pero pierde una pieza."
+  },
+  "Attaque la dame d8 et découvre l'attaque sur le fou c5.": {
+    "en": "Attacks the d8 queen and uncovers the attack on the c5 bishop.",
+    "es": "Ataca la dama de d8 y descubre el ataque sobre el alfil de c5."
+  },
+  "Une pièce de plus.": {
+    "en": "A piece up.",
+    "es": "Una pieza de más."
+  },
+  "Défend c5, mais mène à une finale difficile pour les noirs.": {
+    "en": "Defends c5, but leads to a difficult endgame for Black.",
+    "es": "Defiende c5, pero lleva a un final difícil para las negras."
+  },
+  "On échange les dames : les pions c noirs sont doublés et faibles. Plan : Cc3-a4, Fc4, Td1 et le roi au centre.": {
+    "en": "We trade queens: Black's c-pawns are doubled and weak. Plan: Nc3-a4, Bc4, Rd1 and the king in the centre.",
+    "es": "Cambiamos damas: los peones negros de la columna c están doblados y son débiles. Plan: Cc3-a4, Ac4, Td1 y el rey al centro."
+  },
+  "La dame est très bien au centre, aucun cavalier ne peut la chasser, et g7 est attaqué. Plan : Cc3 et grand roque.": {
+    "en": "The queen is very well placed in the centre, no knight can chase her away, and g7 is attacked. Plan: Nc3 and queenside castling.",
+    "es": "La dama está muy bien en el centro, ningún caballo puede expulsarla y g7 está atacado. Plan: Cc3 y enroque largo."
+  }
+}

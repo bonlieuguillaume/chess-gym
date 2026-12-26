@@ -1,0 +1,146 @@
+"""Construit app/chess-gym.html, une page autonome, à partir de repertoire/*.pgn.
+
+Format attendu des PGN :
+- [Event] = nom de l'ouverture, [Site] = lien de la vidéo ;
+- commentaire « [t=secondes] texte français » après le coup expliqué ;
+- coup blanc marqué $2, $4 ou $6 = coup déconseillé.
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import chess
+import chess.pgn
+import chess.svg
+
+APP = Path(__file__).resolve().parent
+BAD = {chess.pgn.NAG_MISTAKE, chess.pgn.NAG_BLUNDER, chess.pgn.NAG_DUBIOUS_MOVE}
+
+# Coups adverses courants, pour que les surprises du mode général restent crédibles au début.
+# Ailleurs, la surprise est un coup légal quelconque.
+COMMON = {
+    "e4": "e5 c5 e6 c6 d5 d6 Nf6 g6 Nc6 b6 a6",
+    "e4 e5 Nf3": "Nc6 Nf6 d6 Bc5 f6 Qf6 Qe7 d5 f5",
+    "e4 e5 Nf3 Nc6 d4": "exd4 d6 Nxd4 f6 Nf6 Bd6",
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4": "Nf6 Bc5 Nxd4 Qh4 Bb4+ Qf6 d6 Nge7 g6",
+}
+
+
+def explain(node):
+    """Texte français et horodatage du commentaire d'un coup."""
+    text = " ".join(node.comments)
+    t = re.search(r"\[t=(\d+)\]", text)
+    text = re.sub(r"\s+", " ", re.sub(r"\[t=\d+\]", "", text)).strip()
+    return {"text": text, "t": int(t[1]) if t else None}
+
+
+def add_position(positions, board):
+    key = board.epd()
+    if key not in positions:
+        legal = {}
+        for move in board.legal_moves:
+            after = board.copy(stack=False)
+            after.push(move)
+            legal[move.uci()] = [board.san(move), after.epd()]
+        positions[key] = {"legal": legal, "book": {}, "check": board.is_check(), "mate": board.is_checkmate()}
+    return positions[key]
+
+
+def add_game(game, chapter, positions):
+    def walk(node):
+        board = node.board()
+        pos = add_position(positions, board)
+        for child in node.variations:
+            uci = child.move.uci()
+            bad = board.turn == chess.WHITE and bool(BAD & child.nags)
+            info = explain(child)
+            if bad:
+                line, n = [], child
+                while n.variations:
+                    n = n.variations[0]
+                    line.append({"san": n.san(), "white": n.turn() == chess.BLACK, **explain(n)})
+                info["refutation"] = line
+            entry = pos["book"].setdefault(uci, {})
+            old = entry.get(chapter)
+            if old and old["text"]:  # même position atteinte deux fois dans le fichier
+                info = {**info, "text": old["text"], "t": old["t"]}
+            entry[chapter] = {**info, "bad": bad}
+            if not bad:
+                walk(child)
+
+    walk(game)
+
+
+def find_cases(game):
+    """Premier embranchement adverse du chapitre : ce sont les cas qu'on peut travailler seuls."""
+    node = game
+    while node.variations:
+        if node.turn() == chess.BLACK and len(node.variations) > 1:
+            return {
+                "epd": node.board().epd(),
+                "number": node.board().fullmove_number,
+                "moves": [c.move.uci() for c in node.variations],
+                "path": [m.uci() for m in node.board().move_stack],
+            }
+        node = node.variations[0]
+    return None
+
+
+def build():
+    chapters, positions, texts = [], {}, set()
+    warnings = []
+    for path in sorted((APP.parent / "repertoire").glob("*.pgn")):
+        with open(path, encoding="utf-8-sig") as f:
+            while (game := chess.pgn.read_game(f)) is not None:
+                if game.errors:
+                    sys.exit(f"{path.name} : {game.errors[0]}")
+                chapter = len(chapters)
+                add_game(game, chapter, positions)
+                chapters.append({
+                    "name": game.headers.get("Event", path.stem),
+                    "url": game.headers.get("Site", ""),
+                    "cases": find_cases(game),
+                })
+    if not chapters:
+        sys.exit("Aucun répertoire trouvé dans repertoire/*.pgn")
+
+    for epd, pos in positions.items():
+        for entry in pos["book"].values():
+            for info in entry.values():
+                texts.update(x["text"] for x in [info, *info.get("refutation", [])] if x["text"])
+        if " w " in epd:
+            good = [pos["legal"][u][0] for u, e in pos["book"].items() if any(not i["bad"] for i in e.values())]
+            if len(good) > 1:
+                warnings.append(f"plusieurs réponses blanches acceptées ({', '.join(good)}) dans {epd}")
+
+    for line, replies in COMMON.items():
+        board = chess.Board()
+        for san in line.split():
+            board.push_san(san)
+        if board.epd() in positions:
+            positions[board.epd()]["common"] = [board.parse_san(s).uci() for s in replies.split()]
+
+    translations = json.loads((APP / "traductions.json").read_text(encoding="utf-8"))
+    missing = sorted(texts - translations.keys())
+    warnings += [f"traduction manquante : {t}" for t in missing]
+
+    data = {
+        "start": chess.Board().epd(),
+        "chapters": chapters,
+        "positions": positions,
+        "translations": {t: translations[t] for t in sorted(texts & translations.keys())},
+        "pieces": {s: chess.svg.piece(chess.Piece.from_symbol(s)) for s in "KQRBNPkqrbnp"},
+    }
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    html = (APP / "template.html").read_text(encoding="utf-8").replace("/*DATA*/null", payload)
+    (APP / "chess-gym.html").write_text(html, encoding="utf-8")
+    return chapters, positions, warnings
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    chapters, positions, warnings = build()
+    print(f"{len(chapters)} ouverture(s), {len(positions)} positions")
+    for w in warnings:
+        print("Attention :", w)

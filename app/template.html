@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chess-gym</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f3f5f4; --panel: #fff; --text: #1c2624; --soft: #5a6865; --line: #d3dbd8;
+  --accent: #1d6b57; --on-accent: #fff; --bad: #a8322a; --warn: #8a5a00;
+  --light: #e6ebe4; --dark: #7d9d92; --sel: #e2b93b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151b1a; --panel: #1e2625; --text: #e7edeb; --soft: #a0aeaa; --line: #36423f;
+    --accent: #6cc3a8; --on-accent: #10201b; --bad: #f08d83; --warn: #e6b65c;
+    --light: #c9d3cc; --dark: #5e7f74;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; max-width: 1120px; margin: 0 auto; padding: 12px 16px; }
+h1 { font-size: 1.15rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 4px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; max-width: 1120px; margin: 0 auto; padding: 0 16px 32px; align-items: start; }
+.board-wrap { width: 100%; max-width: min(100%, calc(100vh - 150px)); min-width: min(100%, 300px); margin: 0 auto; }
+#board { position: relative; display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; border-radius: 4px; overflow: hidden; }
+.sq { position: relative; background: var(--light); min-width: 0; min-height: 0; }
+.sq.d { background: var(--dark); }
+.sq.last::before, .sq.sel::before, .sq.hint::before { content: ""; position: absolute; inset: 0; background: var(--sel); opacity: .45; }
+.sq.hint::before { opacity: .85; }
+.sq.dest::after { content: ""; position: absolute; inset: 36%; border-radius: 50%; background: #1c262488; }
+.sq.dest.full::after { inset: 4%; background: none; border: 4px solid #1c262488; }
+.pc { position: absolute; inset: 0; cursor: grab; z-index: 1; }
+.pc svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+.pc.drag { z-index: 5; cursor: grabbing; }
+.co { position: absolute; font-size: 11px; font-weight: 600; color: #1c2624; pointer-events: none; }
+.co.f { right: 4px; bottom: 0; } .co.r { left: 4px; top: 0; }
+#arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+#status { min-height: 3.2em; margin: 12px 0 0; font-weight: 600; }
+#status.bad { color: var(--bad); } #status.warn { color: var(--warn); } #status.good { color: var(--accent); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+button, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--sel); outline-offset: 1px; }
+button.main, button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.row > button { flex: 1 1 auto; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+label.f { display: block; margin-top: 12px; font-size: .9rem; color: var(--soft); }
+label.f select { display: block; width: 100%; margin-top: 4px; color: var(--text); }
+label.c { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.note { color: var(--soft); font-size: .9rem; margin: 12px 0 0; }
+#moves { display: grid; grid-template-columns: 2.2em 1fr 1fr; gap: 2px 4px; max-height: 210px; overflow: auto; margin-top: 12px; align-items: center; font-variant-numeric: tabular-nums; }
+#moves span { color: var(--soft); }
+#moves button { text-align: left; border-color: transparent; padding: 2px 8px; min-height: 32px; }
+#moves button[aria-pressed="true"] { background: var(--accent); }
+#why p { margin: 0 0 12px; } #why p:last-child { margin: 0; }
+a { color: var(--accent); }
+#gaps { padding-left: 20px; margin: 8px 0; }
+summary { cursor: pointer; }
+header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); } .board-wrap { max-width: 560px; }
+  .side { display: flex; flex-direction: column; } #whyPanel { order: -1; } /* explication juste sous l'échiquier */
+  header { gap: 8px; } header button { padding: 8px; }
+}
+</style>
+</head>
+<body>
+<header><h1>chess-gym</h1><div class="row" id="langs"></div></header>
+<main>
+  <div class="board-wrap">
+    <div id="board"></div>
+    <p id="status" role="status"></p>
+    <div class="row">
+      <button id="hint"></button><button id="whyBtn"></button><button id="back" hidden></button>
+      <button id="replay"></button><button id="new" class="main"></button>
+    </div>
+  </div>
+  <div class="side">
+    <section class="panel">
+      <div class="modes"><button id="mTarget"></button><button id="mAny"></button></div>
+      <div id="targetOpts">
+        <label class="f"><span id="lOpening"></span><select id="chapter"></select></label>
+        <label class="f"><span id="lCase"></span><select id="case"></select></label>
+        <label class="c"><input type="checkbox" id="skip"><span id="lSkip"></span></label>
+      </div>
+      <div id="anyOpts">
+        <label class="f"><span id="lSurprise"></span><select id="surprise"></select></label>
+        <p class="note" id="anyNote"></p>
+      </div>
+    </section>
+    <section class="panel" id="whyPanel" hidden aria-live="polite"><div id="why"></div></section>
+    <section class="panel"><div id="score"></div><div id="moves"></div></section>
+    <details class="panel" id="gapPanel"><summary id="gapTitle"></summary><ol id="gaps"></ol><button id="gapClear"></button></details>
+  </div>
+</main>
+<script>
+"use strict";
+const DATA = /*DATA*/null;
+
+// Que faire quand l'adversaire sort du répertoire. "stop" : la partie s'arrête et la position est
+// notée. Pour continuer avec un moteur, ajouter ici un autre comportement et le choisir ci-dessous.
+const OFF_BOOK = { stop: () => { game.state = "offbook"; saveGap(); } };
+const OFF_BOOK_CHOICE = "stop";
+
+const T = {
+  fr: { target: "Une ouverture", any: "Adversaire quelconque", opening: "Ouverture", case: "Cas travaillé", allCases: "Tous les cas", skip: "Commencer directement à l'embranchement",
+    surprise: "Coups hors répertoire", s0: "Jamais", s1: "Parfois (une partie sur trois)", s2: "Souvent (deux parties sur trois)",
+    anyNote: "L'adversaire pioche dans toutes tes ouvertures et peut jouer un coup que ton répertoire ne couvre pas encore.",
+    hint: "Indice", why: "Pourquoi ce coup ?", back: "Revenir à la partie", replay: "Rejouer cette ligne", new: "Nouvelle partie",
+    turn: "À toi de jouer.", wait: "L'adversaire joue…", wrong: m => `${m} n'est pas dans ton répertoire. Essaie encore.`, bad: m => `${m} est déconseillé. L'explication est affichée.`,
+    piece: "Indice : joue la pièce en surbrillance.", answer: m => `Le coup à jouer est ${m}.`,
+    done: "Ligne terminée sans faute.", doneF: n => `Ligne terminée, avec ${n} coup${n > 1 ? "s" : ""} raté${n > 1 ? "s" : ""} ou aidé${n > 1 ? "s" : ""}.`,
+    off: m => `L'adversaire joue ${m} : ton répertoire ne couvre pas ce coup. La position est notée dans « À compléter ».`, view: "Tu regardes une position passée.",
+    none: "Pas d'explication dans la source pour ce coup.", video: "Voir ce passage de la vidéo", follow: "La suite", untranslated: "",
+    score: (l, c) => `Lignes terminées : ${l}, dont ${c} sans faute`, gaps: n => `À compléter (${n})`, clear: "Vider la liste", noGaps: "Aucune position notée.", white: "Toi", black: "Adversaire" },
+  en: { target: "One opening", any: "Any opponent", opening: "Opening", case: "Line to practise", allCases: "All lines", skip: "Start directly at the branching point",
+    surprise: "Moves outside the repertoire", s0: "Never", s1: "Sometimes (one game in three)", s2: "Often (two games in three)",
+    anyNote: "The opponent draws from all your openings and may play a move your repertoire does not cover yet.",
+    hint: "Hint", why: "Why this move?", back: "Back to the game", replay: "Replay this line", new: "New game",
+    turn: "Your move.", wait: "The opponent is playing…", wrong: m => `${m} is not in your repertoire. Try again.`, bad: m => `${m} is not recommended. The explanation is shown.`,
+    piece: "Hint: move the highlighted piece.", answer: m => `The move to play is ${m}.`,
+    done: "Line completed without a mistake.", doneF: n => `Line completed, with ${n} missed or assisted move${n > 1 ? "s" : ""}.`,
+    off: m => `The opponent plays ${m}: your repertoire does not cover this move. The position is saved under "To complete".`, view: "You are looking at an earlier position.",
+    none: "The source gives no explanation for this move.", video: "Watch this part of the video", follow: "What follows", untranslated: "(not translated yet) ",
+    score: (l, c) => `Lines completed: ${l}, ${c} without a mistake`, gaps: n => `To complete (${n})`, clear: "Clear the list", noGaps: "No position saved.", white: "You", black: "Opponent" },
+  es: { target: "Una apertura", any: "Cualquier rival", opening: "Apertura", case: "Caso a practicar", allCases: "Todos los casos", skip: "Empezar directamente en la bifurcación",
+    surprise: "Jugadas fuera del repertorio", s0: "Nunca", s1: "A veces (una partida de cada tres)", s2: "A menudo (dos partidas de cada tres)",
+    anyNote: "El rival elige entre todas tus aperturas y puede hacer una jugada que tu repertorio aún no cubre.",
+    hint: "Pista", why: "¿Por qué esta jugada?", back: "Volver a la partida", replay: "Repetir esta línea", new: "Nueva partida",
+    turn: "Te toca jugar.", wait: "El rival está jugando…", wrong: m => `${m} no está en tu repertorio. Inténtalo de nuevo.`, bad: m => `${m} no es recomendable. Se muestra la explicación.`,
+    piece: "Pista: mueve la pieza resaltada.", answer: m => `La jugada es ${m}.`,
+    done: "Línea terminada sin errores.", doneF: n => `Línea terminada, con ${n} jugada${n > 1 ? "s" : ""} fallada${n > 1 ? "s" : ""} o con ayuda.`,
+    off: m => `El rival juega ${m}: tu repertorio no cubre esta jugada. La posición queda anotada en «Por completar».`, view: "Estás viendo una posición anterior.",
+    none: "La fuente no explica esta jugada.", video: "Ver esta parte del vídeo", follow: "Lo que sigue", untranslated: "(aún sin traducir) ",
+    score: (l, c) => `Líneas terminadas: ${l}, ${c} sin errores`, gaps: n => `Por completar (${n})`, clear: "Vaciar la lista", noGaps: "Ninguna posición anotada.", white: "Tú", black: "Rival" },
+};
+const LETTERS = { fr: { K: "R", Q: "D", R: "T", B: "F", N: "C" }, en: {}, es: { K: "R", Q: "D", R: "T", B: "A", N: "C" } };
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("chess-gym." + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("chess-gym." + k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
+};
+let lang = store.get("lang", "fr"), mode = store.get("mode", "target");
+let gaps = store.get("gaps", []), game = null, timer = null;
+const score = { lines: 0, clean: 0 }, visits = {};
+const t = () => T[lang];
+const san = s => s.replace(/[KQRBN]/g, c => LETTERS[lang][c] || c);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const white = epd => epd.split(" ")[1] === "w";
+
+/* ---------- Répertoire ---------- */
+const chapterOn = c => mode === "any" || c === +$("chapter").value;
+// Coups du répertoire dans une position, limités aux ouvertures travaillées.
+function book(epd) {
+  const out = [];
+  for (const [uci, entry] of Object.entries(DATA.positions[epd]?.book || {})) {
+    const infos = Object.entries(entry).filter(([c]) => chapterOn(+c)).map(([c, i]) => ({ ...i, chapter: +c }));
+    if (!infos.length) continue;
+    const good = infos.filter(i => !i.bad);
+    const info = (good.length ? good : infos).sort((a, b) => !!b.text - !!a.text)[0];
+    out.push({ uci, info, bad: !good.length });
+  }
+  return out;
+}
+
+/* ---------- Partie ---------- */
+function newGame(forced) {
+  clearTimeout(timer);
+  const cases = DATA.chapters[+$("chapter").value].cases;
+  const only = mode === "target" && $("case").value ? $("case").value : null;
+  game = { epd: DATA.start, moves: [], faults: 0, missed: false, hint: 0, state: "play", view: null, sel: null, only, cases, why: null,
+    forced: forced ? [...forced] : null, surpriseAt: -1, oppPly: 0, msg: null };
+  if (mode === "any" && !forced && Math.random() < [0, 1 / 3, 2 / 3][+$("surprise").value]) game.surpriseAt = Math.floor(Math.random() * 6);
+  if (mode === "target" && $("skip").checked && cases) for (const u of cases.path) push(u);
+  next();
+}
+function push(uci) {
+  const [s, to] = DATA.positions[game.epd].legal[uci];
+  const b = book(game.epd).find(m => m.uci === uci);
+  const isWhite = white(game.epd);
+  game.moves.push({ uci, san: s, from: game.epd, epd: to, info: b?.info || null, white: isWhite });
+  if (!isWhite) game.oppPly++;
+  game.epd = to; game.hint = 0; game.missed = false; game.sel = null;
+}
+function next() {
+  const replies = book(game.epd).filter(m => !m.bad);
+  if (white(game.epd)) {
+    if (!replies.length) finish();
+    return render();
+  }
+  if (!replies.length && game.surpriseAt < 0) { finish(); return render(); }
+  render();
+  timer = setTimeout(opponent, 450);
+}
+function opponent() {
+  const pos = DATA.positions[game.epd], replies = book(game.epd).filter(m => !m.bad).map(m => m.uci);
+  let uci = game.forced?.shift();
+  if (!uci || !pos.legal[uci]) {
+    const outside = l => l.filter(u => !pos.book[u]);
+    const surprise = game.surpriseAt >= 0 && (game.oppPly >= game.surpriseAt || !replies.length);
+    if (surprise) {
+      const common = outside(pos.common || []);
+      uci = pick(common.length ? common : outside(Object.keys(pos.legal)));
+    }
+    if (!uci) {
+      if (!replies.length) { finish(); return render(); }
+      if (game.only && game.epd === game.cases.epd) uci = game.only;
+      else {
+        // Au hasard, en favorisant les réponses les moins vues depuis l'ouverture de la page.
+        const w = replies.map(u => 1 / (1 + (visits[game.epd + u] || 0)));
+        let r = Math.random() * w.reduce((a, b) => a + b, 0);
+        uci = replies.find((_, i) => (r -= w[i]) <= 0) || replies[0];
+      }
+    }
+  }
+  visits[game.epd + uci] = (visits[game.epd + uci] || 0) + 1;
+  const known = replies.includes(uci);
+  push(uci);
+  game.why = null; game.msg = null;
+  if (!known) { OFF_BOOK[OFF_BOOK_CHOICE](); return render(); }
+  next();
+}
+function finish() {
+  game.state = "done"; score.lines++;
+  if (!game.faults) score.clean++;
+}
+function fault() { if (!game.missed) { game.missed = true; game.faults++; } }
+function play(from, to) {
+  const pos = DATA.positions[game.epd];
+  const uci = [from + to, from + to + "q"].find(u => pos.legal[u]);
+  game.sel = null;
+  if (!uci) return render();
+  const b = book(game.epd).find(m => m.uci === uci), s = pos.legal[uci][0];
+  if (b && !b.bad) { game.msg = null; game.why = null; push(uci); return next(); }
+  fault();
+  game.msg = { cls: "bad", key: b ? "bad" : "wrong", san: s };
+  game.why = b ? { san: s, info: b.info, white: true, number: number(game.moves.length) } : null;
+  render();
+}
+const myTurn = () => game.state === "play" && game.view === null && white(game.epd);
+function hint() {
+  const b = book(game.epd).find(m => !m.bad);
+  if (!myTurn() || !b) return;
+  fault(); game.hint = Math.min(2, game.hint + 1);
+  const s = DATA.positions[game.epd].legal[b.uci][0];
+  game.hintMove = b.uci; game.sel = null;
+  game.msg = { cls: "warn", key: game.hint === 1 ? "piece" : "answer", san: s };
+  game.why = game.hint === 2 ? { san: s, info: b.info, white: true, number: number(game.moves.length) } : null;
+  render();
+}
+function saveGap() {
+  const line = game.moves.map(m => m.san);
+  if (!gaps.some(g => g.join() === line.join())) { gaps.push(line); store.set("gaps", gaps); }
+}
+
+/* ---------- Affichage ---------- */
+const number = ply => Math.floor(ply / 2) + 1;
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const numbered = (n, isWhite, s) => `${n}${isWhite ? "." : "…"} ${san(s)}`;
+const lineText = l => l.map((s, i) => (i % 2 ? "" : i / 2 + 1 + ". ") + san(s)).join(" ");
+function translate(text) {
+  if (lang === "fr") return text;
+  return DATA.translations[text]?.[lang] || t().untranslated + text;
+}
+function videoLink(info) {
+  const url = DATA.chapters[info.chapter]?.url || "";
+  if (info.t === null || !/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/.test(url)) return "";
+  const m = Math.floor(info.t / 60), s = String(info.t % 60).padStart(2, "0");
+  return el("p", {}, el("a", { href: `${url}&t=${info.t}s`, target: "_blank", rel: "noopener", textContent: `${t().video} (${m}:${s})` }));
+}
+function explainMove(m) {
+  const box = [el("h2", { textContent: `${m.white ? t().white : t().black} : ${numbered(m.number, m.white, m.san)}` })];
+  const info = m.info;
+  box.push(el("p", { textContent: info?.text ? translate(info.text) : t().none }));
+  if (info?.refutation?.length) {
+    const parts = info.refutation.map(r => san(r.san) + (r.text ? ` (${translate(r.text).replace(/\.$/, "")})` : ""));
+    box.push(el("p", { textContent: `${t().follow} : ${parts.join(", ")}.` }));
+  }
+  if (info) box.push(videoLink(info));
+  return box;
+}
+function squares(epd) {
+  const out = {};
+  epd.split(" ")[0].split("/").forEach((row, r) => {
+    let f = 0;
+    for (const c of row) if (c > "0" && c < "9") f += +c; else out["abcdefgh"[f++] + (8 - r)] = c;
+  });
+  return out;
+}
+function drawBoard() {
+  const shown = game.view === null ? game.moves.at(-1) : game.moves[game.view];
+  const epd = shown ? shown.epd : DATA.start, pcs = squares(epd), board = $("board");
+  const dests = game.sel ? Object.keys(DATA.positions[game.epd].legal).filter(u => u.startsWith(game.sel)).map(u => u.slice(2, 4)) : [];
+  board.replaceChildren();
+  for (let r = 8; r >= 1; r--) for (let f = 0; f < 8; f++) {
+    const name = "abcdefgh"[f] + r, sq = el("div", { className: "sq" + ((r + f) % 2 ? " d" : "") });
+    sq.dataset.sq = name;
+    if (shown && (shown.uci.slice(0, 2) === name || shown.uci.slice(2, 4) === name)) sq.classList.add("last");
+    if (game.sel === name) sq.classList.add("sel");
+    if (myTurn() && game.hint && game.hintMove.slice(0, 2) === name) sq.classList.add("hint");
+    if (dests.includes(name)) sq.classList.add("dest", ...(pcs[name] ? ["full"] : []));
+    if (r === 1) sq.append(el("span", { className: "co f", textContent: "abcdefgh"[f] }));
+    if (f === 0) sq.append(el("span", { className: "co r", textContent: r }));
+    if (pcs[name]) sq.append(el("div", { className: "pc", innerHTML: DATA.pieces[pcs[name]] }));
+    board.append(sq);
+  }
+  if (myTurn() && game.hint === 2) {
+    const c = s => ["abcdefgh".indexOf(s[0]) * 10 + 5, (8 - s[1]) * 10 + 5];
+    const [x1, y1] = c(game.hintMove.slice(0, 2)), [x2, y2] = c(game.hintMove.slice(2, 4));
+    board.insertAdjacentHTML("beforeend", `<svg id="arrow" viewBox="0 0 80 80"><defs><marker id="h" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#b5480f"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b5480f" stroke-width="1.8" marker-end="url(#h)" opacity=".85"/></svg>`);
+  }
+}
+function render() {
+  drawBoard();
+  const L = t(), last = game.moves.at(-1);
+  let msg = L.wait, cls = "";
+  if (game.view !== null) msg = L.view;
+  else if (game.state === "offbook") [msg, cls] = [L.off(numbered(number(game.moves.length - 1), false, last.san)), "warn"];
+  else if (game.state === "done") [msg, cls] = [game.faults ? L.doneF(game.faults) : L.done, "good"];
+  else if (game.msg) [msg, cls] = [game.msg.key === "piece" ? L.piece : L[game.msg.key](san(game.msg.san)), game.msg.cls];
+  else if (white(game.epd)) msg = L.turn;
+  $("status").textContent = msg; $("status").className = cls;
+  $("hint").disabled = !myTurn() || game.hint === 2;
+  $("whyBtn").disabled = !game.moves.length;
+  $("back").hidden = game.view === null;
+  $("replay").disabled = !game.moves.some(m => !m.white);
+  $("why").replaceChildren(...(game.why ? [].concat(game.why).flatMap(explainMove) : []));
+  $("whyPanel").hidden = !game.why;
+  $("score").textContent = L.score(score.lines, score.clean);
+  const list = [];
+  game.moves.forEach((m, i) => {
+    if (i % 2 === 0) list.push(el("span", { textContent: i / 2 + 1 + "." }));
+    const b = el("button", { textContent: san(m.san), onclick: () => show(i) });
+    b.setAttribute("aria-pressed", (game.view ?? game.moves.length - 1) === i);
+    list.push(b);
+  });
+  $("moves").replaceChildren(...list);
+  if (game.view === null) $("moves").scrollTop = 1e6;
+  $("gapTitle").textContent = L.gaps(gaps.length);
+  $("gaps").replaceChildren(...(gaps.length ? gaps.map(g => el("li", { textContent: lineText(g) })) : [L.noGaps]));
+  $("gapClear").hidden = !gaps.length;
+}
+const described = i => ({ ...game.moves[i], number: number(i) });
+function show(i) {
+  game.view = i === game.moves.length - 1 ? null : i; game.sel = null;
+  game.why = described(i); render();
+}
+function why() {
+  if (game.view !== null) { game.why = described(game.view); return render(); }
+  // Le dernier coup blanc, et la réponse adverse si elle a déjà été jouée.
+  const i = game.moves.findLastIndex(m => m.white);
+  game.why = [i, i + 1].filter(j => game.moves[j]).map(described); render();
+}
+
+/* ---------- Souris et tactile ---------- */
+let drag = null;
+const at = e => document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset?.sq)?.dataset.sq;
+$("board").addEventListener("pointerdown", e => {
+  if (!myTurn() || e.button) return;
+  const sq = at(e), pc = sq && squares(game.epd)[sq];
+  if (pc && pc === pc.toUpperCase()) {
+    const again = game.sel === sq;
+    game.sel = sq; drawBoard();
+    drag = { sq, again, x: e.clientX, y: e.clientY, moved: false, node: document.querySelector(`[data-sq=${sq}] .pc`) };
+    e.preventDefault();
+  } else if (game.sel && sq) play(game.sel, sq);
+});
+addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  drag.moved = true; drag.node.classList.add("drag"); drag.node.parentNode.style.zIndex = 5;
+  drag.node.style.transform = `translate(${dx}px,${dy}px)`;
+});
+addEventListener("pointerup", e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (d.moved) { const to = at(e); if (to && to !== d.sq) play(d.sq, to); else drawBoard(); }
+  else if (d.again) { game.sel = null; drawBoard(); }
+});
+addEventListener("pointercancel", () => { if (drag) { drag = null; drawBoard(); } });
+
+/* ---------- Réglages ---------- */
+function fillCases() {
+  const keep = $("case").value, c = DATA.chapters[+$("chapter").value].cases;
+  $("case").replaceChildren(new Option(t().allCases, ""));
+  for (const u of c?.moves || []) $("case").add(new Option(numbered(c.number, false, DATA.positions[c.epd].legal[u][0]), u));
+  $("case").value = keep; if ($("case").selectedIndex < 0) $("case").value = "";
+  $("case").disabled = $("skip").disabled = !c;
+}
+function labels() {
+  const L = t(); document.documentElement.lang = lang;
+  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", lOpening: "opening", lCase: "case", lSkip: "skip", lSurprise: "surprise", anyNote: "anyNote", hint: "hint", whyBtn: "why", back: "back", replay: "replay", new: "new", gapClear: "clear" })) $(id).textContent = L[k];
+  const s = $("surprise").value || String(store.get("surprise", 1));
+  $("surprise").replaceChildren(...[0, 1, 2].map(i => new Option(L["s" + i], i))); $("surprise").value = s;
+  $("mTarget").setAttribute("aria-pressed", mode === "target"); $("mAny").setAttribute("aria-pressed", mode === "any");
+  $("targetOpts").hidden = mode !== "target"; $("anyOpts").hidden = mode !== "any";
+  for (const b of $("langs").children) b.setAttribute("aria-pressed", b.value === lang);
+  fillCases();
+}
+for (const [v, name] of [["fr", "Français"], ["en", "English"], ["es", "Español"]])
+  $("langs").append(el("button", { value: v, textContent: name, onclick: () => { lang = v; store.set("lang", v); labels(); render(); } }));
+DATA.chapters.forEach((c, i) => $("chapter").add(new Option(c.name, i)));
+const setMode = m => { mode = m; store.set("mode", m); labels(); newGame(); };
+$("mTarget").onclick = () => setMode("target"); $("mAny").onclick = () => setMode("any");
+$("chapter").onchange = () => { fillCases(); newGame(); };
+$("case").onchange = $("skip").onchange = () => newGame();
+$("surprise").onchange = () => { store.set("surprise", +$("surprise").value); newGame(); };
+$("hint").onclick = hint; $("whyBtn").onclick = why;
+$("back").onclick = () => { game.view = null; game.why = null; render(); };
+$("new").onclick = () => newGame();
+$("replay").onclick = () => newGame(game.moves.filter(m => !m.white).map(m => m.uci).slice(mode === "target" && $("skip").checked && game.cases ? Math.floor(game.cases.path.length / 2) : 0));
+$("gapClear").onclick = () => { gaps = []; store.set("gaps", gaps); render(); };
+labels(); newGame();
+</script>
+</body>
+</html>
