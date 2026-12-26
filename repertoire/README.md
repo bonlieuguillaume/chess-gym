@@ -69,3 +69,24 @@ Une fois ces lignes maîtrisées, dans l'ordre conseillé :
 4. **Petrov 3. Cxe5** : la réponse principale 5... Cxc3 n'est pas traitée dans la vidéo.
 5. **7. Fc4** à la place de 7. g3 dans l'Écossaise 4... Fc5 : le coup le plus joué, avec plus de théorie.
 6. **5. Cxc6** ou **5. Cb3** dans la même ligne : pour changer de type de position dès le 5e coup.
+
+## Avec les noirs
+
+Ces lignes ont été proposées par Claude, sans vidéo ni livre, pour commencer avant d'avoir d'autres ressources. Les coups noirs ont été comparés aux évaluations de moteur de la base en ligne chessdb.cn. Aucune statistique de parties n'a été consultée : les coups blancs retenus sont ceux qui nous semblent utiles à connaître.
+
+**Le plan commun** : dans la Scandinave comme dans la Slave, on joue c6, on sort le fou c8, puis on joue e6. Le fou n'est jamais enfermé.
+
+| Contre | On joue | On a écarté | Pourquoi |
+|---|---|---|---|
+| 1. e4 | 1... d5, la Scandinave | | Les blancs n'ont presque pas de moyen de l'éviter, et la structure est toujours la même. |
+| 3. Cc3 | 3... Da5 ou 3... Dd6 | 3... Dd8 | Les deux coups sont acceptés. Da5 est le plus classique, Dd6 est plus centrale mais demande de surveiller Cb5 et Ff4. |
+| 3... Dd6, 5. Cf3 | 5... c6 | 5... g6 et 5... Cc6 | Bons aussi, d'après le moteur, mais 5... c6 garde notre plan commun. |
+| 3. Cf3 ou 3. d4 | 3... Cf6, puis Fg4, Cc6 et grand roque | | Un plan actif, qui rejoint les lignes principales si les blancs jouent Cc3. |
+| 1. d4 | 1... d5 et 2... c6, la Slave | | Solide, avec une structure proche de la Scandinave. |
+| Slave, 4. Cc3 | 4... dxc4 | 4... e6, la semi-slave | La semi-slave enferme souvent le fou c8 et demande plus de théorie. |
+| Slave, 6. Ce5 | 6... Cbd7 | 6... e6 | Plus simple à retenir, et tout aussi bon. |
+| Londres | 3... c5 puis Db6 | | On vise b2, abandonné par le fou. |
+
+**Deux coups possibles** : l'entraînement accepte aussi plusieurs coups noirs à d'autres endroits, par exemple 8... Fb4 ou 8... Dc7 dans la ligne 3... Da5, et 6... Ff5 ou 6... a6 dans la variante d'échange.
+
+**À ajouter plus tard** : 1. c4 et 1. Cf3 ne sont pas traités, sauf si on retombe sur une position connue. La Catalane et les lignes longues de la Slave non plus.

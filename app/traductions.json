@@ -11,9 +11,17 @@
     "en": "**Two possible moves**: against the Petrov and the Caro-Kann, we keep both White moves. Each has its own file and leads to its own lines.",
     "es": "**Dos jugadas posibles**: contra la Petrov y la Caro-Kann conservamos las dos jugadas blancas. Cada una tiene su archivo y lleva a sus propias variantes."
   },
+  "**Deux coups possibles** : l'entraînement accepte aussi plusieurs coups noirs à d'autres endroits, par exemple 8... Fb4 ou 8... Dc7 dans la ligne 3... Da5, et 6... Ff5 ou 6... a6 dans la variante d'échange.": {
+    "en": "**Two possible moves**: training also accepts several Black moves in other places, for example 8... Bb4 or 8... Qc7 in the 3... Qa5 line, and 6... Bf5 or 6... a6 in the Exchange Variation.",
+    "es": "**Dos jugadas posibles**: el entrenamiento también acepta varias jugadas negras en otros puntos, por ejemplo 8... Ab4 u 8... Dc7 en la línea 3... Da5, y 6... Af5 o 6... a6 en la variante del cambio."
+  },
   "**Le même plan partout** : quand la source ne répond pas à un coup, on garde le plan des lignes voisines.": {
     "en": "**The same plan everywhere**: when the source does not answer a move, we keep the plan of the neighbouring lines.",
     "es": "**El mismo plan en todas partes**: cuando la fuente no responde a una jugada, mantenemos el plan de las líneas cercanas."
+  },
+  "**Le plan commun** : dans la Scandinave comme dans la Slave, on joue c6, on sort le fou c8, puis on joue e6. Le fou n'est jamais enfermé.": {
+    "en": "**The shared plan**: in the Scandinavian as in the Slav, we play c6, bring out the c8 bishop, then play e6. The bishop is never locked in.",
+    "es": "**El plan común**: tanto en la Escandinava como en la Eslava, jugamos c6, sacamos el alfil de c8 y luego jugamos e6. El alfil nunca queda encerrado."
   },
   "**Le plan** : Fg2, petit roque, puis f4 pour prendre l'espace. Le pion e4 est plus avancé que le pion noir d6, et les noirs cherchent à casser ce centre par d5. Fg2 sert à les en empêcher.": {
     "en": "**The plan**: Bg2, castle kingside, then f4 to gain space. The e4 pawn is further advanced than Black's d6 pawn, and Black wants to break this centre with d5. Bg2 is there to stop that.",
@@ -39,9 +47,29 @@
     "en": "**One main reply per position**, and sometimes a second one when the video really offers it as an option. Both are then correct and lead to different lines.",
     "es": "**Una respuesta principal por posición**, y a veces una segunda cuando el vídeo la propone realmente como opción. Ambas son entonces correctas y llevan a variantes distintas."
   },
+  "**À ajouter plus tard** : 1. c4 et 1. Cf3 ne sont pas traités, sauf si on retombe sur une position connue. La Catalane et les lignes longues de la Slave non plus.": {
+    "en": "**To add later**: 1. c4 and 1. Nf3 are not covered, unless we transpose to a known position. Neither are the Catalan and the long lines of the Slav.",
+    "es": "**Para añadir más tarde**: 1. c4 y 1. Cf3 no se tratan, salvo si se llega a una posición conocida. Tampoco la Catalana ni las líneas largas de la Eslava."
+  },
   "**Écossaise 4... Fc5, les trous** : 5... Fb6 et 5... Fxd4 ne sont pas traités dans la vidéo. Contre 5... Fb6, 6. Cf5 est une piste : les vidéos jouent cette idée dans des positions proches.": {
     "en": "**Scotch 4... Bc5, the gaps**: 5... Bb6 and 5... Bxd4 are not covered in the video. Against 5... Bb6, 6. Nf5 is a lead: the videos play this idea in similar positions.",
     "es": "**Escocesa 4... Ac5, los huecos**: 5... Ab6 y 5... Axd4 no se tratan en el vídeo. Contra 5... Ab6, 6. Cf5 es una pista: los vídeos usan esa idea en posiciones parecidas."
+  },
+  "1. d4": {
+    "en": "1. d4",
+    "es": "1. d4"
+  },
+  "1. e4": {
+    "en": "1. e4",
+    "es": "1. e4"
+  },
+  "1... d5 et 2... c6, la Slave": {
+    "en": "1... d5 and 2... c6, the Slav",
+    "es": "1... d5 y 2... c6, la Eslava"
+  },
+  "1... d5, la Scandinave": {
+    "en": "1... d5, the Scandinavian",
+    "es": "1... d5, la Escandinava"
   },
   "11. Fe3, on garde du jeu": {
     "en": "11. Be3, we keep some play",
@@ -83,6 +111,10 @@
     "en": "3. Nc3 often leads back to the Scotch. 3. Nxe5 takes the pawn and leads to play specific to the Petrov.",
     "es": "3. Cc3 suele volver a la Escocesa. 3. Cxe5 captura el peón y lleva a un juego propio de la Petrov."
   },
+  "3. Cf3 ou 3. d4": {
+    "en": "3. Nf3 or 3. d4",
+    "es": "3. Cf3 o 3. d4"
+  },
   "3. Cxe5": {
     "en": "3. Nxe5",
     "es": "3. Cxe5"
@@ -90,6 +122,26 @@
   "3. exd5": {
     "en": "3. exd5",
     "es": "3. exd5"
+  },
+  "3... Cf6, puis Fg4, Cc6 et grand roque": {
+    "en": "3... Nf6, then Bg4, Nc6 and queenside castling",
+    "es": "3... Cf6, luego Ag4, Cc6 y enroque largo"
+  },
+  "3... Da5 ou 3... Dd6": {
+    "en": "3... Qa5 or 3... Qd6",
+    "es": "3... Da5 o 3... Dd6"
+  },
+  "3... Dd6, 5. Cf3": {
+    "en": "3... Qd6, 5. Nf3",
+    "es": "3... Dd6, 5. Cf3"
+  },
+  "3... Dd8": {
+    "en": "3... Qd8",
+    "es": "3... Dd8"
+  },
+  "3... c5 puis Db6": {
+    "en": "3... c5 then Qb6",
+    "es": "3... c5 y luego Db6"
   },
   "4. c4 puis 5. exd6": {
     "en": "4. c4 then 5. exd6",
@@ -110,6 +162,14 @@
   "4... Fb4+, Df6, Cge7 et g6 : développement simple, puis on retrouve nos plans habituels.": {
     "en": "4... Bb4+, Qf6, Nge7 and g6: simple development, then we get back to our usual plans.",
     "es": "4... Ab4+, Df6, Cge7 y g6: desarrollo sencillo y luego volvemos a nuestros planes habituales."
+  },
+  "4... dxc4": {
+    "en": "4... dxc4",
+    "es": "4... dxc4"
+  },
+  "4... e6, la semi-slave": {
+    "en": "4... e6, the Semi-Slav",
+    "es": "4... e6, la Semieslava"
   },
   "5. Cb3, à la mode depuis les années 2010": {
     "en": "5. Nb3, fashionable since the 2010s",
@@ -151,6 +211,14 @@
     "en": "5. d4, the most played move",
     "es": "5. d4, la jugada más común"
   },
+  "5... c6": {
+    "en": "5... c6",
+    "es": "5... c6"
+  },
+  "5... g6 et 5... Cc6": {
+    "en": "5... g6 and 5... Nc6",
+    "es": "5... g6 y 5... Cc6"
+  },
   "6. Fe2": {
     "en": "6. Be2",
     "es": "6. Ae2"
@@ -158,6 +226,14 @@
   "6. d4": {
     "en": "6. d4",
     "es": "6. d4"
+  },
+  "6... Cbd7": {
+    "en": "6... Nbd7",
+    "es": "6... Cbd7"
+  },
+  "6... e6": {
+    "en": "6... e6",
+    "es": "6... e6"
   },
   "7. Fc4": {
     "en": "7. Bc4",
@@ -231,6 +307,10 @@
     "en": "Attacks b7 and d5.",
     "es": "Ataca b7 y d5."
   },
+  "Attaque b7.": {
+    "en": "Attacks b7.",
+    "es": "Ataca b7."
+  },
   "Attaque c5.": {
     "en": "Attacks c5.",
     "es": "Ataca c5."
@@ -251,6 +331,10 @@
     "en": "Attacks d4.",
     "es": "Ataca d4."
   },
+  "Attaque d4. Les pions blancs sont abîmés.": {
+    "en": "Attacks d4. White's pawns are damaged.",
+    "es": "Ataca d4. Los peones blancos están dañados."
+  },
   "Attaque d5.": {
     "en": "Attacks d5.",
     "es": "Ataca d5."
@@ -262,6 +346,10 @@
   "Attaque e4. L'un des deux coups principaux avec 4... Fc5.": {
     "en": "Attacks e4. One of the two main moves, along with 4... Bc5.",
     "es": "Ataca e4. Una de las dos jugadas principales, junto con 4... Ac5."
+  },
+  "Attaque e5, et on a un gros avantage.": {
+    "en": "Attacks e5, and we have a big advantage.",
+    "es": "Ataca e5, y tenemos una gran ventaja."
   },
   "Attaque encore e5.": {
     "en": "Attacks e5 again.",
@@ -287,6 +375,10 @@
     "en": "Attacks g7 and offers to trade bishops.",
     "es": "Ataca g7 y propone cambiar los alfiles."
   },
+  "Attaque la dame : g3 a affaibli les cases blanches.": {
+    "en": "Attacks the queen: g3 has weakened the light squares.",
+    "es": "Ataca la dama: g3 ha debilitado las casillas blancas."
+  },
   "Attaque la dame : on garde un avantage matériel décisif.": {
     "en": "Attacks the queen: we keep a decisive material advantage.",
     "es": "Ataca la dama: conservamos una ventaja material decisiva."
@@ -311,9 +403,33 @@
     "en": "Attacks the queen and the b4 bishop.",
     "es": "Ataca la dama y el alfil de b4."
   },
+  "Attaque la dame et le fou c4.": {
+    "en": "Attacks the queen and the c4 bishop.",
+    "es": "Ataca la dama y el alfil de c4."
+  },
+  "Attaque la dame et prépare Ff4.": {
+    "en": "Attacks the queen and prepares Bf4.",
+    "es": "Ataca la dama y prepara Af4."
+  },
+  "Attaque la dame trop tôt.": {
+    "en": "Attacks the queen too early.",
+    "es": "Ataca la dama demasiado pronto."
+  },
+  "Attaque la dame, mais le fou n'est pas défendu.": {
+    "en": "Attacks the queen, but the bishop is undefended.",
+    "es": "Ataca la dama, pero el alfil no está defendido."
+  },
   "Attaque la dame.": {
     "en": "Attacks the queen.",
     "es": "Ataca la dama."
+  },
+  "Attaque la dame. Si elle prend le fou, on prend b2 et la tour a1 tombe.": {
+    "en": "Attacks the queen. If she takes the bishop, we take b2 and the a1 rook falls.",
+    "es": "Ataca la dama. Si captura el alfil, capturamos b2 y cae la torre de a1."
+  },
+  "Attaque la tour b1.": {
+    "en": "Attacks the b1 rook.",
+    "es": "Ataca la torre de b1."
   },
   "Attaque la tour h8, et f7 est aussi menacé.": {
     "en": "Attacks the h8 rook, and f7 is threatened too.",
@@ -322,6 +438,10 @@
   "Attaque la tour.": {
     "en": "Attacks the rook.",
     "es": "Ataca la torre."
+  },
+  "Attaque le cavalier c4 : les blancs doivent le défendre.": {
+    "en": "Attacks the c4 knight: White must defend it.",
+    "es": "Ataca el caballo de c4: las blancas deben defenderlo."
   },
   "Attaque le cavalier c6 et gêne tout le camp noir.": {
     "en": "Attacks the c6 knight and hampers Black's whole position.",
@@ -335,9 +455,29 @@
     "en": "Attacks the e4 knight.",
     "es": "Ataca el caballo de e4."
   },
+  "Attaque le cavalier g5 et prépare le roque. Les noirs sont mieux.": {
+    "en": "Attacks the g5 knight and prepares castling. Black is better.",
+    "es": "Ataca el caballo de g5 y prepara el enroque. Las negras están mejor."
+  },
+  "Attaque le fou b5 et le cavalier c3.": {
+    "en": "Attacks the b5 bishop and the c3 knight.",
+    "es": "Ataca el alfil de b5 y el caballo de c3."
+  },
   "Attaque le fou d3.": {
     "en": "Attacks the d3 bishop.",
     "es": "Ataca el alfil de d3."
+  },
+  "Attaque le fou e3.": {
+    "en": "Attacks the e3 bishop.",
+    "es": "Ataca el alfil de e3."
+  },
+  "Attaque le fou et couvre c7.": {
+    "en": "Attacks the bishop and covers c7.",
+    "es": "Ataca el alfil y cubre c7."
+  },
+  "Attaque le fou et occupe le centre.": {
+    "en": "Attacks the bishop and takes the centre.",
+    "es": "Ataca el alfil y ocupa el centro."
   },
   "Attaque le fou g6. C'est possible parce que le cavalier est déjà sorti.": {
     "en": "Attacks the g6 bishop. This is possible because the knight is already out.",
@@ -350,6 +490,18 @@
   "Attention au roi.": {
     "en": "Watch out for the king.",
     "es": "Cuidado con el rey."
+  },
+  "Au centre et bien placé. Les blancs ont affaibli leurs pions.": {
+    "en": "Central and well placed. White has weakened their pawns.",
+    "es": "En el centro y bien colocado. Las blancas han debilitado sus peones."
+  },
+  "Au centre, et bien défendu.": {
+    "en": "Central, and well defended.",
+    "es": "En el centro y bien defendido."
+  },
+  "Augmente la pression sur d4 en clouant le cavalier.": {
+    "en": "Increases the pressure on d4 by pinning the knight.",
+    "es": "Aumenta la presión sobre d4 clavando el caballo."
   },
   "Autre choix": {
     "en": "Other choice",
@@ -399,6 +551,18 @@
     "en": "With Qf6, we would be back in the 4... Bc5 lines.",
     "es": "Con Df6 volveríamos a las líneas de 4... Ac5."
   },
+  "Avec les noirs": {
+    "en": "With Black",
+    "es": "Con las negras"
+  },
+  "Bons aussi, d'après le moteur, mais 5... c6 garde notre plan commun.": {
+    "en": "Also good, according to the engine, but 5... c6 keeps our shared plan.",
+    "es": "También buenas, según el motor, pero 5... c6 mantiene nuestro plan común."
+  },
+  "C'est le gambit Blackmar-Diemer : on prend.": {
+    "en": "This is the Blackmar-Diemer Gambit: we take.",
+    "es": "Es el gambito Blackmar-Diemer: capturamos."
+  },
   "Caro-Kann": {
     "en": "Caro-Kann",
     "es": "Caro-Kann"
@@ -431,13 +595,25 @@
     "en": "This file explains why we play these moves, what we ruled out, and what we can learn once this repertoire is mastered.",
     "es": "Este archivo explica por qué jugamos estas jugadas, qué hemos descartado y qué podremos aprender cuando dominemos este repertorio."
   },
+  "Ces lignes ont été proposées par Claude, sans vidéo ni livre, pour commencer avant d'avoir d'autres ressources. Les coups noirs ont été comparés aux évaluations de moteur de la base en ligne chessdb.cn. Aucune statistique de parties n'a été consultée : les coups blancs retenus sont ceux qui nous semblent utiles à connaître.": {
+    "en": "These lines were suggested by Claude, without a video or a book, to get started before having other resources. The Black moves were compared with the engine evaluations of the online database chessdb.cn. No game statistics were consulted: the White moves included are those that seem useful to know.",
+    "es": "Estas líneas las propuso Claude, sin vídeo ni libro, para empezar antes de tener otros recursos. Las jugadas negras se compararon con las evaluaciones de motor de la base en línea chessdb.cn. No se consultaron estadísticas de partidas: las jugadas blancas incluidas son las que nos parecen útiles de conocer."
+  },
   "Change la structure : on retrouve celle de l'Écossaise.": {
     "en": "Changes the structure: we get the one from the Scotch.",
     "es": "Cambia la estructura: volvemos a la de la Escocesa."
   },
+  "Chasse la dame et vise c4.": {
+    "en": "Chases the queen and eyes c4.",
+    "es": "Expulsa la dama y apunta a c4."
+  },
   "Chasse la dame, mais laisse un pion arriéré en d6.": {
     "en": "Chases the queen, but leaves a backward pawn on d6.",
     "es": "Expulsa la dama, pero deja un peón retrasado en d6."
+  },
+  "Chasse le cavalier : on regagne le temps perdu.": {
+    "en": "Chases the knight: we win back the lost tempo.",
+    "es": "Expulsa el caballo: recuperamos el tiempo perdido."
   },
   "Chasse le cavalier, qui n'a pas la case h5.": {
     "en": "Chases the knight, which cannot use the h5 square.",
@@ -471,6 +647,14 @@
     "en": "Personal choice, based on the video's explanation: h3 prevents Bg4.",
     "es": "Elección personal, según la explicación del vídeo: h3 impide Ag4."
   },
+  "Cloue le cavalier c3 et ferme la colonne b.": {
+    "en": "Pins the c3 knight and closes the b-file.",
+    "es": "Clava el caballo de c3 y cierra la columna b."
+  },
+  "Cloue le cavalier c3.": {
+    "en": "Pins the c3 knight.",
+    "es": "Clava el caballo de c3."
+  },
   "Cloue le cavalier et attaque e4 une deuxième fois.": {
     "en": "Pins the knight and attacks e4 a second time.",
     "es": "Clava el caballo y ataca e4 por segunda vez."
@@ -479,9 +663,21 @@
     "en": "Pins the knight and threatens d3.",
     "es": "Clava el caballo y amenaza d3."
   },
+  "Cloue le cavalier f3 et gêne la poussée d5.": {
+    "en": "Pins the f3 knight and hinders the d5 push.",
+    "es": "Clava el caballo de f3 y dificulta el avance d5."
+  },
+  "Cloue le cavalier f3.": {
+    "en": "Pins the f3 knight.",
+    "es": "Clava el caballo de f3."
+  },
   "Cloue le cavalier f6 et menace le pion d5.": {
     "en": "Pins the f6 knight and threatens the d5 pawn.",
     "es": "Clava el caballo de f6 y amenaza el peón de d5."
+  },
+  "Cloue le cavalier sur la colonne e.": {
+    "en": "Pins the knight on the e-file.",
+    "es": "Clava el caballo en la columna e."
   },
   "Cloue le cavalier.": {
     "en": "Pins the knight.",
@@ -499,13 +695,25 @@
     "en": "Challenges d4.",
     "es": "Disputa d4."
   },
+  "Contre": {
+    "en": "Against",
+    "es": "Contra"
+  },
   "Contre les autres défenses": {
     "en": "Against the other defences",
     "es": "Contra las demás defensas"
   },
+  "Contre tout sauf 3. Cc3, on développe simplement le cavalier.": {
+    "en": "Against everything except 3. Nc3, we simply develop the knight.",
+    "es": "Contra todo excepto 3. Cc3, simplemente desarrollamos el caballo."
+  },
   "Contrôle c4 : le cavalier e5 n'aura plus de bonne case.": {
     "en": "Controls c4: the e5 knight will have no good square left.",
     "es": "Controla c4: el caballo de e5 ya no tendrá una buena casilla."
+  },
+  "Contrôle e4.": {
+    "en": "Controls e4.",
+    "es": "Controla e4."
   },
   "Copier une fois de trop.": {
     "en": "Copying once too often.",
@@ -531,6 +739,14 @@
     "en": "Blocks while attacking the queen.",
     "es": "Cubre atacando la dama."
   },
+  "Couvre f7 et chasse la dame.": {
+    "en": "Covers f7 and chases the queen.",
+    "es": "Cubre f7 y expulsa la dama."
+  },
+  "Curieux mais bon : on défend b7, et le fou c1 des blancs est enfermé.": {
+    "en": "Odd-looking but good: we defend b7, and White's c1 bishop is locked in.",
+    "es": "Curiosa pero buena: defendemos b7, y el alfil blanco de c1 está encerrado."
+  },
   "D'abord ce recul : Cb5 tout de suite permettrait Cf3+ et le fou f4 tomberait.": {
     "en": "This retreat first: an immediate Nb5 would allow Nf3+ and the f4 bishop would fall.",
     "es": "Primero esta retirada: Cb5 de inmediato permitiría Cf3+ y caería el alfil de f4."
@@ -554,6 +770,18 @@
   "Deux pions pour la pièce : amusant en blitz, mais normalement les noirs sont bien.": {
     "en": "Two pawns for the piece: fun in blitz, but Black is normally fine.",
     "es": "Dos peones por la pieza: divertido en blitz, pero normalmente las negras están bien."
+  },
+  "Donne la case d8 ou c7 à la dame. Les moteurs aiment aussi 5... Fg4, mais on garde le même plan partout.": {
+    "en": "Gives the queen the d8 or c7 square. Engines also like 5... Bg4, but we keep the same plan everywhere.",
+    "es": "Da a la dama la casilla d8 o c7. A los motores también les gusta 5... Ag4, pero mantenemos el mismo plan en todas partes."
+  },
+  "Donne la case h7 au fou.": {
+    "en": "Gives the bishop the h7 square.",
+    "es": "Da la casilla h7 al alfil."
+  },
+  "Donne une case de repli au fou f5.": {
+    "en": "Gives the f5 bishop a retreat square.",
+    "es": "Da una casilla de retirada al alfil de f5."
   },
   "Double attaque : c7 et le cavalier f6 avec g7.": {
     "en": "Double attack: c7, and the f6 knight along with g7.",
@@ -595,9 +823,21 @@
     "en": "Serves two purposes: it defends d4 and blocks the e-file.",
     "es": "Doble utilidad: defiende d4 y bloquea la columna e."
   },
+  "Découverte sur la dame.": {
+    "en": "Discovered attack on the queen.",
+    "es": "Descubierta sobre la dama."
+  },
+  "Défend b7 sur la colonne ouverte.": {
+    "en": "Defends b7 on the open file.",
+    "es": "Defiende b7 en la columna abierta."
+  },
   "Défend c3 et prépare le grand roque.": {
     "en": "Defends c3 and prepares queenside castling.",
     "es": "Defiende c3 y prepara el enroque largo."
+  },
+  "Défend c4 : les blancs doivent encore travailler.": {
+    "en": "Defends c4: White still has work to do.",
+    "es": "Defiende c4: las blancas aún deben trabajar."
   },
   "Défend c4 et vide la diagonale : la position est prête.": {
     "en": "Defends c4 and clears the diagonal: the position is ready.",
@@ -606,6 +846,18 @@
   "Défend c5, mais mène à une finale difficile pour les noirs.": {
     "en": "Defends c5, but leads to a difficult endgame for Black.",
     "es": "Defiende c5, pero lleva a un final difícil para las negras."
+  },
+  "Défend c6 et empêche Ce5.": {
+    "en": "Defends c6 and prevents Ne5.",
+    "es": "Defiende c6 e impide Ce5."
+  },
+  "Défend c6 et la tour a8.": {
+    "en": "Defends c6 and the a8 rook.",
+    "es": "Defiende c6 y la torre de a8."
+  },
+  "Défend c6 et menace Tb8 : on a assez de jeu pour le pion.": {
+    "en": "Defends c6 and threatens Rb8: we have enough play for the pawn.",
+    "es": "Defiende c6 y amenaza Tb8: tenemos juego suficiente por el peón."
   },
   "Défend c7 avec la dame.": {
     "en": "Defends c7 with the queen.",
@@ -634,6 +886,14 @@
   "Défend d4, comme contre 4... Fc5.": {
     "en": "Defends d4, as against 4... Bc5.",
     "es": "Defiende d4, como contra 4... Ac5."
+  },
+  "Défend d5 simplement.": {
+    "en": "Simply defends d5.",
+    "es": "Defiende d5 de forma sencilla."
+  },
+  "Défend d5.": {
+    "en": "Defends d5.",
+    "es": "Defiende d5."
   },
   "Défend e4 et c3 d'un coup.": {
     "en": "Defends e4 and c3 in one go.",
@@ -667,6 +927,10 @@
     "en": "Defends e5, but allows the queen trade.",
     "es": "Defiende e5, pero permite el cambio de damas."
   },
+  "Défend e5.": {
+    "en": "Defends e5.",
+    "es": "Defiende e5."
+  },
   "Défend la tour et attaque la dame : c7 n'est plus défendu.": {
     "en": "Defends the rook and attacks the queen: c7 is no longer defended.",
     "es": "Defiende la torre y ataca la dama: c7 ya no está defendido."
@@ -686,6 +950,14 @@
   "Défend le cavalier. Finale agréable pour les blancs, qui ont quatre pions contre trois à l'aile roi.": {
     "en": "Defends the knight. A pleasant endgame for White, who has four pawns against three on the kingside.",
     "es": "Defiende el caballo. Final agradable para las blancas, que tienen cuatro peones contra tres en el flanco de rey."
+  },
+  "Défend le fou et fixe a4.": {
+    "en": "Defends the bishop and fixes a4.",
+    "es": "Defiende el alfil y fija a4."
+  },
+  "Défend le fou f5 et ouvre le fou f8.": {
+    "en": "Defends the f5 bishop and opens the f8 bishop.",
+    "es": "Defiende el alfil de f5 y abre el alfil de f8."
   },
   "Défend le fou.": {
     "en": "Defends the bishop.",
@@ -710,6 +982,10 @@
   "Développe en attaquant le cavalier.": {
     "en": "Develops while attacking the knight.",
     "es": "Desarrolla atacando el caballo."
+  },
+  "Développe et met la pression sur c3.": {
+    "en": "Develops and puts pressure on c3.",
+    "es": "Desarrolla y presiona c3."
   },
   "Développe le fou en attaquant f7.": {
     "en": "Develops the bishop while attacking f7.",
@@ -763,6 +1039,22 @@
     "en": "Prevents Nb4.",
     "es": "Impide Cb4."
   },
+  "Empêche Cb5 et donne la case c7 à la dame.": {
+    "en": "Prevents Nb5 and gives the queen the c7 square.",
+    "es": "Impide Cb5 y da la casilla c7 a la dama."
+  },
+  "Empêche Cb5.": {
+    "en": "Prevents Nb5.",
+    "es": "Impide Cb5."
+  },
+  "Empêche Cb5. Les blancs ont du jeu pour le pion, sans plus.": {
+    "en": "Prevents Nb5. White has some play for the pawn, nothing more.",
+    "es": "Impide Cb5. Las blancas tienen algo de juego por el peón, nada más."
+  },
+  "Empêche Cc4, qui attaquerait la dame. Le fou gêne un peu e6, mais il s'échangera.": {
+    "en": "Prevents Nc4, which would attack the queen. The bishop slightly hinders e6, but it will be traded.",
+    "es": "Impide Cc4, que atacaría la dama. El alfil estorba un poco e6, pero se cambiará."
+  },
   "Empêche Cc4.": {
     "en": "Prevents Nc4.",
     "es": "Impide Cc4."
@@ -775,9 +1067,21 @@
     "en": "Prevents Nf5.",
     "es": "Impide Cf5."
   },
+  "Empêche Fb5 et garde le choix pour le fou c8.": {
+    "en": "Prevents Bb5 and keeps the options open for the c8 bishop.",
+    "es": "Impide Ab5 y mantiene las opciones del alfil de c8."
+  },
   "Empêche Fg4 : les pièces noires manquent de cases. Plan : petit roque, Ce2-g3 et c3, avec toutes les pièces vers le roi noir.": {
     "en": "Prevents Bg4: the black pieces are short of squares. Plan: kingside castling, Ne2-g3 and c3, with all the pieces towards the black king.",
     "es": "Impide Ag4: a las piezas negras les faltan casillas. Plan: enroque corto, Ce2-g3 y c3, con todas las piezas hacia el rey negro."
+  },
+  "Empêche Fg4.": {
+    "en": "Prevents Bg4.",
+    "es": "Impide Ag4."
+  },
+  "Empêche b5 : c'est le coup principal.": {
+    "en": "Prevents b5: this is the main move.",
+    "es": "Impide b5: es la jugada principal."
   },
   "Empêche b5, qui chasserait le fou.": {
     "en": "Prevents b5, which would chase the bishop.",
@@ -794,6 +1098,10 @@
   "En face de la dame, pour préparer des découvertes.": {
     "en": "Opposite the queen, to prepare discovered attacks.",
     "es": "Frente a la dama, para preparar descubiertas."
+  },
+  "Encore de la pression sur d4.": {
+    "en": "More pressure on d4.",
+    "es": "Más presión sobre d4."
   },
   "Encore la même faute.": {
     "en": "The same mistake again.",
@@ -851,6 +1159,22 @@
     "en": "Be3 with Qd2, or f4",
     "es": "Ae3 con Dd2, o f4"
   },
+  "Ferme la diagonale du fou c4.": {
+    "en": "Closes the c4 bishop's diagonal.",
+    "es": "Cierra la diagonal del alfil de c4."
+  },
+  "Ferme la diagonale du fou g2.": {
+    "en": "Closes the g2 bishop's diagonal.",
+    "es": "Cierra la diagonal del alfil de g2."
+  },
+  "Ferme la diagonale, et la dame attaque le cavalier g5.": {
+    "en": "Closes the diagonal, and the queen attacks the g5 knight.",
+    "es": "Cierra la diagonal, y la dama ataca el caballo de g5."
+  },
+  "Ferme le jeu trop tôt.": {
+    "en": "Closes the position too early.",
+    "es": "Cierra el juego demasiado pronto."
+  },
   "Fichier": {
     "en": "File",
     "es": "Archivo"
@@ -867,6 +1191,10 @@
     "en": "An equal endgame: we want to block the d5 pawn and advance the queenside majority.",
     "es": "Final igualado: queremos bloquear el peón de d5 y avanzar la mayoría del flanco de dama."
   },
+  "Fixe a4 et prend la case b4.": {
+    "en": "Fixes a4 and takes the b4 square.",
+    "es": "Fija a4 y toma la casilla b4."
+  },
   "Force l'adversaire à se couvrir.": {
     "en": "Forces the opponent to block.",
     "es": "Obliga al rival a cubrirse."
@@ -882,6 +1210,10 @@
   "Fourchette sur la dame et la tour.": {
     "en": "Fork on the queen and the rook.",
     "es": "Ataque doble a la dama y la torre."
+  },
+  "Fourchette sur le cavalier et le fou.": {
+    "en": "Fork on the knight and the bishop.",
+    "es": "Horquilla al caballo y al alfil."
   },
   "Fourchette.": {
     "en": "Fork.",
@@ -935,6 +1267,10 @@
     "en": "Thanks to h3. The ideas g5 and f5 are coming.",
     "es": "Gracias a h3. Llegan las ideas g5 y f5."
   },
+  "Ici la dame va en h5 : elle soutient le fou g4. 5... Da5 serait nettement moins bon.": {
+    "en": "Here the queen goes to h5: she supports the g4 bishop. 5... Qa5 would be clearly worse.",
+    "es": "Aquí la dama va a h5: apoya el alfil de g4. 5... Da5 sería claramente peor."
+  },
   "Ici le fou est bien en d3 : il n'y a plus de pièce en d5 à attaquer.": {
     "en": "Here the bishop is well placed on d3: there is no longer a piece on d5 to attack.",
     "es": "Aquí el alfil está bien en d3: ya no hay una pieza en d5 que atacar."
@@ -987,6 +1323,10 @@
     "en": "The idea: get back to the Scotch we already know. The other choice is 3. Nxe5: see the other Petrov file.",
     "es": "La idea: volver a la Escocesa que ya conocemos. La otra opción es 3. Cxe5: ver el otro archivo sobre la Petrov."
   },
+  "L'idée des blancs : échec et attaque du fou g4.": {
+    "en": "White's idea: a check and an attack on the g4 bishop.",
+    "es": "La idea de las blancas: jaque y ataque al alfil de g4."
+  },
   "L'ordre est important.": {
     "en": "The move order matters.",
     "es": "El orden es importante."
@@ -994,6 +1334,22 @@
   "L'Écossaise : on ouvre le centre tout de suite et on menace de gagner le pion e5.": {
     "en": "The Scotch: we open the centre right away and threaten to win the e5 pawn.",
     "es": "La Escocesa: abrimos el centro de inmediato y amenazamos con ganar el peón de e5."
+  },
+  "L'échange nous arrange : le fou d3 est leur meilleure pièce.": {
+    "en": "The trade suits us: the d3 bishop is their best piece.",
+    "es": "El cambio nos conviene: el alfil de d3 es su mejor pieza."
+  },
+  "L'échange nous arrange : moins de pièces, moins de pression.": {
+    "en": "The trade suits us: fewer pieces, less pressure.",
+    "es": "El cambio nos conviene: menos piezas, menos presión."
+  },
+  "L'échange nous soulage.": {
+    "en": "The trade relieves us.",
+    "es": "El cambio nos alivia."
+  },
+  "L'échec change tout.": {
+    "en": "The check changes everything.",
+    "es": "El jaque lo cambia todo."
   },
   "L'échec est très gênant avant le roque.": {
     "en": "The check is very annoying before castling.",
@@ -1023,13 +1379,45 @@
     "en": "The Pirc: Black gives up the centre and will attack it later.",
     "es": "La Pirc: las negras ceden el centro y lo atacarán más tarde."
   },
+  "La Scandinave : on attaque e4 tout de suite. Ligne proposée par Claude, pas tirée d'une vidéo.": {
+    "en": "The Scandinavian: we attack e4 right away. A line suggested by Claude, not taken from a video.",
+    "es": "La Escandinava: atacamos e4 de inmediato. Línea propuesta por Claude, no sacada de un vídeo."
+  },
+  "La Slave : on soutient d5 sans enfermer le fou c8.": {
+    "en": "The Slav: we support d5 without locking in the c8 bishop.",
+    "es": "La Eslava: apoyamos d5 sin encerrar el alfil de c8."
+  },
+  "La Slave tranquille : très courante.": {
+    "en": "The Quiet Slav: very common.",
+    "es": "La Eslava tranquila: muy habitual."
+  },
   "La belle case du cavalier.": {
     "en": "The knight's ideal square.",
     "es": "La gran casilla del caballo."
   },
+  "La case classique : la dame est à l'abri et gêne le cavalier c3. L'autre choix est 3... Dd6 : voir l'autre fichier sur la Scandinave.": {
+    "en": "The classic square: the queen is safe and bothers the c3 knight. The other choice is 3... Qd6: see the other Scandinavian file.",
+    "es": "La casilla clásica: la dama está a salvo y molesta al caballo de c3. La otra opción es 3... Dd6: ver el otro archivo sobre la Escandinava."
+  },
   "La case clé. Ensuite f4-f5.": {
     "en": "The key square. Next comes f4-f5.",
     "es": "La casilla clave. Después f4-f5."
+  },
+  "La case naturelle, devant la colonne c.": {
+    "en": "The natural square, on the c-file.",
+    "es": "La casilla natural, en la columna c."
+  },
+  "La case prévue par c6.": {
+    "en": "The square planned with c6.",
+    "es": "La casilla prevista con c6."
+  },
+  "La colonne a s'ouvre pour notre tour, et b5-b4 arrive.": {
+    "en": "The a-file opens for our rook, and b5-b4 is coming.",
+    "es": "La columna a se abre para nuestra torre, y llega b5-b4."
+  },
+  "La colonne a s'ouvre pour notre tour.": {
+    "en": "The a-file opens for our rook.",
+    "es": "La columna a se abre para nuestra torre."
   },
   "La colonne h s'ouvre vers le roi noir, et la paire de fous domine.": {
     "en": "The h-file opens towards the black king, and the bishop pair dominates.",
@@ -1043,6 +1431,10 @@
     "en": "The queen reaches the centre with tempo.",
     "es": "La dama llega al centro ganando tiempo."
   },
+  "La dame blanche est passive : on se développe.": {
+    "en": "The white queen is passive: we develop.",
+    "es": "La dama blanca está pasiva: nos desarrollamos."
+  },
   "La dame bloque son propre fou.": {
     "en": "The queen blocks her own bishop.",
     "es": "La dama bloquea a su propio alfil."
@@ -1050,6 +1442,18 @@
   "La dame doit quitter la défense de c7.": {
     "en": "The queen must stop defending c7.",
     "es": "La dama debe abandonar la defensa de c7."
+  },
+  "La dame domine le centre et vise a2 et g2.": {
+    "en": "The queen dominates the centre and eyes a2 and g2.",
+    "es": "La dama domina el centro y apunta a a2 y g2."
+  },
+  "La dame est bien placée au centre.": {
+    "en": "The queen is well placed in the centre.",
+    "es": "La dama está bien colocada en el centro."
+  },
+  "La dame est bien placée, avec e5 dans l'idée.": {
+    "en": "The queen is well placed, with e5 in mind.",
+    "es": "La dama está bien colocada, con la idea de e5."
   },
   "La dame est centralisée.": {
     "en": "The queen is centralised.",
@@ -1067,6 +1471,10 @@
     "en": "The queen is lost.",
     "es": "La dama está perdida."
   },
+  "La dame est tombée.": {
+    "en": "The queen has fallen.",
+    "es": "La dama ha caído."
+  },
   "La dame est très bien au centre, aucun cavalier ne peut la chasser, et g7 est attaqué. Plan : Cc3 et grand roque.": {
     "en": "The queen is very well placed in the centre, no knight can chase her away, and g7 is attacked. Plan: Nc3 and queenside castling.",
     "es": "La dama está muy bien en el centro, ningún caballo puede expulsarla y g7 está atacado. Plan: Cc3 y enroque largo."
@@ -1074,6 +1482,10 @@
   "La dame ira en h4 pour l'attaque.": {
     "en": "The queen will go to h4 for the attack.",
     "es": "La dama irá a h4 para el ataque."
+  },
+  "La dame laisse d6 au fou.": {
+    "en": "The queen leaves d6 to the bishop.",
+    "es": "La dama deja d6 al alfil."
   },
   "La dame n'a plus de case.": {
     "en": "The queen has no squares left.",
@@ -1103,9 +1515,61 @@
     "en": "The queen will be able to get out via b7.",
     "es": "La dama podrá salir por b7."
   },
+  "La dame prend le fou, tout simplement.": {
+    "en": "The queen simply takes the bishop.",
+    "es": "La dama captura el alfil, así de sencillo."
+  },
   "La dame protège encore g4 : pas de Cg4.": {
     "en": "The queen still protects g4: no Ng4.",
     "es": "La dama aún protege g4: no hay Cg4."
+  },
+  "La dame recule tranquillement, grâce à c6.": {
+    "en": "The queen calmly retreats, thanks to c6.",
+    "es": "La dama retrocede tranquilamente, gracias a c6."
+  },
+  "La dame rentre et garde f6.": {
+    "en": "The queen returns and guards f6.",
+    "es": "La dama vuelve y protege f6."
+  },
+  "La dame rentre, et les pièces blanches sont un peu en l'air.": {
+    "en": "The queen returns, and White's pieces are a little loose.",
+    "es": "La dama vuelve, y las piezas blancas están un poco sueltas."
+  },
+  "La dame rentre, et rien ne l'attaque plus. Suite : roque et Cbd7.": {
+    "en": "The queen returns, and nothing attacks her any more. Next: castling and Nbd7.",
+    "es": "La dama vuelve y ya nada la ataca. Después: enroque y Cbd7."
+  },
+  "La dame rentre. Un pion de plus contre leur avance de développement.": {
+    "en": "The queen returns. An extra pawn against their lead in development.",
+    "es": "La dama vuelve. Un peón de más contra su ventaja de desarrollo."
+  },
+  "La dame reprend et évite ainsi Ff4.": {
+    "en": "The queen recaptures and so avoids Bf4.",
+    "es": "La dama recaptura y así evita Af4."
+  },
+  "La dame ressort sans dommage.": {
+    "en": "The queen gets out unharmed.",
+    "es": "La dama sale sin daños."
+  },
+  "La dame reste active et garde la pression sur f3.": {
+    "en": "The queen stays active and keeps the pressure on f3.",
+    "es": "La dama sigue activa y mantiene la presión sobre f3."
+  },
+  "La dame revient en sécurité.": {
+    "en": "The queen returns to safety.",
+    "es": "La dama vuelve a un lugar seguro."
+  },
+  "La dame revient à l'abri.": {
+    "en": "The queen gets back to shelter.",
+    "es": "La dama vuelve a cubierto."
+  },
+  "La dame s'écarte en restant active.": {
+    "en": "The queen steps aside while staying active.",
+    "es": "La dama se aparta sin perder actividad."
+  },
+  "La dame s'écarte. On roquera du grand côté.": {
+    "en": "The queen steps aside. We will castle queenside.",
+    "es": "La dama se aparta. Haremos el enroque largo."
   },
   "La dame sort trop tôt.": {
     "en": "The queen comes out too early.",
@@ -1115,13 +1579,29 @@
     "en": "The e8-a4 diagonal is weakened.",
     "es": "La diagonal e8-a4 está debilitada."
   },
+  "La découverte ne marche pas ici.": {
+    "en": "The discovered attack does not work here.",
+    "es": "La descubierta no funciona aquí."
+  },
   "La découverte ne marche pas.": {
     "en": "The discovered attack does not work.",
     "es": "La descubierta no funciona."
   },
+  "La découverte principale : le fou d2 attaque la dame.": {
+    "en": "The main discovered attack: the d2 bishop attacks the queen.",
+    "es": "La descubierta principal: el alfil de d2 ataca la dama."
+  },
   "La finale est agréable pour les blancs.": {
     "en": "The endgame is pleasant for White.",
     "es": "El final es agradable para las blancas."
+  },
+  "La finale est confortable.": {
+    "en": "The endgame is comfortable.",
+    "es": "El final es cómodo."
+  },
+  "La grande diagonale est à nous : le fou vise g2.": {
+    "en": "The long diagonal is ours: the bishop eyes g2.",
+    "es": "La gran diagonal es nuestra: el alfil apunta a g2."
   },
   "La meilleure défense.": {
     "en": "The best defence.",
@@ -1130,6 +1610,14 @@
   "La mise en place est complète.": {
     "en": "The setup is complete.",
     "es": "La disposición está completa."
+  },
+  "La même mise en place : c6 donne une case de repli à la dame.": {
+    "en": "The same setup: c6 gives the queen a retreat square.",
+    "es": "La misma disposición: c6 da una casilla de retirada a la dama."
+  },
+  "La parade standard : on propose l'échange des dames.": {
+    "en": "The standard defence: we offer the queen trade.",
+    "es": "La parada habitual: proponemos el cambio de damas."
   },
   "La partie montrée.": {
     "en": "The game shown in the video.",
@@ -1143,6 +1631,14 @@
     "en": "The position opens up and the game becomes very sharp.",
     "es": "La posición se abre y el juego se vuelve muy tenso."
   },
+  "La poussée critique.": {
+    "en": "The critical push.",
+    "es": "El avance crítico."
+  },
+  "La poussée immédiate.": {
+    "en": "The immediate push.",
+    "es": "El avance inmediato."
+  },
   "La reprise asymétrique : le fou ira en g7.": {
     "en": "The asymmetrical recapture: the bishop will go to g7.",
     "es": "La recaptura asimétrica: el alfil irá a g7."
@@ -1155,13 +1651,45 @@
     "en": "The reaction in the centre.",
     "es": "La reacción en el centro."
   },
+  "La réfutation : la dame rend tout avec échec.": {
+    "en": "The refutation: the queen wins everything back with check.",
+    "es": "La refutación: la dama lo recupera todo con jaque."
+  },
+  "La réponse : on attaque le fou g5 à notre tour.": {
+    "en": "The answer: we attack the g5 bishop in turn.",
+    "es": "La respuesta: atacamos a nuestra vez el alfil de g5."
+  },
   "La réponse normale.": {
     "en": "The normal reply.",
     "es": "La respuesta normal."
   },
+  "La semi-slave enferme souvent le fou c8 et demande plus de théorie.": {
+    "en": "The Semi-Slav often locks in the c8 bishop and requires more theory.",
+    "es": "La Semieslava suele encerrar el alfil de c8 y exige más teoría."
+  },
+  "La structure habituelle, très solide.": {
+    "en": "The usual structure, very solid.",
+    "es": "La estructura habitual, muy sólida."
+  },
+  "La structure habituelle. Le pion contrôle d5, mais Cd5 reste possible : il faut connaître la réponse.": {
+    "en": "The usual structure. The pawn controls d5, but Nd5 is still possible: you need to know the answer.",
+    "es": "La estructura habitual. El peón controla d5, pero Cd5 sigue siendo posible: hay que conocer la respuesta."
+  },
+  "La suite est dans le fichier des autres coups contre la Scandinave.": {
+    "en": "What follows is in the file on the other moves against the Scandinavian.",
+    "es": "La continuación está en el archivo de las otras jugadas contra la Escandinava."
+  },
+  "La suite la plus agressive : g4 et h4 arrivent.": {
+    "en": "The most aggressive continuation: g4 and h4 are coming.",
+    "es": "La continuación más agresiva: llegan g4 y h4."
+  },
   "La suite la plus fréquente : les noirs prennent le pion.": {
     "en": "The most common continuation: Black takes the pawn.",
     "es": "La continuación más frecuente: las negras capturan el peón."
+  },
+  "La tour a1 est perdue.": {
+    "en": "The a1 rook is lost.",
+    "es": "La torre de a1 está perdida."
   },
   "La tour prend la colonne e.": {
     "en": "The rook takes the e-file.",
@@ -1175,9 +1703,25 @@
     "en": "The rook will be useful against the queen, on the e5 square.",
     "es": "La torre servirá contra la dama, en la casilla e5."
   },
+  "La tour sort de l'attaque du fou. Les blancs doivent prouver qu'ils ont assez pour le pion.": {
+    "en": "The rook steps out of the bishop's attack. White must prove they have enough for the pawn.",
+    "es": "La torre sale del ataque del alfil. Las blancas deben demostrar que tienen suficiente por el peón."
+  },
+  "La tour soutient c6.": {
+    "en": "The rook supports c6.",
+    "es": "La torre apoya c6."
+  },
   "La tour vient au secours de la dame.": {
     "en": "The rook comes to the queen's rescue.",
     "es": "La torre acude en ayuda de la dama."
+  },
+  "La tour vise d4.": {
+    "en": "The rook eyes d4.",
+    "es": "La torre apunta a d4."
+  },
+  "La tour vise d4. Roques opposés : une position plus vive que nos autres lignes.": {
+    "en": "The rook eyes d4. Opposite-side castling: a livelier position than our other lines.",
+    "es": "La torre apunta a d4. Enroques opuestos: una posición más viva que nuestras otras líneas."
   },
   "La variante Steinitz : la dame attaque e4. Dangereuse si on ne la connaît pas.": {
     "en": "The Steinitz Variation: the queen attacks e4. Dangerous if you do not know it.",
@@ -1186,6 +1730,10 @@
   "La variante d'échange. Les coups les plus joués sont 3. Cc3 et 3. Cd2, mais on ne les a pas choisis : ici, les plans sont plus simples.": {
     "en": "The Exchange Variation. The most played moves are 3. Nc3 and 3. Nd2, but we did not choose them: here, the plans are simpler.",
     "es": "La variante del cambio. Las jugadas más comunes son 3. Cc3 y 3. Cd2, pero no las hemos elegido: aquí los planes son más sencillos."
+  },
+  "La version moderne : la dame reste centrale et vise d4. Attention à Cb5 et à Ff4. L'autre choix est 3... Da5 : voir l'autre fichier sur la Scandinave.": {
+    "en": "The modern version: the queen stays central and eyes d4. Watch out for Nb5 and Bf4. The other choice is 3... Qa5: see the other Scandinavian file.",
+    "es": "La versión moderna: la dama sigue en el centro y apunta a d4. Cuidado con Cb5 y Af4. La otra opción es 3... Da5: ver el otro archivo sobre la Escandinava."
   },
   "Laisse détruire la structure.": {
     "en": "Lets the structure be destroyed.",
@@ -1198,6 +1746,10 @@
   "Le bon coup : on chasse le cavalier avant de reprendre e4.": {
     "en": "The right move: chase the knight before recapturing on e4.",
     "es": "La buena jugada: se expulsa el caballo antes de recapturar en e4."
+  },
+  "Le bon ordre : prendre tout de suite en d5 est plus dangereux.": {
+    "en": "The right order: taking on d5 right away is more dangerous.",
+    "es": "El orden correcto: capturar de inmediato en d5 es más peligroso."
   },
   "Le cavalier a3 est mal placé.": {
     "en": "The a3 knight is badly placed.",
@@ -1223,6 +1775,10 @@
     "en": "The knight controls d5 and f5, as often in the Scotch.",
     "es": "El caballo controla d5 y f5, como suele ocurrir en la Escocesa."
   },
+  "Le cavalier d2 ne contrôle pas f5 : le fou sort.": {
+    "en": "The d2 knight does not control f5: the bishop comes out.",
+    "es": "El caballo de d2 no controla f5: el alfil sale."
+  },
   "Le cavalier d4 n'était plus défendu par la dame.": {
     "en": "The d4 knight was no longer defended by the queen.",
     "es": "El caballo de d4 ya no estaba defendido por la dama."
@@ -1234,6 +1790,10 @@
   "Le cavalier e5 est cloué : les noirs regagnent la pièce.": {
     "en": "The e5 knight is pinned: Black wins the piece back.",
     "es": "El caballo de e5 está clavado: las negras recuperan la pieza."
+  },
+  "Le cavalier e5 est cloué devant la dame f4 : on le chasse au bon moment.": {
+    "en": "The e5 knight is pinned to the queen on f4: we chase it at the right moment.",
+    "es": "El caballo de e5 está clavado delante de la dama de f4: lo expulsamos en el buen momento."
   },
   "Le cavalier est cloué devant la dame.": {
     "en": "The knight is pinned to the queen.",
@@ -1251,9 +1811,21 @@
     "en": "The f6 knight is attacked, and Be2 closes the file.",
     "es": "El caballo de f6 está atacado, y Ae2 cierra la columna."
   },
+  "Le cavalier f6 s'en va, et la case e4 se libère pour le fou.": {
+    "en": "The f6 knight leaves, and the e4 square is freed for the bishop.",
+    "es": "El caballo de f6 se va, y la casilla e4 queda libre para el alfil."
+  },
+  "Le cavalier ira en g6 ou en c8, et f5 reste au fou.": {
+    "en": "The knight will go to g6 or c8, and f5 stays with the bishop.",
+    "es": "El caballo irá a g6 o a c8, y f5 queda para el alfil."
+  },
   "Le cavalier n'a plus de case.": {
     "en": "The knight has no squares left.",
     "es": "Al caballo ya no le quedan casillas."
+  },
+  "Le cavalier n'est pas défendu : on le prend, tout simplement.": {
+    "en": "The knight is undefended: we simply take it.",
+    "es": "El caballo no está defendido: lo capturamos, así de sencillo."
   },
   "Le cavalier noir arrive avec gain de temps sur e3.": {
     "en": "The black knight arrives with tempo on e3.",
@@ -1279,6 +1851,10 @@
     "en": "The knight settles in: g6 and c6 are attacked.",
     "es": "El caballo se instala: g6 y c6 están atacados."
   },
+  "Le cavalier s'échappe en attaquant la dame et le fou f1.": {
+    "en": "The knight escapes while attacking the queen and the f1 bishop.",
+    "es": "El caballo escapa atacando la dama y el alfil de f1."
+  },
   "Le cavalier sur sa case de rêve : si les noirs le prennent, la colonne e les punit.": {
     "en": "The knight on its dream square: if Black takes it, the e-file punishes them.",
     "es": "El caballo en su casilla soñada: si las negras lo capturan, la columna e las castiga."
@@ -1295,6 +1871,10 @@
     "en": "The knight goes to g3.",
     "es": "El caballo va a g3."
   },
+  "Le cavalier vise b4, et leurs pions b sont doublés.": {
+    "en": "The knight eyes b4, and their b-pawns are doubled.",
+    "es": "El caballo apunta a b4, y sus peones b están doblados."
+  },
   "Le cavalier vise d4 et e6.": {
     "en": "The knight eyes d4 and e6.",
     "es": "El caballo apunta a d4 y e6."
@@ -1303,6 +1883,10 @@
     "en": "The knight eyes d5 and b5.",
     "es": "El caballo apunta a d5 y b5."
   },
+  "Le cavalier était en prise.": {
+    "en": "The knight was hanging.",
+    "es": "El caballo estaba en el aire."
+  },
   "Le centre.": {
     "en": "The centre.",
     "es": "El centro."
@@ -1310,6 +1894,10 @@
   "Le classique.": {
     "en": "The classic.",
     "es": "El clásico."
+  },
+  "Le clouage arrive un coup plus tard : même position.": {
+    "en": "The pin comes one move later: same position.",
+    "es": "La clavada llega una jugada más tarde: la misma posición."
   },
   "Le clouage gêne les blancs.": {
     "en": "The pin bothers White.",
@@ -1327,6 +1915,10 @@
     "en": "The key move: defends c4 for good. Bd3, Nge2, kingside castling and b3: that is the setup to remember.",
     "es": "La jugada clave: defiende c4 definitivamente. Ad3, Cge2, enroque corto y b3: esa es la disposición para recordar."
   },
+  "Le coup clé : la dame peut reculer en c7 ou d8, et le pion contrôle b5 et d5.": {
+    "en": "The key move: the queen can retreat to c7 or d8, and the pawn controls b5 and d5.",
+    "es": "La jugada clave: la dama puede retroceder a c7 o d8, y el peón controla b5 y d5."
+  },
   "Le coup le plus courant à ce niveau : il évite e5 après Cf6.": {
     "en": "The most common move at this level: it avoids e5 after Nf6.",
     "es": "La jugada más habitual en este nivel: evita e5 después de Cf6."
@@ -1334,6 +1926,10 @@
   "Le coup le plus joué est 2. d4, mais on ne l'a pas choisi : on garde d4 en réserve pour gêner la sortie du fou noir.": {
     "en": "The most played move is 2. d4, but we did not choose it: we keep d4 in reserve to make it harder for the black bishop to come out.",
     "es": "La jugada más común es 2. d4, pero no la hemos elegido: reservamos d4 para dificultar la salida del alfil negro."
+  },
+  "Le coup le plus simple : pas de Cb5, et la dame a la case c7. 5... g6 et 5... Cc6 sont bons aussi, mais demandent plus de théorie.": {
+    "en": "The simplest move: no Nb5, and the queen has the c7 square. 5... g6 and 5... Nc6 are good too, but require more theory.",
+    "es": "La jugada más sencilla: no hay Cb5, y la dama tiene la casilla c7. 5... g6 y 5... Cc6 también son buenas, pero exigen más teoría."
   },
   "Le coup multifonction : pas de Cg4, une case h2 pour le roi, et g4 en réserve.": {
     "en": "The multipurpose move: no Ng4, an h2 square for the king, and g4 in reserve.",
@@ -1359,9 +1955,17 @@
     "en": "The thematic move.",
     "es": "La jugada temática."
   },
+  "Le coup à connaître : on attaque le fou f4 et on coupe la découverte.": {
+    "en": "The move to know: we attack the f4 bishop and cut off the discovered attack.",
+    "es": "La jugada que hay que conocer: atacamos el alfil de f4 y cortamos la descubierta."
+  },
   "Le coup à retenir : le pion ou le cavalier e5 est défendu tactiquement.": {
     "en": "The move to remember: the pawn or the knight on e5 is defended tactically.",
     "es": "La jugada para recordar: el peón o el caballo de e5 está defendido tácticamente."
+  },
+  "Le coup à retenir : on attaque le cavalier e5 au lieu de s'inquiéter du fou.": {
+    "en": "The move to remember: we attack the e5 knight instead of worrying about the bishop.",
+    "es": "La jugada para recordar: atacamos el caballo de e5 en vez de preocuparnos por el alfil."
   },
   "Le coup à retenir : on prépare Ta3 ou a5-a6 pour que la dame puisse ressortir.": {
     "en": "The move to remember: we prepare Ra3 or a5-a6 so that the queen can get back out.",
@@ -1371,13 +1975,37 @@
     "en": "Simple development, followed by Bd3.",
     "es": "El desarrollo sencillo, seguido de Ad3."
   },
+  "Le fou a quitté l'aile dame : on vise b2.": {
+    "en": "The bishop has left the queenside: we target b2.",
+    "es": "El alfil ha abandonado el flanco de dama: apuntamos a b2."
+  },
+  "Le fou a quitté la diagonale de c4 : reprendre le pion prendra du temps.": {
+    "en": "The bishop has left the diagonal to c4: winning the pawn back will take time.",
+    "es": "El alfil ha abandonado la diagonal de c4: recuperar el peón llevará tiempo."
+  },
   "Le fou a trop de tâches.": {
     "en": "The bishop has too many jobs.",
     "es": "El alfil tiene demasiadas tareas."
   },
+  "Le fou c6 est cloué devant la dame : on le reprendra.": {
+    "en": "The c6 bishop is pinned to the queen: we will win it back.",
+    "es": "El alfil de c6 está clavado delante de la dama: lo recuperaremos."
+  },
+  "Le fou coupe la dame du pion d4.": {
+    "en": "The bishop cuts the queen off from the d4 pawn.",
+    "es": "El alfil separa la dama del peón de d4."
+  },
+  "Le fou d3 contrôle f5 : on se contente d'un développement solide.": {
+    "en": "The d3 bishop controls f5: we settle for solid development.",
+    "es": "El alfil de d3 controla f5: nos conformamos con un desarrollo sólido."
+  },
   "Le fou défend e4 pour longtemps.": {
     "en": "The bishop defends e4 for a long time.",
     "es": "El alfil defiende e4 por mucho tiempo."
+  },
+  "Le fou e2 est cloué par notre dame : on gagne une pièce.": {
+    "en": "The e2 bishop is pinned by our queen: we win a piece.",
+    "es": "El alfil de e2 está clavado por nuestra dama: ganamos una pieza."
   },
   "Le fou e7 est cloué : les noirs ne peuvent pas roquer facilement.": {
     "en": "The e7 bishop is pinned: Black cannot castle easily.",
@@ -1399,6 +2027,10 @@
     "en": "The g4 bishop can no longer return to d7.",
     "es": "El alfil de g4 ya no puede volver a d7."
   },
+  "Le fou garde sa belle diagonale.": {
+    "en": "The bishop keeps its fine diagonal.",
+    "es": "El alfil conserva su buena diagonal."
+  },
   "Le fou garde sa diagonale.": {
     "en": "The bishop keeps its diagonal.",
     "es": "El alfil conserva su diagonal."
@@ -1419,9 +2051,37 @@
     "en": "The bishop cannot both pin the c3 knight and defend c7.",
     "es": "El alfil no puede clavar el caballo de c3 y defender c7 a la vez."
   },
+  "Le fou prend l'autre diagonale.": {
+    "en": "The bishop takes the other diagonal.",
+    "es": "El alfil toma la otra diagonal."
+  },
+  "Le fou prend la diagonale avant Fd3.": {
+    "en": "The bishop takes the diagonal before Bd3.",
+    "es": "El alfil toma la diagonal antes de Ad3."
+  },
+  "Le fou protège c6 sur la grande diagonale.": {
+    "en": "The bishop protects c6 along the long diagonal.",
+    "es": "El alfil protege c6 en la gran diagonal."
+  },
+  "Le fou protège f7. Les blancs n'ont pas assez pour le pion.": {
+    "en": "The bishop protects f7. White does not have enough for the pawn.",
+    "es": "El alfil protege f7. Las blancas no tienen suficiente por el peón."
+  },
   "Le fou quitte la défense de b7.": {
     "en": "The bishop stops defending b7.",
     "es": "El alfil abandona la defensa de b7."
+  },
+  "Le fou recule : f3 gêne le cavalier g1.": {
+    "en": "The bishop retreats: f3 gets in the way of the g1 knight.",
+    "es": "El alfil retrocede: f3 estorba al caballo de g1."
+  },
+  "Le fou recule sans dommage.": {
+    "en": "The bishop retreats unharmed.",
+    "es": "El alfil retrocede sin daños."
+  },
+  "Le fou recule une fois f3 obtenu.": {
+    "en": "The bishop retreats once f3 has been provoked.",
+    "es": "El alfil retrocede una vez conseguido f3."
   },
   "Le fou reste enfermé derrière ses pions.": {
     "en": "The bishop stays locked in behind its pawns.",
@@ -1431,6 +2091,10 @@
     "en": "The bishop returns, and the black rook is badly placed.",
     "es": "El alfil vuelve, y la torre negra está mal colocada."
   },
+  "Le fou s'échappe en attaquant la dame.": {
+    "en": "The bishop escapes while attacking the queen.",
+    "es": "El alfil escapa atacando la dama."
+  },
   "Le fou se développe et attaque le cavalier d4.": {
     "en": "The bishop develops and attacks the d4 knight.",
     "es": "El alfil se desarrolla y ataca el caballo de d4."
@@ -1438,6 +2102,42 @@
   "Le fou se met à l'abri.": {
     "en": "The bishop moves to safety.",
     "es": "El alfil se pone a salvo."
+  },
+  "Le fou se sauve en attaquant la tour h1.": {
+    "en": "The bishop escapes while attacking the h1 rook.",
+    "es": "El alfil se salva atacando la torre de h1."
+  },
+  "Le fou sera fort après c5.": {
+    "en": "The bishop will be strong after c5.",
+    "es": "El alfil será fuerte después de c5."
+  },
+  "Le fou sort avant e6 : c'est tout l'intérêt de cette défense.": {
+    "en": "The bishop comes out before e6: that is the whole point of this defence.",
+    "es": "El alfil sale antes de e6: ahí está todo el interés de esta defensa."
+  },
+  "Le fou sort avant e6 : le fou c1 des blancs, lui, est enfermé.": {
+    "en": "The bishop comes out before e6, whereas White's c1 bishop is locked in.",
+    "es": "El alfil sale antes de e6; en cambio, el alfil blanco de c1 está encerrado."
+  },
+  "Le fou sort avant e6 en attaquant la dame.": {
+    "en": "The bishop comes out before e6 while attacking the queen.",
+    "es": "El alfil sale antes de e6 atacando la dama."
+  },
+  "Le fou sort avant e6 et empêche e4.": {
+    "en": "The bishop comes out before e6 and prevents e4.",
+    "es": "El alfil sale antes de e6 e impide e4."
+  },
+  "Le fou sort avant e6 et freine e4.": {
+    "en": "The bishop comes out before e6 and holds back e4.",
+    "es": "El alfil sale antes de e6 y frena e4."
+  },
+  "Le fou sort avant e6.": {
+    "en": "The bishop comes out before e6.",
+    "es": "El alfil sale antes de e6."
+  },
+  "Le fou sort de l'autre côté et cloue le cavalier f3.": {
+    "en": "The bishop comes out on the other side and pins the f3 knight.",
+    "es": "El alfil sale por el otro lado y clava el caballo de f3."
   },
   "Le fou soutient l'attaque sans gêner g4-g5 : en g5, il bloquerait les pions.": {
     "en": "The bishop supports the attack without getting in the way of g4-g5: on g5, it would block the pawns.",
@@ -1451,9 +2151,25 @@
     "en": "The bishop eyes f7.",
     "es": "El alfil apunta a f7."
   },
+  "Le fou vise h2, et on prépare e5.": {
+    "en": "The bishop eyes h2, and we prepare e5.",
+    "es": "El alfil apunta a h2, y preparamos e5."
+  },
   "Le fou vise h7.": {
     "en": "The bishop eyes h7.",
     "es": "El alfil apunta a h7."
+  },
+  "Le fou vise toujours e4.": {
+    "en": "The bishop still eyes e4.",
+    "es": "El alfil sigue apuntando a e4."
+  },
+  "Le gambit Blackmar-Diemer.": {
+    "en": "The Blackmar-Diemer Gambit.",
+    "es": "El gambito Blackmar-Diemer."
+  },
+  "Le gambit Tennison.": {
+    "en": "The Tennison Gambit.",
+    "es": "El gambito Tennison."
   },
   "Le meilleur : e4 est à nouveau menacé.": {
     "en": "The best: e4 is threatened again.",
@@ -1487,13 +2203,29 @@
     "en": "Best, but it gives up the exchange.",
     "es": "Lo mejor, pero entrega la calidad."
   },
+  "Le mur de pierre : la case e4 devient faible.": {
+    "en": "The Stonewall: the e4 square becomes weak.",
+    "es": "El muro de piedra (Stonewall): la casilla e4 se debilita."
+  },
   "Le même thème.": {
     "en": "The same theme.",
     "es": "El mismo tema."
   },
+  "Le pion c6 renforce d5, et on jouera c5.": {
+    "en": "The c6 pawn reinforces d5, and we will play c5.",
+    "es": "El peón de c6 refuerza d5, y jugaremos c5."
+  },
   "Le pion d3 va tomber aussi.": {
     "en": "The d3 pawn will fall too.",
     "es": "El peón de d3 también va a caer."
+  },
+  "Le pion d4 est attaqué.": {
+    "en": "The d4 pawn is attacked.",
+    "es": "El peón de d4 está atacado."
+  },
+  "Le pion d4 n'est plus défendu : on le prend.": {
+    "en": "The d4 pawn is no longer defended: we take it.",
+    "es": "El peón de d4 ya no está defendido: lo capturamos."
   },
   "Le pion d4 n'est plus défendu, mais le prendre coûte du temps.": {
     "en": "The d4 pawn is no longer defended, but taking it costs time.",
@@ -1506,6 +2238,10 @@
   "Le pion est empoisonné.": {
     "en": "The pawn is poisoned.",
     "es": "El peón está envenenado."
+  },
+  "Le pion f5 contrôle e4.": {
+    "en": "The f5 pawn controls e4.",
+    "es": "El peón de f5 controla e4."
   },
   "Le pion g7 est cloué.": {
     "en": "The g7 pawn is pinned.",
@@ -1522,6 +2258,10 @@
   "Le pion trop avancé va tomber.": {
     "en": "The overextended pawn will fall.",
     "es": "El peón demasiado avanzado va a caer."
+  },
+  "Le piège à retenir : le fou est intouchable.": {
+    "en": "The trap to remember: the bishop is untouchable.",
+    "es": "La trampa para recordar: el alfil es intocable."
   },
   "Le plan : gagner de l'espace, puis g5.": {
     "en": "The plan: gain space, then g5.",
@@ -1567,6 +2307,10 @@
     "en": "The natural retreat.",
     "es": "La retirada natural."
   },
+  "Le roi blanc perd le roque.": {
+    "en": "The white king loses the right to castle.",
+    "es": "El rey blanco pierde el enroque."
+  },
   "Le roi doit reprendre : si le cavalier reprend, e5 tombe.": {
     "en": "The king must recapture: if the knight recaptures, e5 falls.",
     "es": "El rey debe recapturar: si recaptura el caballo, cae e5."
@@ -1599,6 +2343,18 @@
     "en": "The reflex that loses.",
     "es": "El reflejo que pierde."
   },
+  "Le seul bon coup : il défend c7. Ensuite c6 chassera le cavalier.": {
+    "en": "The only good move: it defends c7. Next, c6 will chase the knight.",
+    "es": "La única jugada buena: defiende c7. Después c6 expulsará el caballo."
+  },
+  "Le seul bon coup.": {
+    "en": "The only good move.",
+    "es": "La única jugada buena."
+  },
+  "Le seul bon coup. Prendre en d5 perd la dame : 8... cxd5 9. Fxa5.": {
+    "en": "The only good move. Taking on d5 loses the queen: 8... cxd5 9. Bxa5.",
+    "es": "La única jugada buena. Capturar en d5 pierde la dama: 8... cxd5 9. Axa5."
+  },
   "Le seul coup propre : garde g4 pour le cavalier.": {
     "en": "The only clean move: keeps g4 for the knight.",
     "es": "La única jugada limpia: reserva g4 para el caballo."
@@ -1607,17 +2363,41 @@
     "en": "The only extra move to know.",
     "es": "La única jugada adicional que hay que conocer."
   },
+  "Le seul coup un peu gênant : Ce5 suit.": {
+    "en": "The only slightly annoying move: Ne5 follows.",
+    "es": "La única jugada algo molesta: sigue Ce5."
+  },
+  "Le système Jobava : attention à Cb5.": {
+    "en": "The Jobava System: watch out for Nb5.",
+    "es": "El sistema Jobava: cuidado con Cb5."
+  },
+  "Le système de Londres, très courant en ligne.": {
+    "en": "The London System, very common online.",
+    "es": "El sistema Londres, muy habitual en línea."
+  },
   "Le système des deux cavaliers.": {
     "en": "The two knights system.",
     "es": "El sistema de los dos caballos."
+  },
+  "Le test principal : Ff4 menace d'attaquer la dame.": {
+    "en": "The main test: Bf4 threatens to attack the queen.",
+    "es": "La prueba principal: Af4 amenaza con atacar la dama."
   },
   "Les blancs auront un pion d isolé et des pièces actives.": {
     "en": "White will have an isolated d-pawn and active pieces.",
     "es": "Las blancas tendrán un peón d aislado y piezas activas."
   },
+  "Les blancs n'ont presque pas de moyen de l'éviter, et la structure est toujours la même.": {
+    "en": "White has almost no way to avoid it, and the structure is always the same.",
+    "es": "Las blancas casi no pueden evitarla, y la estructura es siempre la misma."
+  },
   "Les cases blanches et le pion g6 sont très faibles : Fd3 arrive.": {
     "en": "The light squares and the g6 pawn are very weak: Bd3 is coming.",
     "es": "Las casillas blancas y el peón de g6 son muy débiles: llega Ad3."
+  },
+  "Les deux coups sont acceptés. Da5 est le plus classique, Dd6 est plus centrale mais demande de surveiller Cb5 et Ff4.": {
+    "en": "Both moves are accepted. Qa5 is the most classic; Qd6 is more central but you have to watch out for Nb5 and Bf4.",
+    "es": "Se aceptan las dos jugadas. Da5 es la más clásica; Dd6 es más central, pero exige vigilar Cb5 y Af4."
   },
   "Les défauts de la Caro-Kann et de la Française réunis : le fou c8 est enfermé.": {
     "en": "The drawbacks of the Caro-Kann and the French combined: the c8 bishop is locked in.",
@@ -1683,6 +2463,10 @@
     "en": "The rooks on the e-file.",
     "es": "Las torres en la columna e."
   },
+  "Leurs pions f sont doublés, les nôtres sont sains.": {
+    "en": "Their f-pawns are doubled, ours are healthy.",
+    "es": "Sus peones f están doblados, los nuestros están sanos."
+  },
   "Libère la colonne e tout en gardant la paire de fous. Petit avantage à long terme, sans risque.": {
     "en": "Clears the e-file while keeping the bishop pair. A small long-term advantage, without risk.",
     "es": "Libera la columna e conservando la pareja de alfiles. Pequeña ventaja a largo plazo, sin riesgo."
@@ -1698,6 +2482,10 @@
   "Ligne de base : 1. e4 e5 2. Cf3 Cc6 3. d4 exd4 4. Cxd4 Fc5 5. Fe3 Df6 6. c3 Cge7 7. g3": {
     "en": "Main line: 1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. g3",
     "es": "Línea principal: 1. e4 e5 2. Cf3 Cc6 3. d4 exd4 4. Cxd4 Ac5 5. Ae3 Df6 6. c3 Cge7 7. g3"
+  },
+  "Londres": {
+    "en": "London",
+    "es": "Londres"
   },
   "Maintenant c'est le bon moment : on menace c7, et la dame e4 est exposée.": {
     "en": "Now is the right time: we threaten c7, and the e4 queen is exposed.",
@@ -1719,6 +2507,10 @@
     "en": "Now the rook attacks the queen.",
     "es": "Ahora la torre ataca la dama."
   },
+  "Maintenant le fou est défendu, et la dame doit bouger.": {
+    "en": "Now the bishop is defended, and the queen must move.",
+    "es": "Ahora el alfil está defendido, y la dama debe moverse."
+  },
   "Maintenant on défend e4.": {
     "en": "Now we defend e4.",
     "es": "Ahora defendemos e4."
@@ -1739,9 +2531,21 @@
     "en": "Checkmate.",
     "es": "Mate."
   },
+  "Matériel égal, et notre cavalier f4 est actif.": {
+    "en": "Material is equal, and our f4 knight is active.",
+    "es": "Material igual, y nuestro caballo de f4 está activo."
+  },
   "Matériel égal, mais le roi noir est plus faible : tours au centre, puis Td3 et Cg3 ou Cf4.": {
     "en": "Equal material, but the black king is weaker: rooks to the centre, then Rd3 and Ng3 or Nf4.",
     "es": "Material igual, pero el rey negro es más débil: torres al centro y luego Td3 y Cg3 o Cf4."
+  },
+  "Menace Txf5.": {
+    "en": "Threatens Rxf5.",
+    "es": "Amenaza Txf5."
+  },
+  "Menace d5.": {
+    "en": "Threatens d5.",
+    "es": "Amenaza d5."
   },
   "Menace encore mat en f7.": {
     "en": "Still threatens mate on f7.",
@@ -1751,13 +2555,33 @@
     "en": "Threatens h5, which would trap the bishop.",
     "es": "Amenaza h5, que encerraría el alfil."
   },
+  "Menace h5.": {
+    "en": "Threatens h5.",
+    "es": "Amenaza h5."
+  },
   "Menace l'échec à la découverte.": {
     "en": "Threatens a discovered check.",
     "es": "Amenaza un jaque a la descubierta."
   },
+  "Menace la fourchette en c7.": {
+    "en": "Threatens the fork on c7.",
+    "es": "Amenaza la horquilla en c7."
+  },
   "Menace mat en f7.": {
     "en": "Threatens mate on f7.",
     "es": "Amenaza mate en f7."
+  },
+  "Menace une découverte sur la dame.": {
+    "en": "Threatens a discovered attack on the queen.",
+    "es": "Amenaza una descubierta sobre la dama."
+  },
+  "Mise en place complète : on roque, puis on vise c5 ou e5.": {
+    "en": "Setup complete: we castle, then aim for c5 or e5.",
+    "es": "Disposición completa: enrocamos y luego buscamos c5 o e5."
+  },
+  "Moins d'espace, donc on simplifie.": {
+    "en": "Less space, so we simplify.",
+    "es": "Menos espacio, así que simplificamos."
   },
   "Moins précis.": {
     "en": "Less accurate.",
@@ -1799,6 +2623,10 @@
     "en": "No longer works.",
     "es": "Ya no funciona."
   },
+  "Ne pas prendre en d4 : les blancs auraient Dxb7.": {
+    "en": "Do not take on d4: White would have Qxb7.",
+    "es": "No capturar en d4: las blancas tendrían Dxb7."
+  },
   "Nos choix d'ouverture": {
     "en": "Our opening choices",
     "es": "Nuestras elecciones de apertura"
@@ -1815,6 +2643,14 @@
     "en": "Our queen may end up trapped.",
     "es": "Nuestra dama corre el riesgo de quedar encerrada."
   },
+  "Notre plan : Fg4, Cc6 et grand roque.": {
+    "en": "Our plan: Bg4, Nc6 and queenside castling.",
+    "es": "Nuestro plan: Ag4, Cc6 y enroque largo."
+  },
+  "Notre plan : le fou sort en g4 et cloue le cavalier.": {
+    "en": "Our plan: the bishop comes out to g4 and pins the knight.",
+    "es": "Nuestro plan: el alfil sale a g4 y clava el caballo."
+  },
   "On a deux pions centraux côte à côte.": {
     "en": "We have two central pawns side by side.",
     "es": "Tenemos dos peones centrales uno al lado del otro."
@@ -1822,6 +2658,10 @@
   "On a la paire de fous dans une position ouverte.": {
     "en": "We have the bishop pair in an open position.",
     "es": "Tenemos la pareja de alfiles en una posición abierta."
+  },
+  "On a la paire de fous et une position saine.": {
+    "en": "We have the bishop pair and a healthy position.",
+    "es": "Tenemos la pareja de alfiles y una posición sana."
   },
   "On a la paire de fous, sans aucun risque.": {
     "en": "We have the bishop pair, without any risk.",
@@ -1863,9 +2703,21 @@
     "en": "We have traded a b-pawn for a central pawn, and d4 is coming.",
     "es": "Hemos cambiado un peón b por un peón central, y llega d4."
   },
+  "On abîme les pions blancs.": {
+    "en": "We damage White's pawns.",
+    "es": "Dañamos los peones blancos."
+  },
   "On abîme les pions noirs.": {
     "en": "We damage Black's pawns.",
     "es": "Dañamos los peones negros."
+  },
+  "On accepte : un pion est un pion.": {
+    "en": "We accept: a pawn is a pawn.",
+    "es": "Aceptamos: un peón es un peón."
+  },
+  "On accepte l'échange : il ouvre la colonne h pour notre tour.": {
+    "en": "We accept the trade: it opens the h-file for our rook.",
+    "es": "Aceptamos el cambio: abre la columna h para nuestra torre."
   },
   "On accepte l'échange, qui double les pions b.": {
     "en": "We accept the trade, which doubles the b-pawns.",
@@ -1891,6 +2743,18 @@
     "en": "We attack c6 and f7: defending is very difficult.",
     "es": "Atacamos c6 y f7: la defensa es muy difícil."
   },
+  "On attaque d4 tout de suite, avant c6.": {
+    "en": "We attack d4 right away, before c6.",
+    "es": "Atacamos d4 de inmediato, antes de c6."
+  },
+  "On attaque encore le cavalier cloué.": {
+    "en": "We attack the pinned knight again.",
+    "es": "Atacamos otra vez el caballo clavado."
+  },
+  "On attaque la base du centre.": {
+    "en": "We attack the base of the centre.",
+    "es": "Atacamos la base del centro."
+  },
   "On attaque la chaîne tout de suite.": {
     "en": "We attack the chain right away.",
     "es": "Atacamos la cadena de inmediato."
@@ -1902,6 +2766,10 @@
   "On attaque la pièce clouée.": {
     "en": "We attack the pinned piece.",
     "es": "Atacamos la pieza clavada."
+  },
+  "On attaque le centre : contre le Londres, il faut être actif.": {
+    "en": "We attack the centre: against the London, you have to be active.",
+    "es": "Atacamos el centro: contra el Londres hay que ser activo."
   },
   "On attaque le centre.": {
     "en": "We attack the centre.",
@@ -1915,13 +2783,29 @@
     "en": "We advance before b4 comes: Ng3 will defend e4.",
     "es": "Avanzamos antes de que llegue b4: Cg3 defenderá e4."
   },
+  "On avance avec attaque du cavalier c3.": {
+    "en": "We advance while attacking the c3 knight.",
+    "es": "Avanzamos atacando el caballo de c3."
+  },
+  "On avance avec attaque du cavalier c3. On rend le pion, mais on gagne de l'espace.": {
+    "en": "We advance while attacking the c3 knight. We give back the pawn, but we gain space.",
+    "es": "Avanzamos atacando el caballo de c3. Devolvemos el peón, pero ganamos espacio."
+  },
   "On avance la majorité et on libère c4 pour le fou.": {
     "en": "We advance the majority and clear c4 for the bishop.",
     "es": "Avanzamos la mayoría y liberamos c4 para el alfil."
   },
+  "On bloque l'avance des pions.": {
+    "en": "We block the pawns' advance.",
+    "es": "Bloqueamos el avance de los peones."
+  },
   "On bloque la colonne e avant Te8.": {
     "en": "We block the e-file before Re8.",
     "es": "Bloqueamos la columna e antes de Te8."
+  },
+  "On casse le centre tout de suite.": {
+    "en": "We break up the centre right away.",
+    "es": "Rompemos el centro de inmediato."
   },
   "On casse le clouage. Ici g4 est justifié, car on attaque tout de suite.": {
     "en": "We break the pin. Here g4 is justified, because we attack right away.",
@@ -1930,6 +2814,10 @@
   "On chasse la dame.": {
     "en": "We chase the queen.",
     "es": "Expulsamos la dama."
+  },
+  "On chasse le cavalier avant Dh5 ou Df3.": {
+    "en": "We chase the knight before Qh5 or Qf3.",
+    "es": "Expulsamos el caballo antes de Dh5 o Df3."
   },
   "On chasse le cavalier et on ouvre la grande diagonale.": {
     "en": "We chase the knight and open the long diagonal.",
@@ -1959,13 +2847,33 @@
     "en": "We pin, while Black no longer can.",
     "es": "Clavamos, mientras que las negras ya no pueden hacerlo."
   },
+  "On consolide b5 : le pion de plus est solide.": {
+    "en": "We consolidate b5: the extra pawn is solid.",
+    "es": "Consolidamos b5: el peón de más es sólido."
+  },
   "On continue le développement en menaçant d5.": {
     "en": "We keep developing while threatening d5.",
     "es": "Seguimos desarrollando y amenazamos d5."
   },
+  "On contre-attaque au centre tout de suite.": {
+    "en": "We counterattack in the centre right away.",
+    "es": "Contraatacamos en el centro de inmediato."
+  },
+  "On copie : c'est bon aussi.": {
+    "en": "We copy: that is good too.",
+    "es": "Copiamos: también es bueno."
+  },
   "On couvre : trop de pièces noires sont attaquées.": {
     "en": "We block: too many black pieces are attacked.",
     "es": "Cubrimos: hay demasiadas piezas negras atacadas."
+  },
+  "On couvre en développant.": {
+    "en": "We block while developing.",
+    "es": "Cubrimos desarrollándonos."
+  },
+  "On demande au fou où il va.": {
+    "en": "We ask the bishop where it is going.",
+    "es": "Le preguntamos al alfil adónde va."
   },
   "On double les pions e.": {
     "en": "We double the e-pawns.",
@@ -1979,6 +2887,10 @@
     "en": "We defend b2 and chase the queen: no danger.",
     "es": "Defendemos b2 y expulsamos la dama: ningún peligro."
   },
+  "On défend c6 et la tour a8.": {
+    "en": "We defend c6 and the a8 rook.",
+    "es": "Defendemos c6 y la torre de a8."
+  },
   "On défend d4 en se développant, et on menace Cxc6 : le fou c5 ne serait plus défendu. D'autres coups sont très joués, 5. Cxc6 et 5. Cb3, mais on ne les a pas choisis : voir le fichier des choix.": {
     "en": "We defend d4 while developing, and threaten Nxc6: the c5 bishop would no longer be defended. Other moves are very popular, 5. Nxc6 and 5. Nb3, but we did not choose them: see the choices file.",
     "es": "Defendemos d4 desarrollando y amenazamos Cxc6: el alfil de c5 quedaría sin defensa. Hay otras jugadas muy populares, 5. Cxc6 y 5. Cb3, pero no las hemos elegido: ver el archivo de elecciones."
@@ -1991,17 +2903,81 @@
     "en": "We defend while developing.",
     "es": "Defendemos desarrollándonos."
   },
+  "On défend encore e4.": {
+    "en": "We defend e4 again.",
+    "es": "Defendemos e4 otra vez."
+  },
   "On défend le cavalier au lieu de le reculer : pas de Fg4 gênant. C'est la recette de Maxime Vachier-Lagrave.": {
     "en": "We defend the knight instead of retreating it: no annoying Bg4. This is Maxime Vachier-Lagrave's recipe.",
     "es": "Defendemos el caballo en vez de retirarlo: sin el molesto Ag4. Es la receta de Maxime Vachier-Lagrave."
+  },
+  "On défend le pion e4.": {
+    "en": "We defend the e4 pawn.",
+    "es": "Defendemos el peón de e4."
+  },
+  "On défend le pion, et a4 ne suffit plus à le reprendre gratuitement.": {
+    "en": "We defend the pawn, and a4 is no longer enough to win it back for free.",
+    "es": "Defendemos el peón, y a4 ya no basta para recuperarlo gratis."
+  },
+  "On développe : l'échange en d5 nous amènerait un cavalier au centre.": {
+    "en": "We develop: the trade on d5 would bring us a knight in the centre.",
+    "es": "Nos desarrollamos: el cambio en d5 nos llevaría un caballo al centro."
+  },
+  "On développe en attaquant d4.": {
+    "en": "We develop while attacking d4.",
+    "es": "Nos desarrollamos atacando d4."
   },
   "On développe en attaquant e5.": {
     "en": "We develop while attacking e5.",
     "es": "Nos desarrollamos atacando e5."
   },
+  "On développe en contrôlant e4 et d5.": {
+    "en": "We develop while controlling e4 and d5.",
+    "es": "Nos desarrollamos controlando e4 y d5."
+  },
   "On développe en défendant d5.": {
     "en": "We develop while defending d5.",
     "es": "Nos desarrollamos defendiendo d5."
+  },
+  "On développe et on attend de voir le plan blanc.": {
+    "en": "We develop and wait to see White's plan.",
+    "es": "Nos desarrollamos y esperamos a ver el plan blanco."
+  },
+  "On développe et on contrôle e5.": {
+    "en": "We develop and control e5.",
+    "es": "Nos desarrollamos y controlamos e5."
+  },
+  "On développe et on défend encore d5.": {
+    "en": "We develop and defend d5 again.",
+    "es": "Nos desarrollamos y defendemos d5 otra vez."
+  },
+  "On développe et on laisse venir e4.": {
+    "en": "We develop and let e4 come.",
+    "es": "Nos desarrollamos y dejamos que llegue e4."
+  },
+  "On développe et on prend du contrôle au centre.": {
+    "en": "We develop and gain control in the centre.",
+    "es": "Nos desarrollamos y ganamos control en el centro."
+  },
+  "On développe et on prépare Fd6.": {
+    "en": "We develop and prepare Bd6.",
+    "es": "Nos desarrollamos y preparamos Ad6."
+  },
+  "On développe et on prépare c5 ou e5.": {
+    "en": "We develop and prepare c5 or e5.",
+    "es": "Nos desarrollamos y preparamos c5 o e5."
+  },
+  "On développe et on surveille h5.": {
+    "en": "We develop and keep an eye on h5.",
+    "es": "Nos desarrollamos y vigilamos h5."
+  },
+  "On développe et on évite les pions doublés.": {
+    "en": "We develop and avoid doubled pawns.",
+    "es": "Nos desarrollamos y evitamos los peones doblados."
+  },
+  "On développe, avec Cd4 dans l'idée.": {
+    "en": "We develop, with Nd4 in mind.",
+    "es": "Nos desarrollamos, con la idea de Cd4."
   },
   "On dévie la dame, et c7 tombe avec une fourchette.": {
     "en": "We deflect the queen, and c7 falls with a fork.",
@@ -2015,17 +2991,33 @@
     "en": "We are exactly in the Scotch 4... Nf6: what follows is in that file.",
     "es": "Estamos exactamente en la Escocesa 4... Cf6: la continuación está en ese archivo."
   },
+  "On fait sauter le centre blanc.": {
+    "en": "We blow up White's centre.",
+    "es": "Hacemos saltar el centro blanco."
+  },
   "On ferme et on garde l'espace.": {
     "en": "We close the position and keep the space.",
     "es": "Cerramos y conservamos el espacio."
+  },
+  "On ferme la colonne e avant de roquer.": {
+    "en": "We close the e-file before castling.",
+    "es": "Cerramos la columna e antes de enrocar."
   },
   "On finit le développement.": {
     "en": "We complete development.",
     "es": "Terminamos el desarrollo."
   },
+  "On fixe le centre.": {
+    "en": "We fix the centre.",
+    "es": "Fijamos el centro."
+  },
   "On force la reprise.": {
     "en": "We force the recapture.",
     "es": "Forzamos la recaptura."
+  },
+  "On gagne de l'espace avec un temps sur la dame.": {
+    "en": "We gain space with a tempo on the queen.",
+    "es": "Ganamos espacio con un tiempo sobre la dama."
   },
   "On gagne encore un temps sur le cavalier.": {
     "en": "We gain another tempo on the knight.",
@@ -2075,6 +3067,10 @@
     "en": "We gain a tempo.",
     "es": "Ganamos un tiempo."
   },
+  "On gagne une pièce : si Dxe6, on reprend du pion f.": {
+    "en": "We win a piece: if Qxe6, we recapture with the f-pawn.",
+    "es": "Ganamos una pieza: si Dxe6, recapturamos con el peón f."
+  },
   "On garde du jeu, avec Tc1, a3 et Dd2.": {
     "en": "We keep some play, with Rc1, a3 and Qd2.",
     "es": "Conservamos juego, con Tc1, a3 y Dd2."
@@ -2095,9 +3091,17 @@
     "en": "We keep the pin.",
     "es": "Mantenemos la clavada."
   },
+  "On garde le contrôle de e4. Suite : Fg4 ou Ff5, puis e6.": {
+    "en": "We keep control of e4. Next: Bg4 or Bf5, then e6.",
+    "es": "Mantenemos el control de e4. Después: Ag4 o Af5, y luego e6."
+  },
   "On garde le fou : c4 est protégé par une tactique.": {
     "en": "We keep the bishop: c4 is protected by a tactic.",
     "es": "Conservamos el alfil: c4 está protegido por una táctica."
+  },
+  "On garde le pion.": {
+    "en": "We keep the pawn.",
+    "es": "Conservamos el peón."
   },
   "On garde les dames et on prépare le grand roque.": {
     "en": "We keep the queens on and prepare queenside castling.",
@@ -2111,9 +3115,17 @@
     "en": "We keep the pieces on: Black is short of space.",
     "es": "Conservamos las piezas: a las negras les falta espacio."
   },
+  "On garde un pion de plus et une majorité à l'aile dame.": {
+    "en": "We keep an extra pawn and a queenside majority.",
+    "es": "Conservamos un peón de más y una mayoría en el flanco de dama."
+  },
   "On garde une qualité de plus et on doublera les tours.": {
     "en": "We stay the exchange up and will double the rooks.",
     "es": "Conservamos la calidad de más y doblaremos las torres."
+  },
+  "On ignore la dame blanche et on menace Ce5 ou Cd4.": {
+    "en": "We ignore the white queen and threaten Ne5 or Nd4.",
+    "es": "Ignoramos la dama blanca y amenazamos Ce5 o Cd4."
   },
   "On joue": {
     "en": "We play",
@@ -2122,6 +3134,14 @@
   "On la garde.": {
     "en": "We keep it.",
     "es": "La conservamos."
+  },
+  "On laisse b7 pour se développer vite.": {
+    "en": "We give up b7 to develop quickly.",
+    "es": "Dejamos b7 para desarrollarnos rápido."
+  },
+  "On laisse faire : la colonne e s'ouvrira pour nous.": {
+    "en": "We let it happen: the e-file will open for us.",
+    "es": "Lo permitimos: la columna e se abrirá para nosotros."
   },
   "On laisse la dame.": {
     "en": "We give up the queen.",
@@ -2159,6 +3179,26 @@
     "en": "We open the d-file.",
     "es": "Abrimos la columna d."
   },
+  "On ouvre le centre : notre développement est meilleur.": {
+    "en": "We open the centre: our development is better.",
+    "es": "Abrimos el centro: nuestro desarrollo es mejor."
+  },
+  "On ouvre le centre pendant que le fou f4 est loin de l'aile dame.": {
+    "en": "We open the centre while the f4 bishop is far from the queenside.",
+    "es": "Abrimos el centro mientras el alfil de f4 está lejos del flanco de dama."
+  },
+  "On ouvre le centre pendant que les blancs sont gênés.": {
+    "en": "We open the centre while White is hampered.",
+    "es": "Abrimos el centro mientras las blancas están incómodas."
+  },
+  "On ouvre le centre pour nos pièces.": {
+    "en": "We open the centre for our pieces.",
+    "es": "Abrimos el centro para nuestras piezas."
+  },
+  "On ouvre le fou f8, et l'échange des dames nous convient.": {
+    "en": "We open the f8 bishop, and the queen trade suits us.",
+    "es": "Abrimos el alfil de f8, y el cambio de damas nos conviene."
+  },
   "On pare l'échec.": {
     "en": "We parry the check.",
     "es": "Paramos el jaque."
@@ -2174,6 +3214,18 @@
   "On poursuit le roi.": {
     "en": "We chase the king.",
     "es": "Perseguimos al rey."
+  },
+  "On prend : le cavalier blanc sera chassé ou échangé.": {
+    "en": "We take: the white knight will be chased or traded.",
+    "es": "Capturamos: el caballo blanco será expulsado o cambiado."
+  },
+  "On prend : le pion est bon.": {
+    "en": "We take: the pawn is good.",
+    "es": "Capturamos: el peón es bueno."
+  },
+  "On prend au bon moment : b5 menace de garder le pion.": {
+    "en": "We take at the right moment: b5 threatens to keep the pawn.",
+    "es": "Capturamos en el buen momento: b5 amenaza con conservar el peón."
   },
   "On prend g4 au cavalier et au fou. On repoussera ensuite les pièces noires.": {
     "en": "We take g4 away from the knight and the bishop. Next we will push the black pieces back.",
@@ -2199,6 +3251,10 @@
     "en": "We take the file.",
     "es": "Tomamos la columna."
   },
+  "On prend la paire de fous.": {
+    "en": "We take the bishop pair.",
+    "es": "Conseguimos la pareja de alfiles."
+  },
   "On prend la tour.": {
     "en": "We take the rook.",
     "es": "Capturamos la torre."
@@ -2218,6 +3274,26 @@
   "On prend le centre. Si c5 vient, les noirs ont perdu un temps.": {
     "en": "We take the centre. If c5 comes, Black has lost a tempo.",
     "es": "Tomamos el centro. Si llega c5, las negras han perdido un tiempo."
+  },
+  "On prend le fou, et la dame n'est plus attaquée.": {
+    "en": "We take the bishop, and the queen is no longer attacked.",
+    "es": "Capturamos el alfil, y la dama ya no está atacada."
+  },
+  "On prend le pion : l'échange des dames nous va très bien.": {
+    "en": "We take the pawn: the queen trade suits us very well.",
+    "es": "Capturamos el peón: el cambio de damas nos viene muy bien."
+  },
+  "On prend le pion : le gambit n'est pas correct.": {
+    "en": "We take the pawn: the gambit is not sound.",
+    "es": "Capturamos el peón: el gambito no es correcto."
+  },
+  "On prend le pion central : il faut oser.": {
+    "en": "We take the central pawn: you have to dare.",
+    "es": "Capturamos el peón central: hay que atreverse."
+  },
+  "On prend le pion en sortant de la découverte.": {
+    "en": "We take the pawn while stepping out of the discovered attack.",
+    "es": "Capturamos el peón saliendo de la descubierta."
   },
   "On prend le pion resté sans défense.": {
     "en": "We take the undefended pawn.",
@@ -2239,6 +3315,18 @@
     "en": "We take the pawn. The other consistent choice is 3. Nc3, which can lead to the Scotch: see the other Petrov file.",
     "es": "Capturamos el peón. La otra opción coherente es 3. Cc3, que puede llevar a la Escocesa: ver el otro archivo sobre la Petrov."
   },
+  "On prend le pion. Le roi blanc n'a pas d'abri idéal non plus.": {
+    "en": "We take the pawn. The white king has no ideal shelter either.",
+    "es": "Capturamos el peón. El rey blanco tampoco tiene un refugio ideal."
+  },
+  "On prend notre part du centre.": {
+    "en": "We take our share of the centre.",
+    "es": "Tomamos nuestra parte del centro."
+  },
+  "On prend notre part du centre. Ligne proposée par Claude, pas tirée d'une vidéo.": {
+    "en": "We take our share of the centre. A line suggested by Claude, not taken from a video.",
+    "es": "Tomamos nuestra parte del centro. Línea propuesta por Claude, no sacada de un vídeo."
+  },
   "On prend quand même : la tour a8 ne peut pas être sauvée.": {
     "en": "We take anyway: the a8 rook cannot be saved.",
     "es": "Capturamos de todos modos: la torre de a8 no se puede salvar."
@@ -2255,6 +3343,10 @@
     "en": "We take, and Black's forks are not enough.",
     "es": "Capturamos, y las horquillas negras no bastan."
   },
+  "On prend, et on gagnera un temps sur la dame.": {
+    "en": "We take, and we will gain a tempo on the queen.",
+    "es": "Capturamos, y ganaremos un tiempo sobre la dama."
+  },
   "On prend.": {
     "en": "We take.",
     "es": "Capturamos."
@@ -2267,6 +3359,14 @@
     "en": "We take advantage of the dark squares.",
     "es": "Aprovechamos las casillas negras."
   },
+  "On propose l'échange des dames.": {
+    "en": "We offer the queen trade.",
+    "es": "Proponemos el cambio de damas."
+  },
+  "On propose l'échange du cavalier c4.": {
+    "en": "We offer to trade the c4 knight.",
+    "es": "Proponemos cambiar el caballo de c4."
+  },
   "On propose l'échange, qui aide notre développement.": {
     "en": "We offer the trade, which helps our development.",
     "es": "Proponemos el cambio, que ayuda a nuestro desarrollo."
@@ -2275,9 +3375,17 @@
     "en": "We protect the d5 pawn.",
     "es": "Protegemos el peón de d5."
   },
+  "On prépare la réponse à e4.": {
+    "en": "We prepare the answer to e4.",
+    "es": "Preparamos la respuesta a e4."
+  },
   "On recule content : la case e6 est affaiblie.": {
     "en": "We are happy to retreat: the e6 square is weakened.",
     "es": "Retrocedemos contentos: la casilla e6 está debilitada."
+  },
+  "On recule d'avance : e4 n'attaquera plus rien.": {
+    "en": "We retreat in advance: e4 will no longer attack anything.",
+    "es": "Retrocedemos por adelantado: e4 ya no atacará nada."
   },
   "On recule quand même.": {
     "en": "We retreat anyway.",
@@ -2291,9 +3399,49 @@
     "en": "We give back the bishop to deflect the king.",
     "es": "Devolvemos el alfil para desviar el rey."
   },
+  "On rentre : c4 affaiblit d4.": {
+    "en": "We go back: c4 weakens d4.",
+    "es": "Volvemos: c4 debilita d4."
+  },
+  "On rentre : le cavalier b5 sera chassé.": {
+    "en": "We go back: the b5 knight will be chased.",
+    "es": "Volvemos: el caballo de b5 será expulsado."
+  },
+  "On rentre et on garde c7.": {
+    "en": "We go back and guard c7.",
+    "es": "Volvemos y protegemos c7."
+  },
+  "On reprend avec un développement facile.": {
+    "en": "We recapture with easy development.",
+    "es": "Recapturamos con un desarrollo fácil."
+  },
+  "On reprend de la dame : structure intacte.": {
+    "en": "We recapture with the queen: structure intact.",
+    "es": "Recapturamos de dama: estructura intacta."
+  },
+  "On reprend de la dame.": {
+    "en": "We recapture with the queen.",
+    "es": "Recapturamos de dama."
+  },
+  "On reprend de la dame. Elle va perdre un temps, mais notre position sera saine et facile à jouer.": {
+    "en": "We recapture with the queen. She will lose a tempo, but our position will be healthy and easy to play.",
+    "es": "Recapturamos de dama. Perderá un tiempo, pero nuestra posición será sana y fácil de jugar."
+  },
   "On reprend du cavalier, bien placé au centre.": {
     "en": "We recapture with the knight, well placed in the centre.",
     "es": "Recapturamos con el caballo, bien colocado en el centro."
+  },
+  "On reprend du pion c.": {
+    "en": "We recapture with the c-pawn.",
+    "es": "Recapturamos con el peón c."
+  },
+  "On reprend du pion c. La position est symétrique : on copie les bons coups, puis on sort de la symétrie quand il le faut.": {
+    "en": "We recapture with the c-pawn. The position is symmetrical: we copy the good moves, then break the symmetry when necessary.",
+    "es": "Recapturamos con el peón c. La posición es simétrica: copiamos las buenas jugadas y luego salimos de la simetría cuando hace falta."
+  },
+  "On reprend du pion g pour garder la colonne e fermée devant notre roi. Position égale.": {
+    "en": "We recapture with the g-pawn to keep the e-file closed in front of our king. Equal position.",
+    "es": "Recapturamos con el peón g para mantener cerrada la columna e delante de nuestro rey. Posición igualada."
   },
   "On reprend du pion pour garder la menace en c7.": {
     "en": "We recapture with the pawn to keep the threat on c7.",
@@ -2319,6 +3467,14 @@
     "en": "We recapture away from the centre to open the d-file and the c1 bishop. Doubled pawns, but nothing serious.",
     "es": "Recapturamos hacia fuera para abrir la columna d y el alfil de c1. Peones doblados, pero sin gravedad."
   },
+  "On reprend vers le centre : roi solide.": {
+    "en": "We recapture towards the centre: solid king.",
+    "es": "Recapturamos hacia el centro: rey sólido."
+  },
+  "On reprend vers le centre, et la tour h8 est active.": {
+    "en": "We recapture towards the centre, and the h8 rook is active.",
+    "es": "Recapturamos hacia el centro, y la torre de h8 está activa."
+  },
   "On reprend.": {
     "en": "We recapture.",
     "es": "Recapturamos."
@@ -2327,9 +3483,33 @@
     "en": "We get exactly the position from the video on 4... Bc5.",
     "es": "Llegamos exactamente a la posición del vídeo sobre 4... Ac5."
   },
+  "On retrouve la Slave tranquille.": {
+    "en": "We are back in the Quiet Slav.",
+    "es": "Volvemos a la Eslava tranquila."
+  },
+  "On retrouve la Slave.": {
+    "en": "We are back in the Slav.",
+    "es": "Volvemos a la Eslava."
+  },
   "On retrouve la ligne 7. Fc4 Cf6 8. d4.": {
     "en": "We are back in the line 7. Bc4 Nf6 8. d4.",
     "es": "Volvemos a la línea 7. Ac4 Cf6 8. d4."
+  },
+  "On retrouve la ligne principale 3... Da5.": {
+    "en": "We are back in the main line 3... Qa5.",
+    "es": "Volvemos a la línea principal 3... Da5."
+  },
+  "On retrouve la ligne principale 3... Dd6.": {
+    "en": "We are back in the main line 3... Qd6.",
+    "es": "Volvemos a la línea principal 3... Dd6."
+  },
+  "On retrouve la ligne principale.": {
+    "en": "We are back in the main line.",
+    "es": "Volvemos a la línea principal."
+  },
+  "On retrouve la variante d'échange.": {
+    "en": "We are back in the Exchange Variation.",
+    "es": "Volvemos a la variante del cambio."
   },
   "On roque avant de prendre la colonne e.": {
     "en": "We castle before taking the e-file.",
@@ -2339,6 +3519,10 @@
     "en": "We castle and still leave the pawn.",
     "es": "Enrocamos y seguimos dejando el peón."
   },
+  "On roque, puis on joue c5.": {
+    "en": "We castle, then play c5.",
+    "es": "Enrocamos y luego jugamos c5."
+  },
   "On roque.": {
     "en": "We castle.",
     "es": "Enrocamos."
@@ -2347,13 +3531,41 @@
     "en": "We win back e4.",
     "es": "Recuperamos e4."
   },
+  "On récupère la dame : il nous reste une pièce de plus pour un pion.": {
+    "en": "We win back the queen: we are left with an extra piece for a pawn.",
+    "es": "Recuperamos la dama: nos queda una pieza de más por un peón."
+  },
   "On récupère la pièce.": {
     "en": "We win the piece back.",
     "es": "Recuperamos la pieza."
   },
+  "On récupère le pion avec un très bon développement.": {
+    "en": "We win the pawn back with very good development.",
+    "es": "Recuperamos el peón con un desarrollo muy bueno."
+  },
   "On récupère le pion, avec la paire de fous.": {
     "en": "We win the pawn back, with the bishop pair.",
     "es": "Recuperamos el peón, con la pareja de alfiles."
+  },
+  "On récupérera le pion c5 avec un bon développement.": {
+    "en": "We will win back the c5 pawn with good development.",
+    "es": "Recuperaremos el peón de c5 con un buen desarrollo."
+  },
+  "On s'attaque au cavalier e5.": {
+    "en": "We go after the e5 knight.",
+    "es": "Vamos a por el caballo de e5."
+  },
+  "On s'attaque au cavalier e5. 6... e6 est très joué aussi, avec plus de théorie.": {
+    "en": "We go after the e5 knight. 6... e6 is very popular too, with more theory.",
+    "es": "Vamos a por el caballo de e5. 6... e6 también es muy popular, con más teoría."
+  },
+  "On s'attaque tout de suite au cavalier e5.": {
+    "en": "We go after the e5 knight right away.",
+    "es": "Vamos de inmediato a por el caballo de e5."
+  },
+  "On s'écarte avant que le cavalier c3 ne bouge.": {
+    "en": "We step aside before the c3 knight moves.",
+    "es": "Nos apartamos antes de que se mueva el caballo de c3."
   },
   "On sacrifie la tour.": {
     "en": "We sacrifice the rook.",
@@ -2363,9 +3575,21 @@
     "en": "We develop while Black loses time.",
     "es": "Nos desarrollamos mientras las negras pierden tiempos."
   },
+  "On se prépare à roquer.": {
+    "en": "We get ready to castle.",
+    "es": "Nos preparamos para enrocar."
+  },
   "On simplifie.": {
     "en": "We simplify.",
     "es": "Simplificamos."
+  },
+  "On sort de la découverte avant qu'elle n'arrive.": {
+    "en": "We step out of the discovered attack before it comes.",
+    "es": "Salimos de la descubierta antes de que llegue."
+  },
+  "On sort du clouage : position égale et facile.": {
+    "en": "We get out of the pin: an equal and easy position.",
+    "es": "Salimos de la clavada: posición igualada y fácil."
   },
   "On soutient d4. Si les noirs prennent, on reprend du pion et on a un grand centre.": {
     "en": "We support d4. If Black captures, we recapture with the pawn and get a big centre.",
@@ -2391,6 +3615,10 @@
     "en": "We are going to take the d6 bishop or the c7 pawn.",
     "es": "Vamos a capturar el alfil de d6 o el peón de c7."
   },
+  "On vise b2, abandonné par le fou.": {
+    "en": "We target b2, abandoned by the bishop.",
+    "es": "Apuntamos a b2, abandonado por el alfil."
+  },
   "On vise déjà d4.": {
     "en": "We already eye d4.",
     "es": "Ya apuntamos a d4."
@@ -2403,13 +3631,37 @@
     "en": "We trade: the lead in development counts in the endgame too.",
     "es": "Cambiamos: la ventaja de desarrollo también cuenta en el final."
   },
+  "On échange : le clouage a fait son travail.": {
+    "en": "We trade: the pin has done its job.",
+    "es": "Cambiamos: la clavada ha hecho su trabajo."
+  },
+  "On échange : le fou b4 n'avait plus de bonne case.": {
+    "en": "We trade: the b4 bishop had no good square left.",
+    "es": "Cambiamos: al alfil de b4 ya no le quedaba una buena casilla."
+  },
+  "On échange : moins de pièces, moins de pression.": {
+    "en": "We trade: fewer pieces, less pressure.",
+    "es": "Cambiamos: menos piezas, menos presión."
+  },
   "On échange au bon moment.": {
     "en": "We trade at the right moment.",
     "es": "Cambiamos en el buen momento."
   },
+  "On échange au centre.": {
+    "en": "We trade in the centre.",
+    "es": "Cambiamos en el centro."
+  },
+  "On échange aussi l'autre fou.": {
+    "en": "We trade the other bishop too.",
+    "es": "Cambiamos también el otro alfil."
+  },
   "On échange aussi les cavaliers : même finale, encore meilleure pour les blancs.": {
     "en": "We trade the knights too: the same endgame, even better for White.",
     "es": "Cambiamos también los caballos: el mismo final, aún mejor para las blancas."
+  },
+  "On échange aussi les fous.": {
+    "en": "We trade the bishops too.",
+    "es": "Cambiamos también los alfiles."
   },
   "On échange avant de pousser.": {
     "en": "We trade before pushing.",
@@ -2419,13 +3671,37 @@
     "en": "We trade before castling.",
     "es": "Cambiamos antes de enrocar."
   },
+  "On échange d'abord : le fou sortira ensuite avec un gain de temps.": {
+    "en": "We trade first: the bishop will then come out with a gain of tempo.",
+    "es": "Primero cambiamos: el alfil saldrá después ganando un tiempo."
+  },
+  "On échange d'abord, puis on reprend en b5.": {
+    "en": "We trade first, then recapture on b5.",
+    "es": "Primero cambiamos y luego recapturamos en b5."
+  },
   "On échange d'abord.": {
     "en": "We trade first.",
     "es": "Primero cambiamos."
   },
+  "On échange la pièce la plus active.": {
+    "en": "We trade the most active piece.",
+    "es": "Cambiamos la pieza más activa."
+  },
+  "On échange le bon fou des blancs.": {
+    "en": "We trade White's good bishop.",
+    "es": "Cambiamos el alfil bueno de las blancas."
+  },
   "On échange le cavalier attaqué contre le fou.": {
     "en": "We trade the attacked knight for the bishop.",
     "es": "Cambiamos el caballo atacado por el alfil."
+  },
+  "On échange le cavalier e5 avant e4.": {
+    "en": "We trade the e5 knight before e4.",
+    "es": "Cambiamos el caballo de e5 antes de e4."
+  },
+  "On échange les dames : le roi blanc perd le roque.": {
+    "en": "We trade queens: the white king loses the right to castle.",
+    "es": "Cambiamos damas: el rey blanco pierde el enroque."
   },
   "On échange les dames : les noirs ont des pions c doublés.": {
     "en": "We trade queens: Black has doubled c-pawns.",
@@ -2451,6 +3727,14 @@
     "en": "We trade the dark-squared bishops.",
     "es": "Cambiamos los alfiles de casillas negras."
   },
+  "On échange les fous.": {
+    "en": "We trade bishops.",
+    "es": "Cambiamos los alfiles."
+  },
+  "On échange notre fou des cases blanches, sans regret.": {
+    "en": "We trade our light-squared bishop, with no regrets.",
+    "es": "Cambiamos nuestro alfil de casillas blancas, sin lamentarlo."
+  },
   "On échange pour ouvrir le jeu.": {
     "en": "We trade to open up the game.",
     "es": "Cambiamos para abrir el juego."
@@ -2463,13 +3747,37 @@
     "en": "We trade.",
     "es": "Cambiamos."
   },
+  "On élimine la pièce la plus active.": {
+    "en": "We eliminate the most active piece.",
+    "es": "Eliminamos la pieza más activa."
+  },
+  "On élimine le cavalier avant de prendre en d5.": {
+    "en": "We eliminate the knight before taking on d5.",
+    "es": "Eliminamos el caballo antes de capturar en d5."
+  },
+  "On élimine le défenseur de d4.": {
+    "en": "We eliminate the defender of d4.",
+    "es": "Eliminamos al defensor de d4."
+  },
+  "On élimine le défenseur de e4.": {
+    "en": "We eliminate the defender of e4.",
+    "es": "Eliminamos al defensor de e4."
+  },
   "On élimine le défenseur.": {
     "en": "We eliminate the defender.",
     "es": "Eliminamos al defensor."
   },
+  "On élimine un défenseur de d4.": {
+    "en": "We eliminate one defender of d4.",
+    "es": "Eliminamos a un defensor de d4."
+  },
   "On évite l'échange : la dame est la meilleure attaquante, et le roi noir est faible.": {
     "en": "We avoid the trade: the queen is the best attacker, and the black king is weak.",
     "es": "Evitamos el cambio: la dama es la mejor atacante, y el rey negro es débil."
+  },
+  "On évite l'échange, et le centre blanc n'attaque plus rien.": {
+    "en": "We avoid the trade, and White's centre no longer attacks anything.",
+    "es": "Evitamos el cambio, y el centro blanco ya no ataca nada."
   },
   "Oublie la menace.": {
     "en": "Forgets the threat.",
@@ -2491,6 +3799,10 @@
     "en": "Opens the c1 bishop towards h6.",
     "es": "Abre el alfil de c1 hacia h6."
   },
+  "Ouvre le fou f8.": {
+    "en": "Opens the f8 bishop.",
+    "es": "Abre el alfil de f8."
+  },
   "Ouvre notre fou g2 et enferme le fou g7.": {
     "en": "Opens our g2 bishop and locks in the g7 bishop.",
     "es": "Abre nuestro alfil de g2 y encierra el alfil de g7."
@@ -2502,6 +3814,10 @@
   "Paire de fous.": {
     "en": "Bishop pair.",
     "es": "Pareja de alfiles."
+  },
+  "Pas de panique : après Cxf5, la dame reprend.": {
+    "en": "Don't panic: after Nxf5, the queen recaptures.",
+    "es": "Sin pánico: después de Cxf5, la dama recaptura."
   },
   "Perd un pion.": {
     "en": "Loses a pawn.",
@@ -2547,9 +3863,25 @@
     "en": "Simple plans: the e-file and a knight on e5.",
     "es": "Planes sencillos: columna e y caballo en e5."
   },
+  "Plus actif : on freine e4.": {
+    "en": "More active: we hold back e4.",
+    "es": "Más activa: frenamos e4."
+  },
+  "Plus calme : le fou sort avant e6.": {
+    "en": "Calmer: the bishop comes out before e6.",
+    "es": "Más calmada: el alfil sale antes de e6."
+  },
+  "Plus simple à retenir, et tout aussi bon.": {
+    "en": "Easier to remember, and just as good.",
+    "es": "Más fácil de recordar, e igual de buena."
+  },
   "Plus solide : attaque le cavalier et e4.": {
     "en": "More solid: attacks the knight and e4.",
     "es": "Más sólida: ataca el caballo y e4."
+  },
+  "Plus tranquille : on sort de la découverte tout de suite.": {
+    "en": "Quieter: we step out of the discovered attack right away.",
+    "es": "Más tranquila: salimos de la descubierta de inmediato."
   },
   "Position": {
     "en": "Position",
@@ -2563,6 +3895,10 @@
     "en": "Possible here, because the queen can no longer come to b3.",
     "es": "Posible aquí, porque la dama ya no puede ir a b3."
   },
+  "Pour gêner le fou c8.": {
+    "en": "To hinder the c8 bishop.",
+    "es": "Para estorbar al alfil de c8."
+  },
   "Pour évoluer ensuite": {
     "en": "Where to go next",
     "es": "Para seguir evolucionando"
@@ -2575,6 +3911,10 @@
     "en": "First choice",
     "es": "Primera opción"
   },
+  "Prend b5 et d5 au cavalier.": {
+    "en": "Takes b5 and d5 away from the knight.",
+    "es": "Quita b5 y d5 al caballo."
+  },
   "Prend c4 au cavalier.": {
     "en": "Takes c4 away from the knight.",
     "es": "Quita c4 al caballo."
@@ -2582,6 +3922,10 @@
   "Prend g4, avant de chasser le cavalier par f4.": {
     "en": "Takes away g4, before chasing the knight with f4.",
     "es": "Quita g4, antes de expulsar el caballo con f4."
+  },
+  "Prend la case f5 au fou.": {
+    "en": "Takes the f5 square away from the bishop.",
+    "es": "Quita la casilla f5 al alfil."
   },
   "Pression sur b7.": {
     "en": "Pressure on b7.",
@@ -2595,6 +3939,14 @@
     "en": "Pressure on c6. Taking on c5 was also possible, with good play against the isolated pawn.",
     "es": "Presión sobre c6. También era posible capturar en c5, con buen juego contra el peón aislado."
   },
+  "Pression sur d4, avant le grand roque.": {
+    "en": "Pressure on d4, before castling queenside.",
+    "es": "Presión sobre d4, antes del enroque largo."
+  },
+  "Pression sur d4, avec Fg4 dans l'idée.": {
+    "en": "Pressure on d4, with Bg4 in mind.",
+    "es": "Presión sobre d4, con la idea de Ag4."
+  },
   "Pression sur e7.": {
     "en": "Pressure on e7.",
     "es": "Presión sobre e7."
@@ -2607,6 +3959,18 @@
     "en": "En passant capture.",
     "es": "Captura al paso."
   },
+  "Profite de la case b4, affaiblie par a4, et freine e4.": {
+    "en": "Takes advantage of the b4 square, weakened by a4, and holds back e4.",
+    "es": "Aprovecha la casilla b4, debilitada por a4, y frena e4."
+  },
+  "Profite de la case b4, affaiblie par a4.": {
+    "en": "Takes advantage of the b4 square, weakened by a4.",
+    "es": "Aprovecha la casilla b4, debilitada por a4."
+  },
+  "Propose l'échange des cavaliers : quand on a un pion de plus, on simplifie.": {
+    "en": "Offers to trade knights: when you are a pawn up, you simplify.",
+    "es": "Propone el cambio de caballos: con un peón de más, se simplifica."
+  },
   "Propose l'échange des dames.": {
     "en": "Offers the queen trade.",
     "es": "Propone el cambio de damas."
@@ -2614,6 +3978,10 @@
   "Propose l'échange des fous, au prix de pions doublés.": {
     "en": "Offers to trade bishops, at the cost of doubled pawns.",
     "es": "Propone el cambio de alfiles, a costa de peones doblados."
+  },
+  "Propose l'échange des fous.": {
+    "en": "Offers to trade bishops.",
+    "es": "Propone el cambio de alfiles."
   },
   "Protège e4 encore une fois.": {
     "en": "Protects e4 once more.",
@@ -2627,9 +3995,25 @@
     "en": "Protects d5 again: we stay a pawn up.",
     "es": "Protege d5 otra vez: conservamos un peón de más."
   },
+  "Protège f7 et ouvre le fou f8.": {
+    "en": "Protects f7 and opens the f8 bishop.",
+    "es": "Protege f7 y abre el alfil de f8."
+  },
+  "Protège f7. Les blancs ont un peu d'avance pour le pion : on se développe vite.": {
+    "en": "Protects f7. White has a small lead for the pawn: we develop quickly.",
+    "es": "Protege f7. Las blancas tienen algo de ventaja de desarrollo por el peón: nos desarrollamos rápido."
+  },
+  "Protège f7. On jouera Fg7 et le petit roque.": {
+    "en": "Protects f7. We will play Bg7 and castle kingside.",
+    "es": "Protege f7. Jugaremos Ag7 y el enroque corto."
+  },
   "Protège h3 et prépare f4. Ensuite Dd2, a3, f4 puis g4 : le même plan que d'habitude.": {
     "en": "Protects h3 and prepares f4. Next come Qd2, a3, f4 then g4: the same plan as usual.",
     "es": "Protege h3 y prepara f4. Después Dd2, a3, f4 y luego g4: el mismo plan de siempre."
+  },
+  "Provoque f3, qui affaiblit les blancs.": {
+    "en": "Provokes f3, which weakens White.",
+    "es": "Provoca f3, que debilita a las blancas."
   },
   "Provoque f6.": {
     "en": "Provokes f6.",
@@ -2639,9 +4023,29 @@
     "en": "Prepares Nce7.",
     "es": "Prepara Cce7."
   },
+  "Prépare Cd5 ou Ce4 avec découverte sur la dame.": {
+    "en": "Prepares Nd5 or Ne4 with a discovered attack on the queen.",
+    "es": "Prepara Cd5 o Ce4 con descubierta sobre la dama."
+  },
   "Prépare Cgf6 sans doubler les pions.": {
     "en": "Prepares Ngf6 without doubling the pawns.",
     "es": "Prepara Cgf6 sin doblar los peones."
+  },
+  "Prépare Db6.": {
+    "en": "Prepares Qb6.",
+    "es": "Prepara Db6."
+  },
+  "Prépare Ff4 : c'est la ligne la plus sérieuse.": {
+    "en": "Prepares Bf4: this is the most serious line.",
+    "es": "Prepara Af4: es la línea más seria."
+  },
+  "Prépare Ff5. Tout de suite, 7... Ff5 perdrait le fou : ici, le cavalier d2 change tout.": {
+    "en": "Prepares Bf5. Right away, 7... Bf5 would lose the bishop: here, the d2 knight changes everything.",
+    "es": "Prepara Af5. De inmediato, 7... Af5 perdería el alfil: aquí el caballo de d2 lo cambia todo."
+  },
+  "Prépare Fg7 contre le centre.": {
+    "en": "Prepares Bg7 against the centre.",
+    "es": "Prepara Ag7 contra el centro."
   },
   "Prépare b5.": {
     "en": "Prepares b5.",
@@ -2655,9 +4059,25 @@
     "en": "Prepares c5.",
     "es": "Prepara c5."
   },
+  "Prépare c5. La position est égale.": {
+    "en": "Prepares c5. The position is equal.",
+    "es": "Prepara c5. La posición está igualada."
+  },
   "Prépare d4.": {
     "en": "Prepares d4.",
     "es": "Prepara d4."
+  },
+  "Prépare e4.": {
+    "en": "Prepares e4.",
+    "es": "Prepara e4."
+  },
+  "Prépare e5.": {
+    "en": "Prepares e5.",
+    "es": "Prepara e5."
+  },
+  "Prépare f3 et e4.": {
+    "en": "Prepares f3 and e4.",
+    "es": "Prepara f3 y e4."
   },
   "Prépare f4, qui menace d'enfermer le cavalier.": {
     "en": "Prepares f4, which threatens to trap the knight.",
@@ -2682,6 +4102,18 @@
   "Prépare le grand roque et Fh6.": {
     "en": "Prepares queenside castling and Bh6.",
     "es": "Prepara el enroque largo y Ah6."
+  },
+  "Prépare le grand roque et d5.": {
+    "en": "Prepares queenside castling and d5.",
+    "es": "Prepara el enroque largo y d5."
+  },
+  "Prépare le grand roque.": {
+    "en": "Prepares queenside castling.",
+    "es": "Prepara el enroque largo."
+  },
+  "Prépare une découverte sur la dame.": {
+    "en": "Prepares a discovered attack on the queen.",
+    "es": "Prepara una descubierta sobre la dama."
   },
   "Puis Cf3, f5 et g5.": {
     "en": "Then Nf3, f5 and g5.",
@@ -2727,9 +4159,29 @@
     "en": "Recaptures towards the centre.",
     "es": "Recaptura hacia el centro."
   },
+  "Reprendre par réflexe perd la dame.": {
+    "en": "Recapturing by reflex loses the queen.",
+    "es": "Recapturar por reflejo pierde la dama."
+  },
+  "Roi à l'abri : position solide, avec Cbd7 à suivre.": {
+    "en": "King safe: a solid position, with Nbd7 to follow.",
+    "es": "Rey a salvo: posición sólida, y después Cbd7."
+  },
+  "Roi à l'abri et tour en jeu. L'égalité est proche.": {
+    "en": "King safe and rook in play. Equality is near.",
+    "es": "Rey a salvo y torre en juego. La igualdad está cerca."
+  },
   "Roi à l'abri.": {
     "en": "King safe.",
     "es": "Rey a salvo."
+  },
+  "Roi à l'abri. On jouera c5 ensuite.": {
+    "en": "King safe. We will play c5 next.",
+    "es": "Rey a salvo. Después jugaremos c5."
+  },
+  "Roi à l'abri. Suite : dxc4 puis e5.": {
+    "en": "King safe. Next: dxc4 then e5.",
+    "es": "Rey a salvo. Después: dxc4 y luego e5."
   },
   "Roques opposés : place à l'attaque sur le roi.": {
     "en": "Opposite-side castling: time to attack the king.",
@@ -2755,6 +4207,14 @@
     "en": "A thematic sacrifice: the knight forks.",
     "es": "Sacrificio temático: el caballo hace una horquilla."
   },
+  "Sans cavalier en f3 à clouer, le fou va en f5.": {
+    "en": "With no knight on f3 to pin, the bishop goes to f5.",
+    "es": "Sin caballo en f3 que clavar, el alfil va a f5."
+  },
+  "Sans pion en c6, on empêche Cb5 ainsi.": {
+    "en": "Without a pawn on c6, this is how we prevent Nb5.",
+    "es": "Sin peón en c6, así impedimos Cb5."
+  },
   "Semble gagner un pion.": {
     "en": "Seems to win a pawn.",
     "es": "Parece ganar un peón."
@@ -2771,9 +4231,37 @@
     "en": "Simple and healthy: the four knights. Kasparov's move, 5. Nxc6 then e5, is very good, but we did not choose it: too complicated for beginners.",
     "es": "Sencilla y sana: los cuatro caballos. La jugada de Kasparov, 5. Cxc6 y luego e5, es muy buena, pero no la hemos elegido: demasiado complicada para empezar."
   },
+  "Slave, 4. Cc3": {
+    "en": "Slav, 4. Nc3",
+    "es": "Eslava, 4. Cc3"
+  },
+  "Slave, 6. Ce5": {
+    "en": "Slav, 6. Ne5",
+    "es": "Eslava, 6. Ce5"
+  },
+  "Solide : on contrôle d5 et b5, comme dans nos autres lignes.": {
+    "en": "Solid: we control d5 and b5, as in our other lines.",
+    "es": "Sólido: controlamos d5 y b5, como en nuestras otras líneas."
+  },
   "Solide mais passif.": {
     "en": "Solid but passive.",
     "es": "Sólida pero pasiva."
+  },
+  "Solide, avec une structure proche de la Scandinave.": {
+    "en": "Solid, with a structure close to the Scandinavian.",
+    "es": "Sólido, con una estructura parecida a la de la Escandinava."
+  },
+  "Solide, et le fou f8 s'ouvre.": {
+    "en": "Solid, and the f8 bishop opens up.",
+    "es": "Sólido, y el alfil de f8 se abre."
+  },
+  "Solide. On prépare c5 contre le pion d4.": {
+    "en": "Solid. We prepare c5 against the d4 pawn.",
+    "es": "Sólido. Preparamos c5 contra el peón de d4."
+  },
+  "Sort de l'attaque en visant c4 et b2.": {
+    "en": "Steps out of the attack while eyeing c4 and b2.",
+    "es": "Sale del ataque apuntando a c4 y b2."
   },
   "Souplesse : le cavalier va en g3 et libère c3.": {
     "en": "Flexibility: the knight goes to g3 and frees c3.",
@@ -2795,9 +4283,25 @@
     "en": "Supports d4. With the two bishops, the position plays itself calmly.",
     "es": "Apoya d4. Con los dos alfiles, la posición se juega con tranquilidad."
   },
+  "Soutient d5 et ouvre le fou f8.": {
+    "en": "Supports d5 and opens the f8 bishop.",
+    "es": "Apoya d5 y abre el alfil de f8."
+  },
+  "Soutient d5.": {
+    "en": "Supports d5.",
+    "es": "Apoya d5."
+  },
   "Soutient e5.": {
     "en": "Supports e5.",
     "es": "Apoya e5."
+  },
+  "Soutient f6.": {
+    "en": "Supports f6.",
+    "es": "Apoya f6."
+  },
+  "Soutient le cavalier, mais affaiblit e4 et enferme le fou c1.": {
+    "en": "Supports the knight, but weakens e4 and locks in the c1 bishop.",
+    "es": "Apoya el caballo, pero debilita e4 y encierra el alfil de c1."
   },
   "Soutient le cavalier.": {
     "en": "Supports the knight.",
@@ -2826,6 +4330,10 @@
   "Toujours utile.": {
     "en": "Always useful.",
     "es": "Siempre útil."
+  },
+  "Tout aussi bon : on développe d'abord.": {
+    "en": "Just as good: we develop first.",
+    "es": "Igual de buena: primero nos desarrollamos."
   },
   "Toutes les pièces arrivent avec des menaces.": {
     "en": "All the pieces arrive with threats.",
@@ -2891,6 +4399,10 @@
     "en": "Very important: d3 and not d4. Black will have no target on d4 to win the pawn back.",
     "es": "Muy importante: d3 y no d4. Las negras no tendrán un objetivo en d4 para recuperar el peón."
   },
+  "Très prudent.": {
+    "en": "Very cautious.",
+    "es": "Muy prudente."
+  },
   "Très pénible : les noirs vont s'installer en f3.": {
     "en": "Very annoying: Black is going to settle on f3.",
     "es": "Muy molesto: las negras se van a instalar en f3."
@@ -2899,9 +4411,25 @@
     "en": "Very rare: Black gives up on d5.",
     "es": "Muy rara: las negras renuncian a d5."
   },
+  "Très solide : pas de faiblesse à attaquer.": {
+    "en": "Very solid: no weakness to attack.",
+    "es": "Muy sólido: no hay debilidades que atacar."
+  },
+  "Très solide.": {
+    "en": "Very solid.",
+    "es": "Muy sólido."
+  },
+  "Un autre ordre de coups, aussi bon.": {
+    "en": "A different move order, just as good.",
+    "es": "Otro orden de jugadas, igual de bueno."
+  },
   "Un bon coup : les noirs sortent quand même leur fou.": {
     "en": "A good move: Black still gets their bishop out.",
     "es": "Una buena jugada: las negras consiguen sacar su alfil."
+  },
+  "Un cavalier bien placé au centre, qui attaque le fou c3.": {
+    "en": "A knight well placed in the centre, which attacks the c3 bishop.",
+    "es": "Un caballo bien colocado en el centro, que ataca el alfil de c3."
   },
   "Un centre compact, avec moins de faiblesses.": {
     "en": "A compact centre, with fewer weaknesses.",
@@ -2927,17 +4455,37 @@
     "en": "A second pawn: already crushing.",
     "es": "Un segundo peón: ya es aplastante."
   },
+  "Un deuxième pion.": {
+    "en": "A second pawn.",
+    "es": "Un segundo peón."
+  },
   "Un développement naturel qui perd.": {
     "en": "A natural developing move that loses.",
     "es": "Un desarrollo natural que pierde."
+  },
+  "Un gambit : les blancs prennent tout le centre.": {
+    "en": "A gambit: White takes the whole centre.",
+    "es": "Un gambito: las blancas toman todo el centro."
   },
   "Un gambit douteux, mais piégeux en blitz.": {
     "en": "A dubious gambit, but tricky in blitz.",
     "es": "Un gambito dudoso, pero con trampas en blitz."
   },
+  "Un gambit pour gagner du temps.": {
+    "en": "A gambit to gain time.",
+    "es": "Un gambito para ganar tiempo."
+  },
+  "Un petit coup tactique à connaître.": {
+    "en": "A little tactical shot to know.",
+    "es": "Un pequeño golpe táctico que hay que conocer."
+  },
   "Un pion de moins, mais paire de fous, roi noir au centre et avance de développement.": {
     "en": "A pawn down, but with the bishop pair, the black king in the centre and a lead in development.",
     "es": "Un peón de menos, pero pareja de alfiles, rey negro en el centro y ventaja de desarrollo."
+  },
+  "Un pion de plus et une meilleure structure.": {
+    "en": "An extra pawn and a better structure.",
+    "es": "Un peón de más y mejor estructura."
   },
   "Un pion de plus sans raison.": {
     "en": "An extra pawn for no reason.",
@@ -2951,6 +4499,14 @@
     "en": "An extra pawn.",
     "es": "Un peón de más."
   },
+  "Un piège : le fou f4 attaque maintenant la dame.": {
+    "en": "A trap: the f4 bishop now attacks the queen.",
+    "es": "Una trampa: el alfil de f4 ataca ahora la dama."
+  },
+  "Un plan actif, qui rejoint les lignes principales si les blancs jouent Cc3.": {
+    "en": "An active plan, which rejoins the main lines if White plays Nc3.",
+    "es": "Un plan activo, que enlaza con las líneas principales si las blancas juegan Cc3."
+  },
   "Un plan simple au lieu de la théorie : on échange en c3 et on se développe vite. Le coup le plus joué est 5. d4, mais on ne l'a pas choisi : plus symétrique et plus théorique.": {
     "en": "A simple plan instead of theory: we trade on c3 and develop quickly. The most played move is 5. d4, but we did not choose it: more symmetrical and more theoretical.",
     "es": "Un plan sencillo en vez de teoría: cambiamos en c3 y nos desarrollamos rápido. La jugada más común es 5. d4, pero no la hemos elegido: más simétrica y más teórica."
@@ -2959,6 +4515,10 @@
     "en": "Back home: White has a big lead in development.",
     "es": "Vuelta a casa: las blancas tienen una gran ventaja de desarrollo."
   },
+  "Un sacrifice tentant, mais faux.": {
+    "en": "A tempting but unsound sacrifice.",
+    "es": "Un sacrificio tentador, pero incorrecto."
+  },
   "Un système tranquille : notre fou ira aussi en fianchetto. Fe3 avec Dd2, ou l'attaque autrichienne f4, sont très joués, mais on ne les a pas choisis : plus de théorie.": {
     "en": "A quiet system: our bishop will be fianchettoed too. Be3 with Qd2, or the Austrian Attack f4, are very popular, but we did not choose them: more theory.",
     "es": "Un sistema tranquilo: nuestro alfil también irá al fianchetto. Ae3 con Dd2, o el ataque austriaco f4, son muy populares, pero no los hemos elegido: más teoría."
@@ -2966,6 +4526,18 @@
   "Un vrai joueur de Petrov peut éviter l'Écossaise ainsi.": {
     "en": "A true Petrov player can avoid the Scotch this way.",
     "es": "Un verdadero jugador de la Petrov puede evitar así la Escocesa."
+  },
+  "Un échange intermédiaire à connaître.": {
+    "en": "An in-between trade to know.",
+    "es": "Un cambio intermedio que hay que conocer."
+  },
+  "Un échec gênant : chaque parade coûte quelque chose aux blancs.": {
+    "en": "An annoying check: every defence costs White something.",
+    "es": "Un jaque molesto: cada parada les cuesta algo a las blancas."
+  },
+  "Une Française où notre fou c8 peut sortir : c'est tout bon pour nous.": {
+    "en": "A French where our c8 bishop can get out: all good for us.",
+    "es": "Una Francesa en la que nuestro alfil de c8 puede salir: todo bueno para nosotros."
   },
   "Une bonne case pour la dame.": {
     "en": "A good square for the queen.",
@@ -3003,9 +4575,17 @@
     "en": "A Sicilian structure that is pleasant for White.",
     "es": "Una estructura de Siciliana agradable para las blancas."
   },
+  "Une structure de Slave, avec le fou déjà dehors.": {
+    "en": "A Slav structure, with the bishop already out.",
+    "es": "Una estructura de Eslava, con el alfil ya fuera."
+  },
   "Une tour sur la colonne ouverte.": {
     "en": "A rook on the open file.",
     "es": "Una torre en la columna abierta."
+  },
+  "Une version du gambit Blackmar-Diemer.": {
+    "en": "A version of the Blackmar-Diemer Gambit.",
+    "es": "Una versión del gambito Blackmar-Diemer."
   },
   "Va prendre le fou d6.": {
     "en": "Is going to take the d6 bishop.",
@@ -3019,9 +4599,33 @@
     "en": "Wants to prevent d4.",
     "es": "Quiere impedir d4."
   },
+  "Veut prendre le fou.": {
+    "en": "Wants to take the bishop.",
+    "es": "Quiere capturar el alfil."
+  },
+  "Veut prendre notre bon fou.": {
+    "en": "Wants to take our good bishop.",
+    "es": "Quiere capturar nuestro alfil bueno."
+  },
+  "Veut échanger notre fou.": {
+    "en": "Wants to trade our bishop.",
+    "es": "Quiere cambiar nuestro alfil."
+  },
+  "Vise b2, abandonné par le fou.": {
+    "en": "Targets b2, abandoned by the bishop.",
+    "es": "Apunta a b2, abandonado por el alfil."
+  },
+  "Vise c2 et freine e4.": {
+    "en": "Eyes c2 and holds back e4.",
+    "es": "Apunta a c2 y frena e4."
+  },
   "Vise c7.": {
     "en": "Eyes c7.",
     "es": "Apunta a c7."
+  },
+  "Vise d4 : on ne se presse pas d'échanger les dames.": {
+    "en": "Eyes d4: we are in no hurry to trade queens.",
+    "es": "Apunta a d4: no tenemos prisa por cambiar las damas."
   },
   "Vise e6 et prépare le sacrifice.": {
     "en": "Eyes e6 and prepares the sacrifice.",
@@ -3030,6 +4634,10 @@
   "Vise f5 et h5.": {
     "en": "Eyes f5 and h5.",
     "es": "Apunta a f5 y h5."
+  },
+  "Vise f7.": {
+    "en": "Eyes f7.",
+    "es": "Apunta a f7."
   },
   "Vise g4 et c4.": {
     "en": "Eyes g4 and c4.",
@@ -3066,6 +4674,10 @@
   "ecossaise-introduction": {
     "en": "ecossaise-introduction",
     "es": "ecossaise-introduction"
+  },
+  "f3 affaiblit e3 : on garde le fou.": {
+    "en": "f3 weakens e3: we keep the bishop.",
+    "es": "f3 debilita e3: conservamos el alfil."
   },
   "f4 avec quatre pions": {
     "en": "f4 with four pawns",
@@ -3114,6 +4726,10 @@
   "Écossaise, les autres réponses": {
     "en": "Scotch, the other replies",
     "es": "Escocesa, las otras respuestas"
+  },
+  "Égalité complète.": {
+    "en": "Complete equality.",
+    "es": "Igualdad completa."
   },
   "Évite Cb4 et prépare b4, qui attaquera la dame.": {
     "en": "Prevents Nb4 and prepares b4, which will attack the queen.",

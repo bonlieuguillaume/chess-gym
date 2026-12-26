@@ -1,0 +1,45 @@
+[Event "Slave, variante d'échange"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Adversaire"]
+[Black "Répertoire"]
+[Result "*"]
+
+1. d4 d5 { On prend notre part du centre. Ligne proposée par Claude, pas tirée d'une vidéo. } 2. c4
+c6 { La Slave : on soutient d5 sans enfermer le fou c8. } 3. cxd5 cxd5
+{ On reprend du pion c. La position est symétrique : on copie les bons coups, puis on sort de la symétrie quand il le faut. }
+4. Nc3 ( 4. Bf4 Nc6 { La case naturelle, devant la colonne c. } 5. e3 Nf6
+{ On développe et on défend encore d5. } 6. Nc3 Bf5 { Le fou sort avant e6. } ) ( 4. Nf3 Nf6
+{ On développe et on défend encore d5. } 5. Nc3 ( 5. Bf4 Nc6
+{ La case naturelle, devant la colonne c. } ) ( 5. Bg5 Ne4 { Attaque le fou et occupe le centre. }
+) 5... Nc6 { La case naturelle, devant la colonne c. } ) 4... Nf6
+{ On développe et on défend encore d5. } 5. Nf3 ( 5. Bf4 Nc6
+{ La case naturelle, devant la colonne c. } 6. e3 Bf5 { Le fou sort avant e6. } 7. Qb3
+{ Attaque b7 et d5. } ( 7. Nf3 e6 { On retrouve la ligne principale. } ) ( 7. Bd3 Bxd3
+{ On échange notre fou des cases blanches, sans regret. } 8. Qxd3 e6 { Très solide. } ) 7... Na5
+{ Chasse la dame et vise c4. } ) ( 5. Bg5 Ne4 { Attaque le fou et occupe le centre. } ) ( 5. Qb3 e6
+{ Défend d5 simplement. } ) ( 5. e3 Nc6 { La case naturelle, devant la colonne c. } ) 5... Nc6
+{ La case naturelle, devant la colonne c. } 6. Bf4 ( 6. e3 Bf5 { Le fou sort avant e6. } 7. Bd3 (
+7. Bb5 e6 { Très solide. } ) ( 7. Qb3 { Attaque b7 et d5. } 7... Bc8
+{ Curieux mais bon : on défend b7, et le fou c1 des blancs est enfermé. } ) 7... Bxd3
+{ On échange notre fou des cases blanches, sans regret. } 8. Qxd3 e6 { Très solide. } ) ( 6. Bg5
+Ne4 { Attaque le fou et occupe le centre. } ) ( 6. g3 Bf5 { Le fou sort avant e6. } 7. Bg2 e6
+{ Très solide. } ) ( 6. Ne5 e6 { Très solide. } ) 6... Bf5 { Le fou sort avant e6. } ( 6... a6
+{ Empêche Fb5 et garde le choix pour le fou c8. } 7. e3 Bg4 { Cloue le cavalier f3. } ) 7. e3 ( 7.
+Qb3 { Attaque b7 et d5. } 7... Na5 { Chasse la dame et vise c4. } ) 7... e6 { Très solide. } 8. Bb5
+{ Le seul coup un peu gênant : Ce5 suit. } ( 8. Bd3 Bxd3
+{ On échange notre fou des cases blanches, sans regret. } 9. Qxd3 Bd6
+{ On échange aussi l'autre fou. } 10. Bxd6 Qxd6 { La dame est bien placée, avec e5 dans l'idée. }
+11. O-O O-O { Égalité complète. } ) ( 8. Qb3 { Attaque b7. } 8... Bb4
+{ Cloue le cavalier c3 et ferme la colonne b. } 9. Bb5 O-O { Roi à l'abri. } 10. Bxc6 Bxc3+
+{ Un échange intermédiaire à connaître. } 11. Qxc3 Rc8
+{ Le fou c6 est cloué devant la dame : on le reprendra. } ) ( 8. Ne5 Nxe5
+{ On échange la pièce la plus active. } 9. Bxe5 Bd6 { On échange aussi les fous. } ) ( 8. Be2 Bd6
+{ On échange les fous. } 9. Bxd6 Qxd6 { La dame est bien placée, avec e5 dans l'idée. } ) ( 8. a3
+Bd6 { On échange les fous. } ) 8... Nd7 { Défend c6 et empêche Ce5. } ( 8... Bb4
+{ On copie : c'est bon aussi. } 9. Ne5 Qa5 { Attaque le fou b5 et le cavalier c3. } ) 9. O-O ( 9.
+Qa4 Rc8 { La tour soutient c6. } ) ( 9. Bxc6 bxc6 { Le pion c6 renforce d5, et on jouera c5. } 10.
+O-O Be7 { On se prépare à roquer. } ) ( 9. Qb3 Be7 { On se prépare à roquer. } ) 9... Be7
+{ On se prépare à roquer. } 10. Rc1 O-O { Roi à l'abri. } 11. Bxc6 bxc6
+{ Le pion c6 renforce d5, et on jouera c5. } 12. Na4 Rc8 { Prépare c5. La position est égale. } *

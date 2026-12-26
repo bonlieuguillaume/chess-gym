@@ -1,0 +1,80 @@
+[Event "Scandinave, les autres coups blancs"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Adversaire"]
+[Black "Répertoire"]
+[Result "*"]
+
+1. e4 d5
+{ La Scandinave : on attaque e4 tout de suite. Ligne proposée par Claude, pas tirée d'une vidéo. }
+2. exd5 ( 2. e5 { Une Française où notre fou c8 peut sortir : c'est tout bon pour nous. } 2... Bf5
+{ Le fou sort avant e6. } 3. d4 e6 { Solide, et le fou f8 s'ouvre. } 4. Nf3 ( 4. Bd3 Bxd3
+{ On échange le bon fou des blancs. } 5. Qxd3 c5 { On attaque la base du centre. } 6. c3 Nc6
+{ Encore de la pression sur d4. } ) ( 4. c3 c5 { On attaque la base du centre. } ) ( 4. f4 c5
+{ On attaque la base du centre. } ) 4... c5 { On attaque la base du centre. } 5. c3 ( 5. dxc5 Bxc5
+{ On reprend avec un développement facile. } ) ( 5. Bb5+ Nc6 { On couvre en développant. } ) 5...
+Nc6 { Encore de la pression sur d4. } 6. Be2 Nge7
+{ Le cavalier ira en g6 ou en c8, et f5 reste au fou. } ) ( 2. Nc3 dxe4
+{ On prend : le cavalier blanc sera chassé ou échangé. } 3. Nxe4 ( 3. d4 Nf6
+{ On défend le pion e4. } ) ( 3. Bc4 Nf6 { On défend le pion e4. } ) 3... Bf5
+{ Développe en attaquant le cavalier. } 4. Ng3 ( 4. Qf3 e6 { Défend le fou f5 et ouvre le fou f8. }
+5. Bc4 Nc6 { On développe, avec Cd4 dans l'idée. } ) ( 4. d3 Nc6
+{ On développe et on prend du contrôle au centre. } ) ( 4. Bd3 Nc6
+{ On développe et on prend du contrôle au centre. } ) 4... Bg6 { Le fou garde sa belle diagonale. }
+5. Nf3 ( 5. h4 { Menace h5. } 5... h6 { Donne la case h7 au fou. } 6. Nf3 Nf6
+{ On développe et on surveille h5. } ) ( 5. d4 e6 { Solide, et le fou f8 s'ouvre. } ) 5... Nf6
+{ On développe en contrôlant e4 et d5. } 6. d4 e6 { Solide, et le fou f8 s'ouvre. } ) ( 2. d4
+{ Le gambit Blackmar-Diemer. } 2... dxe4 { On prend le pion : le gambit n'est pas correct. } 3. Nc3
+( 3. f3 $6 e5 { On contre-attaque au centre tout de suite. } ) ( 3. Bc4 Nf6
+{ On défend le pion e4. } ) ( 3. c4 $6 e5 { On contre-attaque au centre tout de suite. } 4. dxe5
+Qxd1+ { On échange les dames : le roi blanc perd le roque. } 5. Kxd1 Nc6
+{ Attaque e5, et on a un gros avantage. } ) 3... Nf6 { On défend le pion e4. } 4. f3 ( 4. Bg5 Bf5
+{ On défend encore e4. } 5. f3 Nd5
+{ Propose l'échange des cavaliers : quand on a un pion de plus, on simplifie. } ) ( 4. Bc4 Nc6
+{ Attaque d4. } ) 4... exf3 { On accepte : un pion est un pion. } 5. Nxf3 ( 5. Qxf3 $6 Qxd4
+{ Un deuxième pion. } 6. Be3 Qg4 { On propose l'échange des dames. } ) 5... c6
+{ Solide : on contrôle d5 et b5, comme dans nos autres lignes. } 6. Bc4 ( 6. Bd3 Bg4
+{ Cloue le cavalier f3. } ) ( 6. Bg5 Bf5 { Le fou sort avant e6. } ) 6... Bf5
+{ Le fou sort avant e6. } 7. O-O e6 { Ferme la diagonale du fou c4. } 8. Ng5 { Menace Txf5. } 8...
+Bg6 { Le fou protège f7. Les blancs n'ont pas assez pour le pion. } ) ( 2. d3 { Très prudent. }
+2... dxe4 { On échange au centre. } 3. dxe4 Qxd1+ { Le roi blanc perd le roque. } 4. Kxd1 e5
+{ On prend notre part du centre. } 5. Nf3 Nc6 { Défend e5. } 6. Bb5 Bd7
+{ On sort du clouage : position égale et facile. } ) ( 2. Nf3 { Le gambit Tennison. } 2... dxe4
+{ On prend le pion. } 3. Ng5 ( 3. Ne5 Nd7 { On chasse le cavalier. } ) 3... Bf5 { Défend e4. } 4.
+Bc4 { Vise f7. } ( 4. Nc3 Nf6 { On défend encore e4. } ) 4... e6
+{ Ferme la diagonale, et la dame attaque le cavalier g5. } 5. Nc3 $4 ( 5. Qe2 $4 Qxg5
+{ Le cavalier était en prise. } ) 5... Qxg5 { Le cavalier était en prise. } ) 2... Qxd5
+{ On reprend de la dame. } 3. Nf3 ( 3. d4 Nf6
+{ Contre tout sauf 3. Cc3, on développe simplement le cavalier. } 4. c4 ( 4. Nf3 Bg4
+{ Notre plan : Fg4, Cc6 et grand roque. } ) ( 4. Nc3 Qa5
+{ On retrouve la ligne principale 3... Da5. } ( 4... Qd6
+{ On retrouve la ligne principale 3... Dd6. } ) ) 4... Qe4+
+{ Un échec gênant : chaque parade coûte quelque chose aux blancs. } 5. Be2 ( 5. Be3 Ng4
+{ Attaque le fou e3. } ) ( 5. Qe2 Nc6 { Vise d4 : on ne se presse pas d'échanger les dames. } 6.
+Qxe4 Nxe4 { Le pion d4 est attaqué. } ) ( 5. Ne2 e5
+{ On ouvre le centre pendant que les blancs sont gênés. } ) 5... Qxg2 { On prend le pion. } 6. Bf3
+Qg6 { La dame ressort sans dommage. } ) ( 3. c4 Qd8 { On rentre : c4 affaiblit d4. } 4. d4 ( 4. Nc3
+Nf6 { On développe en contrôlant e4 et d5. } ) 4... Nf6 { On développe en contrôlant e4 et d5. } 5.
+Nc3 e6 { Solide. On prépare c5 contre le pion d4. } ) ( 3. Qf3 Nf6
+{ On développe : l'échange en d5 nous amènerait un cavalier au centre. } 4. Nc3 Qxf3
+{ On échange les dames. } 5. Nxf3 c6 { Prend b5 et d5 au cavalier. } ) 3... Nf6
+{ Contre tout sauf 3. Cc3, on développe simplement le cavalier. } 4. d4 ( 4. Nc3 Qa5
+{ On retrouve la ligne principale 3... Da5. } ( 4... Qd6
+{ On retrouve la ligne principale 3... Dd6. } ) ) ( 4. Be2 Bg4
+{ Notre plan : Fg4, Cc6 et grand roque. } 5. O-O Nc6 { Prépare le grand roque. } ) ( 4. c4 Qd8
+{ On rentre : c4 affaiblit d4. } 5. d4 e6 { Solide. On prépare c5 contre le pion d4. } ) 4... Bg4
+{ Notre plan : Fg4, Cc6 et grand roque. } 5. Be2 ( 5. h3 Bxf3 { On élimine un défenseur de d4. } 6.
+Qxf3 Nc6 { On développe en attaquant d4. } ) ( 5. Nc3 Qh5
+{ Ici la dame va en h5 : elle soutient le fou g4. 5... Da5 serait nettement moins bon. } 6. Be2 Nc6
+{ Prépare le grand roque. } ) ( 5. c4 Bxf3 { On élimine un défenseur de d4. } 6. Qxf3 Qxf3
+{ Ne pas prendre en d4 : les blancs auraient Dxb7. } 7. gxf3 Nc6
+{ Attaque d4. Les pions blancs sont abîmés. } ) 5... Nc6 { Prépare le grand roque. } 6. O-O ( 6. h3
+Bxf3 { On élimine un défenseur de d4. } 7. Bxf3 Qd7 { La dame s'écarte. On roquera du grand côté. }
+) ( 6. c4 Qf5 { La dame s'écarte en restant active. } ) ( 6. Be3 O-O-O { La tour vise d4. } ) ( 6.
+Nc3 Qa5 { La dame s'écarte en restant active. } ) 6... O-O-O
+{ La tour vise d4. Roques opposés : une position plus vive que nos autres lignes. } 7. c4 ( 7. c3
+e5 { On ouvre le centre : notre développement est meilleur. } ) ( 7. h3 $6 Bxf3
+{ On élimine un défenseur de d4. } 8. Bxf3 Qxd4
+{ On prend le pion : l'échange des dames nous va très bien. } ) 7... Qf5
+{ La dame s'écarte en restant active. } 8. Be3 e5 { On fait sauter le centre blanc. } *
