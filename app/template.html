@@ -49,6 +49,8 @@ button:disabled { opacity: .5; cursor: default; }
 button.main, button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .row > button { flex: 1 1 auto; }
+kbd { font-family: inherit; font-size: .8rem; border: 1px solid currentColor; border-radius: 4px; padding: 2px 5px; margin-left: 6px; opacity: .65; }
+@media (hover: none) { kbd { display: none; } } /* pas de clavier sur téléphone */
 .nav { margin-bottom: 8px; } #prev, #fwd { flex: 1 1 72px; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 label.f { display: block; margin-top: 12px; font-size: .9rem; color: var(--soft); }
@@ -154,6 +156,8 @@ const T = {
     none: "La fuente no explica esta jugada.", video: "Ver esta parte del vídeo", follow: "Lo que sigue", untranslated: "(aún sin traducir) ",
     score: (l, c) => `Líneas terminadas: ${l}, ${c} sin errores`, gaps: n => `Por completar (${n})`, clear: "Vaciar la lista", noGaps: "Ninguna posición anotada.", white: "Tú", black: "Rival" },
 };
+// Raccourcis clavier, les mêmes dans les trois langues : [touche, bouton, texte affiché].
+const KEYS = [["i", "hint"], ["m", "solution"], ["p", "whyBtn"], ["r", "replay"], ["n", "new"], ["escape", "back", { fr: "Échap", en: "Esc", es: "Esc" }], ["arrowleft", "prev"], ["arrowright", "fwd"]];
 const LETTERS = { fr: { K: "R", Q: "D", R: "T", B: "F", N: "C" }, en: {}, es: { K: "R", Q: "D", R: "T", B: "A", N: "C" } };
 
 const $ = id => document.getElementById(id);
@@ -457,6 +461,11 @@ function fillCases() {
 function labels() {
   const L = t(); document.documentElement.lang = lang;
   for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", lOpening: "opening", lCase: "case", lSkip: "skip", lSurprise: "surprise", anyNote: "anyNote", hint: "hint", solution: "solution", whyBtn: "why", back: "back", replay: "replay", new: "new", gapClear: "clear" })) $(id).textContent = L[k];
+  for (const [key, id, name] of KEYS) {
+    if (id === "prev" || id === "fwd") continue;
+    $(id).append(el("kbd", { textContent: name?.[lang] || key.toUpperCase(), ariaHidden: "true" }));
+    $(id).setAttribute("aria-keyshortcuts", key === "escape" ? "Escape" : key.toUpperCase());
+  }
   for (const id of ["prev", "fwd"]) { $(id).title = L[id]; $(id).setAttribute("aria-label", L[id]); }
   const s = $("surprise").value || String(store.get("surprise", 1));
   $("surprise").replaceChildren(...[0, 1, 2].map(i => new Option(L["s" + i], i))); $("surprise").value = s;
@@ -475,10 +484,13 @@ $("case").onchange = $("skip").onchange = () => newGame();
 $("surprise").onchange = () => { store.set("surprise", +$("surprise").value); newGame(); };
 $("prev").onclick = () => step(-1); $("fwd").onclick = () => step(1);
 addEventListener("keydown", e => {
-  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-  if (!d || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.target.closest?.("select, input, .scroll")) return;
-  e.preventDefault(); step(d);
+  if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.("select")) return;
+  const hit = KEYS.find(k => k[0] === e.key.toLowerCase()), arrow = e.key.startsWith("Arrow");
+  if (!hit || (e.repeat && !arrow) || (arrow && e.target.closest?.(".scroll"))) return;
+  e.preventDefault(); $(hit[1]).click();
 });
+// Une liste gardant le focus capterait les touches : on le rend après chaque choix.
+for (const x of document.querySelectorAll("select")) x.addEventListener("change", () => x.blur());
 $("hint").onclick = () => hint(1); $("solution").onclick = () => hint(2); $("whyBtn").onclick = why;
 $("back").onclick = () => { game.view = null; game.why = null; render(); };
 $("new").onclick = () => newGame();
