@@ -49,6 +49,7 @@ button:disabled { opacity: .5; cursor: default; }
 button.main, button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 .row > button { flex: 1 1 auto; }
+.nav { margin-bottom: 8px; } #prev, #fwd { flex: 1 1 72px; }
 .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 label.f { display: block; margin-top: 12px; font-size: .9rem; color: var(--soft); }
 label.f select { display: block; width: 100%; margin-top: 4px; color: var(--text); }
@@ -83,8 +84,9 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
   <div class="board-wrap">
     <div id="board"></div>
     <p id="status" role="status"></p>
+    <div class="row nav"><button id="prev">←</button><button id="fwd">→</button><button id="back"></button></div>
     <div class="row">
-      <button id="hint"></button><button id="whyBtn"></button><button id="back" hidden></button>
+      <button id="hint"></button><button id="whyBtn"></button>
       <button id="replay"></button><button id="new" class="main"></button>
     </div>
   </div>
@@ -120,7 +122,7 @@ const T = {
   fr: { target: "Une ouverture", any: "Adversaire quelconque", opening: "Ouverture", case: "Cas travaillé", allCases: "Tous les cas", skip: "Commencer directement à l'embranchement",
     surprise: "Coups hors répertoire", s0: "Jamais", s1: "Parfois (une partie sur trois)", s2: "Souvent (deux parties sur trois)",
     anyNote: "L'adversaire pioche dans toutes tes ouvertures et peut jouer un coup que ton répertoire ne couvre pas encore.",
-    hint: "Indice", why: "Pourquoi ce coup ?", back: "Revenir à la partie", replay: "Rejouer cette ligne", new: "Nouvelle partie",
+    hint: "Indice", why: "Pourquoi ce coup ?", back: "Revenir à la partie", replay: "Rejouer cette ligne", new: "Nouvelle partie", prev: "Coup précédent (flèche gauche)", fwd: "Coup suivant (flèche droite)",
     turn: "À toi de jouer.", wait: "L'adversaire joue…", wrong: m => `${m} n'est pas dans ton répertoire. Essaie encore.`, bad: m => `${m} est déconseillé. L'explication est affichée.`,
     piece: "Indice : joue la pièce en surbrillance.", answer: m => `Le coup à jouer est ${m}.`,
     done: "Ligne terminée sans faute.", doneF: n => `Ligne terminée, avec ${n} coup${n > 1 ? "s" : ""} raté${n > 1 ? "s" : ""} ou aidé${n > 1 ? "s" : ""}.`,
@@ -130,7 +132,7 @@ const T = {
   en: { target: "One opening", any: "Any opponent", opening: "Opening", case: "Line to practise", allCases: "All lines", skip: "Start directly at the branching point",
     surprise: "Moves outside the repertoire", s0: "Never", s1: "Sometimes (one game in three)", s2: "Often (two games in three)",
     anyNote: "The opponent draws from all your openings and may play a move your repertoire does not cover yet.",
-    hint: "Hint", why: "Why this move?", back: "Back to the game", replay: "Replay this line", new: "New game",
+    hint: "Hint", why: "Why this move?", back: "Back to the game", replay: "Replay this line", new: "New game", prev: "Previous move (left arrow)", fwd: "Next move (right arrow)",
     turn: "Your move.", wait: "The opponent is playing…", wrong: m => `${m} is not in your repertoire. Try again.`, bad: m => `${m} is not recommended. The explanation is shown.`,
     piece: "Hint: move the highlighted piece.", answer: m => `The move to play is ${m}.`,
     done: "Line completed without a mistake.", doneF: n => `Line completed, with ${n} missed or assisted move${n > 1 ? "s" : ""}.`,
@@ -140,7 +142,7 @@ const T = {
   es: { target: "Una apertura", any: "Cualquier rival", opening: "Apertura", case: "Caso a practicar", allCases: "Todos los casos", skip: "Empezar directamente en la bifurcación",
     surprise: "Jugadas fuera del repertorio", s0: "Nunca", s1: "A veces (una partida de cada tres)", s2: "A menudo (dos partidas de cada tres)",
     anyNote: "El rival elige entre todas tus aperturas y puede hacer una jugada que tu repertorio aún no cubre.",
-    hint: "Pista", why: "¿Por qué esta jugada?", back: "Volver a la partida", replay: "Repetir esta línea", new: "Nueva partida",
+    hint: "Pista", why: "¿Por qué esta jugada?", back: "Volver a la partida", replay: "Repetir esta línea", new: "Nueva partida", prev: "Jugada anterior (flecha izquierda)", fwd: "Jugada siguiente (flecha derecha)",
     turn: "Te toca jugar.", wait: "El rival está jugando…", wrong: m => `${m} no está en tu repertorio. Inténtalo de nuevo.`, bad: m => `${m} no es recomendable. Se muestra la explicación.`,
     piece: "Pista: mueve la pieza resaltada.", answer: m => `La jugada es ${m}.`,
     done: "Línea terminada sin errores.", doneF: n => `Línea terminada, con ${n} jugada${n > 1 ? "s" : ""} fallada${n > 1 ? "s" : ""} o con ayuda.`,
@@ -336,8 +338,10 @@ function render() {
   else if (white(game.epd)) msg = L.turn;
   $("status").textContent = msg; $("status").className = cls;
   $("hint").disabled = !myTurn() || game.hint === 2;
-  $("whyBtn").disabled = !game.moves.length;
-  $("back").hidden = game.view === null;
+  const at = game.view ?? game.moves.length - 1;
+  $("prev").disabled = at < 0; $("fwd").disabled = game.view === null;
+  $("whyBtn").disabled = at < 0;
+  $("back").disabled = game.view === null;
   $("replay").disabled = !game.moves.some(m => !m.white);
   $("why").replaceChildren(...(game.why ? [].concat(game.why).flatMap(explainMove) : []));
   $("whyPanel").hidden = !game.why;
@@ -346,11 +350,15 @@ function render() {
   game.moves.forEach((m, i) => {
     if (i % 2 === 0) list.push(el("span", { textContent: i / 2 + 1 + "." }));
     const b = el("button", { textContent: san(m.san), onclick: () => show(i) });
-    b.setAttribute("aria-pressed", (game.view ?? game.moves.length - 1) === i);
+    b.setAttribute("aria-pressed", at === i);
     list.push(b);
   });
   $("moves").replaceChildren(...list);
-  if (game.view === null) $("moves").scrollTop = 1e6;
+  // Garde le coup affiché visible dans la liste, sans faire défiler la page.
+  const box = $("moves").getBoundingClientRect(), cur = $("moves").querySelector('[aria-pressed="true"]')?.getBoundingClientRect();
+  if (!cur) $("moves").scrollTop = 0;
+  else if (cur.bottom > box.bottom) $("moves").scrollTop += cur.bottom - box.bottom;
+  else if (cur.top < box.top) $("moves").scrollTop -= box.top - cur.top;
   $("gapTitle").textContent = L.gaps(gaps.length);
   $("gaps").replaceChildren(...(gaps.length ? gaps.map(g => el("li", { textContent: lineText(g) })) : [L.noGaps]));
   $("gapClear").hidden = !gaps.length;
@@ -359,6 +367,15 @@ const described = i => ({ ...game.moves[i], number: number(i) });
 function show(i) {
   game.view = i === game.moves.length - 1 ? null : i; game.sel = null;
   game.why = described(i); render();
+}
+// Recule ou avance d'un coup, pour regarder : -1 = position de départ, null = position actuelle.
+function step(d) {
+  const last = game.moves.length - 1, i = Math.max(-1, Math.min(last, (game.view ?? last) + d));
+  if (i === (game.view ?? last)) return;
+  game.view = i === last ? null : i; game.sel = null; drag = null;
+  // Si une explication est ouverte, elle suit le coup affiché.
+  game.why = game.why && i >= 0 ? described(i) : null;
+  render();
 }
 function why() {
   if (game.view !== null) { game.why = described(game.view); return render(); }
@@ -420,6 +437,7 @@ function fillCases() {
 function labels() {
   const L = t(); document.documentElement.lang = lang;
   for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", lOpening: "opening", lCase: "case", lSkip: "skip", lSurprise: "surprise", anyNote: "anyNote", hint: "hint", whyBtn: "why", back: "back", replay: "replay", new: "new", gapClear: "clear" })) $(id).textContent = L[k];
+  for (const id of ["prev", "fwd"]) { $(id).title = L[id]; $(id).setAttribute("aria-label", L[id]); }
   const s = $("surprise").value || String(store.get("surprise", 1));
   $("surprise").replaceChildren(...[0, 1, 2].map(i => new Option(L["s" + i], i))); $("surprise").value = s;
   $("mTarget").setAttribute("aria-pressed", mode === "target"); $("mAny").setAttribute("aria-pressed", mode === "any");
@@ -435,6 +453,12 @@ $("mTarget").onclick = () => setMode("target"); $("mAny").onclick = () => setMod
 $("chapter").onchange = () => { fillCases(); newGame(); };
 $("case").onchange = $("skip").onchange = () => newGame();
 $("surprise").onchange = () => { store.set("surprise", +$("surprise").value); newGame(); };
+$("prev").onclick = () => step(-1); $("fwd").onclick = () => step(1);
+addEventListener("keydown", e => {
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!d || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.target.closest?.("select, input, .scroll")) return;
+  e.preventDefault(); step(d);
+});
 $("hint").onclick = hint; $("whyBtn").onclick = why;
 $("back").onclick = () => { game.view = null; game.why = null; render(); };
 $("new").onclick = () => newGame();
