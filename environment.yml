@@ -1,0 +1,11 @@
+name: chess-gym
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13
+  - chess        # règles, légalité des coups, PGN
+  - yt-dlp       # sous-titres et vidéos
+  - deno         # nécessaire à yt-dlp pour YouTube
+  - ffmpeg
+  - numpy
+  - pillow       # lecture de l'échiquier à l'image

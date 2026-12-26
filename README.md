@@ -14,3 +14,11 @@ Playlist YouTube de Blitzstream, « Répertoire d'ouverture facile pour les blan
 https://www.youtube.com/playlist?list=PLiZ56cRXeIu1ZPlzCa6kqp_C-g30DqfOF
 
 Les vidéos, l'audio et les sous-titres téléchargés restent en local, dans `sources/`, et ne sont jamais versionnés.
+
+## Organisation
+
+- `repertoire/` : le répertoire, un fichier PGN par ouverture. `[t=…]` dans un commentaire donne le moment de la vidéo, en secondes. Les coups marqués `$2`, `$4` ou `$6` sont des erreurs à expliquer, pas des coups du répertoire.
+- `extraction/read_board.py` : lit l'échiquier dans une vidéo et reconstruit les coups joués.
+- `extraction/check_repertoire.py` : vérifie que chaque coup est légal, a été vu à l'écran, et qu'il n'y a qu'une réponse blanche par position.
+
+Environnement : `mamba env create -f environment.yml`, puis `mamba activate chess-gym`.
