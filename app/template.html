@@ -59,6 +59,13 @@ label.c { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
 #moves button { text-align: left; border-color: transparent; padding: 2px 8px; min-height: 32px; }
 #moves button[aria-pressed="true"] { background: var(--accent); }
 #why p { margin: 0 0 12px; } #why p:last-child { margin: 0; }
+#choices { max-width: 1088px; margin: 0 auto 32px; }
+@media (max-width: 1120px) { #choices { margin: 0 16px 32px; } }
+#choices summary { font-weight: 600; }
+#choices h2 { font-size: 1.1rem; margin: 24px 0 8px; } #choices h3 { font-size: 1rem; margin: 16px 0 8px; }
+#choices p, #choices li { max-width: 75ch; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; min-width: 620px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
 a { color: var(--accent); }
 #gaps { padding-left: 20px; margin: 8px 0; }
 summary { cursor: pointer; }
@@ -99,6 +106,7 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
     <details class="panel" id="gapPanel"><summary id="gapTitle"></summary><ol id="gaps"></ol><button id="gapClear"></button></details>
   </div>
 </main>
+<details class="panel" id="choices"><summary></summary><div></div></details>
 <script>
 "use strict";
 const DATA = /*DATA*/null;
@@ -359,6 +367,20 @@ function why() {
   game.why = [i, i + 1].filter(j => game.moves[j]).map(described); render();
 }
 
+// Texte simple, avec **gras** pour seule mise en forme.
+const rich = text => (text ? translate(text) : "").split("**").map((s, i) => (i % 2 ? el("strong", { textContent: s }) : s));
+function drawChoices() {
+  const [title, ...blocks] = DATA.choices;
+  $("choices").hidden = !title;
+  if (!title) return;
+  $("choices").firstElementChild.replaceChildren(...rich(title.rows[0][0]));
+  $("choices").lastElementChild.replaceChildren(...blocks.map(({ kind, rows }) => {
+    if (kind === "table") return el("div", { className: "scroll" }, el("table", {}, ...rows.map((r, i) => el("tr", {}, ...r.map(c => el(i ? "td" : "th", {}, ...rich(c)))))));
+    if (kind === "ul" || kind === "ol") return el(kind, {}, ...rows.map(r => el("li", {}, ...rich(r[0]))));
+    return el(kind, {}, ...rich(rows[0][0]));
+  }));
+}
+
 /* ---------- Souris et tactile ---------- */
 let drag = null;
 const at = e => document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset?.sq)?.dataset.sq;
@@ -403,7 +425,7 @@ function labels() {
   $("mTarget").setAttribute("aria-pressed", mode === "target"); $("mAny").setAttribute("aria-pressed", mode === "any");
   $("targetOpts").hidden = mode !== "target"; $("anyOpts").hidden = mode !== "any";
   for (const b of $("langs").children) b.setAttribute("aria-pressed", b.value === lang);
-  fillCases();
+  fillCases(); drawChoices();
 }
 for (const [v, name] of [["fr", "Français"], ["en", "English"], ["es", "Español"]])
   $("langs").append(el("button", { value: v, textContent: name, onclick: () => { lang = v; store.set("lang", v); labels(); render(); } }));

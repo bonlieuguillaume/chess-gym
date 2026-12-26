@@ -4,6 +4,7 @@ Format attendu des PGN :
 - [Event] = nom de l'ouverture, [Site] = lien de la vidéo ;
 - commentaire « [t=secondes] texte français » après le coup expliqué ;
 - coup blanc marqué $2, $4 ou $6 = coup déconseillé.
+Le fichier repertoire/README.md (choix d'ouverture) est affiché sous l'échiquier.
 """
 import json
 import re
@@ -87,6 +88,41 @@ def find_cases(game):
     return None
 
 
+def read_choices():
+    """Découpe repertoire/README.md en blocs simples : titres, paragraphes, listes et tableaux."""
+    path = APP.parent / "repertoire" / "README.md"
+    blocks = []
+    if not path.exists():
+        return blocks
+    new = True
+    for raw in path.read_text(encoding="utf-8-sig").splitlines():
+        line = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", raw.strip())
+        if not line:
+            new = True
+            continue
+        if m := re.match(r"(#+) (.*)", line):
+            kind, cells = f"h{min(len(m[1]), 4)}", [m[2]]
+        elif m := re.match(r"[-*] (.*)", line):
+            kind, cells = "ul", [m[1]]
+        elif m := re.match(r"\d+\. (.*)", line):
+            kind, cells = "ol", [m[1]]
+        elif line.startswith("|"):
+            kind, cells = "table", [c.strip() for c in line.strip("|").split("|")]
+            if all(re.fullmatch(r":?-+:?", c) for c in cells):
+                continue
+        else:
+            kind, cells = "p", [line]
+        last = blocks[-1] if blocks else None
+        if not new and last and last["kind"] == kind and kind in ("ul", "ol", "table"):
+            last["rows"].append(cells)
+        elif not new and last and last["kind"] in ("p", "ul", "ol") and kind == "p":
+            last["rows"][-1][0] += " " + line  # suite d'un paragraphe ou d'un élément
+        else:
+            blocks.append({"kind": kind, "rows": [cells]})
+        new = False
+    return blocks
+
+
 def build():
     chapters, positions, texts = [], {}, set()
     warnings = []
@@ -114,6 +150,9 @@ def build():
             if len(good) > 1:
                 warnings.append(f"plusieurs réponses blanches acceptées ({', '.join(good)}) dans {epd}")
 
+    choices = read_choices()
+    texts.update(cell for b in choices for row in b["rows"] for cell in row if cell)
+
     for line, replies in COMMON.items():
         board = chess.Board()
         for san in line.split():
@@ -129,6 +168,7 @@ def build():
         "start": chess.Board().epd(),
         "chapters": chapters,
         "positions": positions,
+        "choices": choices,
         "translations": {t: translations[t] for t in sorted(texts & translations.keys())},
         "pieces": {s: chess.svg.piece(chess.Piece.from_symbol(s)) for s in "KQRBNPkqrbnp"},
     }

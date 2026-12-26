@@ -1,5 +1,7 @@
 """Vérifie un répertoire PGN : légalité, présence à l'écran, une seule réponse blanche par position.
 
+Un coup absent de la vidéo est admis si son commentaire contient « Choix personnel ».
+
 Usage : python check_repertoire.py repertoire.pgn positions.runs.json
 """
 import json
@@ -31,7 +33,9 @@ def main(pgn, runs_path):
             if b.turn and not now_bad:
                 replies.setdefault(b.epd(), set()).add(b.san(ch.move))
             spans = seen.get(ch.board().board_fen())
-            if not spans:
+            if not spans and any("Choix personnel" in c for c in ch.comments):
+                print(f"{name} : choix personnel, hors vidéo")
+            elif not spans:
                 errors.append(f"{name} : position jamais vue à l'écran")
             m = re.search(r"\[t=(\d+)\]", " ".join(ch.comments))
             if m and spans and not any(s - 8 <= int(m[1]) <= e + 3 for s, e in spans):

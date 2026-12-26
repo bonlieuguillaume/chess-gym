@@ -4,7 +4,7 @@
 [Black "Adversaire"]
 [Result "*"]
 
-1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 { [t=208] Le fou se développe et attaque le cavalier d4. } 5. Be3 { [t=366] On défend d4 en se développant, et on menace Cxc6 : le fou c5 ne serait plus défendu. }
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 { [t=208] Le fou se développe et attaque le cavalier d4. } 5. Be3 { [t=366] On défend d4 en se développant, et on menace Cxc6 : le fou c5 ne serait plus défendu. D'autres coups sont très joués, 5. Cxc6 et 5. Cb3, mais on ne les a pas choisis : voir le fichier des choix. }
 5... Qf6 { [t=477] Le meilleur coup : une attaque de plus sur d4, et la menace sur c6 est parée. }
 ( 5... Nf6 { [t=378] Naturel, mais perd une pièce. } 6. Nxc6 { [t=383] Attaque la dame d8 et découvre l'attaque sur le fou c5. } bxc6 7. Bxc5 { [t=391] Une pièce de plus. } )
 ( 5... d6 { [t=400] Défend c5, mais mène à une finale difficile pour les noirs. } 6. Nxc6 { [t=407] } bxc6 7. Bxc5 { [t=412] } dxc5 8. Qxd8+ { [t=416] On échange les dames : les pions c noirs sont doublés et faibles. Plan : Cc3-a4, Fc4, Td1 et le roi au centre. } Kxd8 )
@@ -14,7 +14,8 @@
 ( 6. Nb5 $4 { [t=550] } Bxe3 7. Nxc7+ Kd8 8. Nxa8 Qxf2# { [t=562] Mat. } )
 6... Nge7 { [t=634] Prépare la poussée d5, la grande idée des noirs. }
 ( 6... Nxd4 { [t=586] } 7. cxd4 { [t=589] Grand centre blanc. } Bb4+ 8. Nc3 { [t=600] Puis sortir le fou et roquer. } )
-7. g3 { [t=739] Le fou ira en g2 pour défendre e4 et freiner d5, puis on roque et on prépare f4. Le coup le plus joué est 7. Fc4, mais il est plus compliqué. }
+( 6... d6 { [t=644] Montré dans la vidéo sans réponse blanche. Si les noirs jouent d5 plus tard, ils auront perdu un temps : d6 puis d5, au lieu de d5 en un coup. } 7. g3 { Choix personnel, absent de la vidéo. On garde le même plan que contre 6... Cge7 : Fg2, roque, puis f4. } )
+7. g3 { [t=739] Le fou ira en g2 pour défendre e4 et freiner d5, puis on roque et on prépare f4. Le coup le plus joué est 7. Fc4, mais on ne l'a pas choisi : il est bon, mais plus compliqué. }
 7... O-O { [t=1261] Le coup que tu devrais rencontrer le plus souvent. }
 ( 7... d5 { [t=856] Le meilleur coup théorique, avant que Fg2 ne contrôle d5. } 8. Bg2 { [t=878] On continue le développement en menaçant d5. }
   ( 8. exd5 $6 { [t=876] } Nxd5 { [t=872] Le cavalier noir arrive avec gain de temps sur e3. } )

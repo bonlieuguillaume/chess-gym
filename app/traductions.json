@@ -3,10 +3,6 @@
     "en": "The bishop develops and attacks the d4 knight.",
     "es": "El alfil se desarrolla y ataca el caballo de d4."
   },
-  "On défend d4 en se développant, et on menace Cxc6 : le fou c5 ne serait plus défendu.": {
-    "en": "We defend d4 while developing, and threaten Nxc6: the c5 bishop would no longer be defended.",
-    "es": "Defendemos d4 desarrollando y amenazamos Cxc6: el alfil de c5 quedaría sin defensa."
-  },
   "Le meilleur coup : une attaque de plus sur d4, et la menace sur c6 est parée.": {
     "en": "The best move: one more attacker on d4, and the threat on c6 is parried.",
     "es": "La mejor jugada: un atacante más sobre d4, y la amenaza en c6 queda parada."
@@ -18,10 +14,6 @@
   "Prépare la poussée d5, la grande idée des noirs.": {
     "en": "Prepares the d5 push, Black's main idea.",
     "es": "Prepara el avance d5, la gran idea de las negras."
-  },
-  "Le fou ira en g2 pour défendre e4 et freiner d5, puis on roque et on prépare f4. Le coup le plus joué est 7. Fc4, mais il est plus compliqué.": {
-    "en": "The bishop will go to g2 to defend e4 and hold back d5, then we castle and prepare f4. The most played move is 7. Bc4, but it is more complicated.",
-    "es": "El alfil irá a g2 para defender e4 y frenar d5; luego enrocamos y preparamos f4. La jugada más común es 7. Ac4, pero es más complicada."
   },
   "Le coup que tu devrais rencontrer le plus souvent.": {
     "en": "The move you should meet most often.",
@@ -194,5 +186,153 @@
   "La dame est très bien au centre, aucun cavalier ne peut la chasser, et g7 est attaqué. Plan : Cc3 et grand roque.": {
     "en": "The queen is very well placed in the centre, no knight can chase her away, and g7 is attacked. Plan: Nc3 and queenside castling.",
     "es": "La dama está muy bien en el centro, ningún caballo puede expulsarla y g7 está atacado. Plan: Cc3 y enroque largo."
+  },
+  "On défend d4 en se développant, et on menace Cxc6 : le fou c5 ne serait plus défendu. D'autres coups sont très joués, 5. Cxc6 et 5. Cb3, mais on ne les a pas choisis : voir le fichier des choix.": {
+    "en": "We defend d4 while developing, and threaten Nxc6: the c5 bishop would no longer be defended. Other moves are very popular, 5. Nxc6 and 5. Nb3, but we did not choose them: see the choices file.",
+    "es": "Defendemos d4 desarrollando y amenazamos Cxc6: el alfil de c5 quedaría sin defensa. Hay otras jugadas muy populares, 5. Cxc6 y 5. Cb3, pero no las hemos elegido: ver el archivo de elecciones."
+  },
+  "Le fou ira en g2 pour défendre e4 et freiner d5, puis on roque et on prépare f4. Le coup le plus joué est 7. Fc4, mais on ne l'a pas choisi : il est bon, mais plus compliqué.": {
+    "en": "The bishop will go to g2 to defend e4 and hold back d5, then we castle and prepare f4. The most played move is 7. Bc4, but we did not choose it: it is good, but more complicated.",
+    "es": "El alfil irá a g2 para defender e4 y frenar d5; luego enrocamos y preparamos f4. La jugada más común es 7. Ac4, pero no la hemos elegido: es buena, pero más complicada."
+  },
+  "Montré dans la vidéo sans réponse blanche. Si les noirs jouent d5 plus tard, ils auront perdu un temps : d6 puis d5, au lieu de d5 en un coup.": {
+    "en": "Shown in the video without a White reply. If Black plays d5 later, they will have lost a tempo: d6 then d5, instead of d5 in one move.",
+    "es": "Aparece en el vídeo sin respuesta blanca. Si las negras juegan d5 más tarde, habrán perdido un tiempo: d6 y luego d5, en vez de d5 de una vez."
+  },
+  "Choix personnel, absent de la vidéo. On garde le même plan que contre 6... Cge7 : Fg2, roque, puis f4.": {
+    "en": "Personal choice, not in the video. We keep the same plan as against 6... Nge7: Bg2, castle, then f4.",
+    "es": "Elección personal, no está en el vídeo. Mantenemos el mismo plan que contra 6... Cge7: Ag2, enroque y luego f4."
+  },
+  "Nos choix d'ouverture": {
+    "en": "Our opening choices",
+    "es": "Nuestras elecciones de apertura"
+  },
+  "Ce fichier explique pourquoi on joue ces coups, ce qu'on a écarté, et ce qu'on pourra apprendre une fois ce répertoire maîtrisé.": {
+    "en": "This file explains why we play these moves, what we ruled out, and what we can learn once this repertoire is mastered.",
+    "es": "Este archivo explica por qué jugamos estas jugadas, qué hemos descartado y qué podremos aprender cuando dominemos este repertorio."
+  },
+  "Principes": {
+    "en": "Principles",
+    "es": "Principios"
+  },
+  "**Simple d'abord** : on préfère un plan facile à retenir au coup le plus joué, quand celui-ci demande plus de théorie.": {
+    "en": "**Simple first**: we prefer a plan that is easy to remember over the most played move, when the latter requires more theory.",
+    "es": "**Primero, lo sencillo**: preferimos un plan fácil de recordar a la jugada más común, cuando esta exige más teoría."
+  },
+  "**Le même plan partout** : quand la source ne répond pas à un coup, on garde le plan des lignes voisines.": {
+    "en": "**The same plan everywhere**: when the source does not answer a move, we keep the plan of the neighbouring lines.",
+    "es": "**El mismo plan en todas partes**: cuando la fuente no responde a una jugada, mantenemos el plan de las líneas cercanas."
+  },
+  "**Une seule réponse blanche par position**, pour que l'entraînement soit sans ambiguïté.": {
+    "en": "**Only one White reply per position**, so that training is unambiguous.",
+    "es": "**Una sola respuesta blanca por posición**, para que el entrenamiento no sea ambiguo."
+  },
+  "Source principale : la série de Blitzstream « Répertoire d'ouverture facile pour les blancs ».": {
+    "en": "Main source: Blitzstream's series \"Répertoire d'ouverture facile pour les blancs\" (in French).",
+    "es": "Fuente principal: la serie de Blitzstream «Répertoire d'ouverture facile pour les blancs» (en francés)."
+  },
+  "Écossaise, 4... Fc5": {
+    "en": "Scotch Game, 4... Bc5",
+    "es": "Escocesa, 4... Ac5"
+  },
+  "Ligne de base : 1. e4 e5 2. Cf3 Cc6 3. d4 exd4 4. Cxd4 Fc5 5. Fe3 Df6 6. c3 Cge7 7. g3": {
+    "en": "Main line: 1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 5. Be3 Qf6 6. c3 Nge7 7. g3",
+    "es": "Línea principal: 1. e4 e5 2. Cf3 Cc6 3. d4 exd4 4. Cxd4 Ac5 5. Ae3 Df6 6. c3 Cge7 7. g3"
+  },
+  "**Le plan** : Fg2, petit roque, puis f4 pour prendre l'espace. Le pion e4 est plus avancé que le pion noir d6, et les noirs cherchent à casser ce centre par d5. Fg2 sert à les en empêcher.": {
+    "en": "**The plan**: Bg2, castle kingside, then f4 to gain space. The e4 pawn is further advanced than Black's d6 pawn, and Black wants to break this centre with d5. Bg2 is there to stop that.",
+    "es": "**El plan**: Ag2, enroque corto y luego f4 para ganar espacio. El peón de e4 está más avanzado que el peón negro de d6, y las negras buscan romper ese centro con d5. Ag2 sirve para impedirlo."
+  },
+  "Position": {
+    "en": "Position",
+    "es": "Posición"
+  },
+  "On joue": {
+    "en": "We play",
+    "es": "Jugamos"
+  },
+  "On a écarté": {
+    "en": "We ruled out",
+    "es": "Hemos descartado"
+  },
+  "Pourquoi": {
+    "en": "Why",
+    "es": "Por qué"
+  },
+  "Après 4... Fc5": {
+    "en": "After 4... Bc5",
+    "es": "Después de 4... Ac5"
+  },
+  "5. Fe3": {
+    "en": "5. Be3",
+    "es": "5. Ae3"
+  },
+  "5. Cxc6, très joué": {
+    "en": "5. Nxc6, very popular",
+    "es": "5. Cxc6, muy jugada"
+  },
+  "Mène souvent à un échange des dames et à une longue finale.": {
+    "en": "Often leads to a queen trade and a long endgame.",
+    "es": "Suele llevar a un cambio de damas y a un final largo."
+  },
+  "5. Cb3, à la mode depuis les années 2010": {
+    "en": "5. Nb3, fashionable since the 2010s",
+    "es": "5. Cb3, de moda desde la década de 2010"
+  },
+  "Autre type de position. La vidéo le cite sans le développer.": {
+    "en": "A different type of position. The video mentions it without going into it.",
+    "es": "Otro tipo de posición. El vídeo la menciona sin desarrollarla."
+  },
+  "5. Cf5": {
+    "en": "5. Nf5",
+    "es": "5. Cf5"
+  },
+  "Les noirs peuvent répondre 5... d5, et la suite est compliquée.": {
+    "en": "Black can reply 5... d5, and what follows is complicated.",
+    "es": "Las negras pueden responder 5... d5, y lo que sigue es complicado."
+  },
+  "Après 6... Cge7": {
+    "en": "After 6... Nge7",
+    "es": "Después de 6... Cge7"
+  },
+  "7. g3": {
+    "en": "7. g3",
+    "es": "7. g3"
+  },
+  "7. Fc4, le coup le plus joué": {
+    "en": "7. Bc4, the most played move",
+    "es": "7. Ac4, la jugada más común"
+  },
+  "Très bon aussi, mais plus compliqué : les noirs peuvent attaquer e4 et g2 par Dg6.": {
+    "en": "Also very good, but more complicated: Black can attack e4 and g2 with Qg6.",
+    "es": "También muy buena, pero más complicada: las negras pueden atacar e4 y g2 con Dg6."
+  },
+  "Après 6... d6": {
+    "en": "After 6... d6",
+    "es": "Después de 6... d6"
+  },
+  "Choix personnel : la vidéo ne donne pas de réponse. Si les noirs jouent ensuite d5, ils ont perdu un temps.": {
+    "en": "Personal choice: the video gives no reply. If Black then plays d5, they have lost a tempo.",
+    "es": "Elección personal: el vídeo no da respuesta. Si las negras juegan después d5, han perdido un tiempo."
+  },
+  "Pour évoluer ensuite": {
+    "en": "Where to go next",
+    "es": "Para seguir evolucionando"
+  },
+  "Une fois ces lignes maîtrisées, dans l'ordre conseillé :": {
+    "en": "Once these lines are mastered, in the recommended order:",
+    "es": "Una vez dominadas estas líneas, en el orden recomendado:"
+  },
+  "**Combler les trous** : 5... Fb6 et 5... Fxd4 ne sont pas traités dans la vidéo.": {
+    "en": "**Fill the gaps**: 5... Bb6 and 5... Bxd4 are not covered in the video.",
+    "es": "**Llenar los huecos**: 5... Ab6 y 5... Axd4 no se tratan en el vídeo."
+  },
+  "**7. Fc4** à la place de 7. g3 : le coup le plus joué, avec plus de théorie.": {
+    "en": "**7. Bc4** instead of 7. g3: the most played move, with more theory.",
+    "es": "**7. Ac4** en lugar de 7. g3: la jugada más común, con más teoría."
+  },
+  "**5. Cxc6** ou **5. Cb3** : pour changer de type de position dès le 5e coup.": {
+    "en": "**5. Nxc6** or **5. Nb3**: to change the type of position as early as move 5.",
+    "es": "**5. Cxc6** o **5. Cb3**: para cambiar el tipo de posición ya en la jugada 5."
   }
 }
