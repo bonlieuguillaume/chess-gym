@@ -6,7 +6,7 @@ Ce fichier explique pourquoi on joue ces coups, ce qu'on a écarté, et ce qu'on
 
 - **Simple d'abord** : on préfère un plan facile à retenir au coup le plus joué, quand celui-ci demande plus de théorie.
 - **Le même plan partout** : quand la source ne répond pas à un coup, on garde le plan des lignes voisines.
-- **Une seule réponse blanche par position**, pour que l'entraînement soit sans ambiguïté.
+- **Une seule réponse blanche par position**, pour que l'entraînement soit sans ambiguïté. Deux exceptions voulues : la Petrov au 3e coup et la Caro-Kann au 2e coup.
 - Source principale : la série de Blitzstream « Répertoire d'ouverture facile pour les blancs ».
 
 ## Écossaise, 4... Fc5
@@ -36,14 +36,14 @@ Ligne de base : 1. e4 e5 2. Cf3 Cc6 3. d4 exd4 4. Cxd4 Fc5 5. Fe3 Df6 6. c3 Cge7
 
 | Défense | On joue | On a écarté | Pourquoi |
 |---|---|---|---|
-| Petrov | 3. Cc3, conseillé | 3. Cxe5, dans un fichier à part | 3. Cc3 ramène souvent à l'Écossaise, donc moins de choses à apprendre. |
+| Petrov | 3. Cc3 ou 3. Cxe5 | | 3. Cc3 ramène souvent à l'Écossaise. 3. Cxe5 prend le pion et mène à un jeu propre à la Petrov. |
 | Petrov, 3. Cxe5 | 5. Cc3 | 5. d4, le coup le plus joué | Développement rapide plutôt qu'une théorie longue. |
-| Caro-Kann | 2. Cf3 et 3. Cc3, conseillé | 2. c4, dans un fichier à part | Plus simple, avec un piège fréquent contre 4... Ff5. |
+| Caro-Kann | 2. Cf3 puis 3. Cc3, ou 2. c4 | 2. d4, le coup le plus joué | Le premier est plus simple, avec un piège fréquent contre 4... Ff5. Le second est plus agressif, avec un pion isolé. |
 | Française | 3. exd5 | 3. Cc3 et 3. Cd2, les plus joués | Plans simples : colonne e et cavalier en e5. |
 | Pirc | 4. g3 | Fe3 avec Dd2, ou f4 | Même plan que dans l'Écossaise : Fg2, h3, f4, g4. |
 | Alekhine | 4. c4 puis 5. exd6 | f4 avec quatre pions | Un centre compact, avec moins de faiblesses. |
 
-**Deux choix restent ouverts** : la Petrov et la Caro-Kann ont chacune deux fichiers, avec un coup blanc différent. Il vaut mieux en travailler un seul à la fois.
+**Deux coups possibles** : contre la Petrov et la Caro-Kann, on garde les deux coups blancs. Chacun a son fichier et mène à ses propres variantes.
 
 ## Pour évoluer ensuite
 
@@ -55,4 +55,3 @@ Une fois ces lignes maîtrisées, dans l'ordre conseillé :
 4. **Petrov 3. Cxe5** : la réponse principale 5... Cxc3 n'est pas traitée dans la vidéo.
 5. **7. Fc4** à la place de 7. g3 dans l'Écossaise 4... Fc5 : le coup le plus joué, avec plus de théorie.
 6. **5. Cxc6** ou **5. Cb3** dans la même ligne : pour changer de type de position dès le 5e coup.
-7. **Caro-Kann 2. c4** : une arme plus agressive, avec un pion isolé.
