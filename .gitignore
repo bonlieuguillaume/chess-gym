@@ -1,0 +1,18 @@
+# Contenus téléchargés (vidéos, audio, sous-titres) : jamais dans git
+sources/
+*.mp4
+*.webm
+*.mkv
+*.m4a
+*.mp3
+*.opus
+*.wav
+*.vtt
+*.srt
+
+# Outils et environnements locaux
+.tools/
+.venv/
+__pycache__/
+node_modules/
+.env
