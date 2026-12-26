@@ -115,14 +115,6 @@
     "en": "Now it is a real threat, because the mate on f2 is gone.",
     "es": "Ahora es una amenaza real, porque ya no existe el mate en f2."
   },
-  "On vise e4. La suite est un exemple, rien n'est forcé.": {
-    "en": "We aim at e4. What follows is an example, nothing is forced.",
-    "es": "Apuntamos a e4. Lo que sigue es un ejemplo, nada es forzado."
-  },
-  "Paire de fous et pion d6 faible.": {
-    "en": "Bishop pair and a weak d6 pawn.",
-    "es": "Pareja de alfiles y peón débil en d6."
-  },
   "On gagne la tour.": {
     "en": "We win the rook.",
     "es": "Ganamos la torre."
@@ -334,5 +326,9 @@
   "**5. Cxc6** ou **5. Cb3** : pour changer de type de position dès le 5e coup.": {
     "en": "**5. Nxc6** or **5. Nb3**: to change the type of position as early as move 5.",
     "es": "**5. Cxc6** o **5. Cb3**: para cambiar el tipo de posición ya en la jugada 5."
+  },
+  "On vise e4. La vidéo continue avec un exemple où rien n'est forcé : f3 pour ouvrir le jeu, puis la paire de fous contre un pion d6 faible.": {
+    "en": "We aim at e4. The video goes on with an example where nothing is forced: f3 to open the game, then the bishop pair against a weak d6 pawn.",
+    "es": "Apuntamos a e4. El vídeo continúa con un ejemplo donde nada es forzado: f3 para abrir el juego y luego la pareja de alfiles contra un peón débil en d6."
   }
 }
