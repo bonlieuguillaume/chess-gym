@@ -86,7 +86,7 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
     <p id="status" role="status"></p>
     <div class="row nav"><button id="prev">←</button><button id="fwd">→</button><button id="back"></button></div>
     <div class="row">
-      <button id="hint"></button><button id="whyBtn"></button>
+      <button id="hint"></button><button id="solution"></button><button id="whyBtn"></button>
       <button id="replay"></button><button id="new" class="main"></button>
     </div>
   </div>
@@ -122,7 +122,7 @@ const T = {
   fr: { target: "Une ouverture", any: "Adversaire quelconque", opening: "Ouverture", case: "Cas travaillé", allCases: "Tous les cas", skip: "Commencer directement à l'embranchement",
     surprise: "Coups hors répertoire", s0: "Jamais", s1: "Parfois (une partie sur trois)", s2: "Souvent (deux parties sur trois)",
     anyNote: "L'adversaire pioche dans toutes tes ouvertures et peut jouer un coup que ton répertoire ne couvre pas encore.",
-    hint: "Indice", why: "Pourquoi ce coup ?", back: "Revenir à la partie", replay: "Rejouer cette ligne", new: "Nouvelle partie", prev: "Coup précédent (flèche gauche)", fwd: "Coup suivant (flèche droite)",
+    hint: "Indice", solution: "Montrer le coup", why: "Pourquoi ce coup ?", back: "Revenir à la partie", replay: "Rejouer cette ligne", new: "Nouvelle partie", prev: "Coup précédent (flèche gauche)", fwd: "Coup suivant (flèche droite)",
     turn: "À toi de jouer.", wait: "L'adversaire joue…", wrong: m => `${m} n'est pas dans ton répertoire. Essaie encore.`, bad: m => `${m} est déconseillé. L'explication est affichée.`,
     piece: "Indice : joue la pièce en surbrillance.", pieces: "Indice : deux coups possibles, avec les pièces en surbrillance.", answer: m => `Le coup à jouer est ${m}.`, or: " ou ",
     other: (m, o) => `${m} est un bon coup de ton répertoire, mais il se travaille dans « ${o} ». Joue celui de cette ouverture.`,
@@ -133,7 +133,7 @@ const T = {
   en: { target: "One opening", any: "Any opponent", opening: "Opening", case: "Line to practise", allCases: "All lines", skip: "Start directly at the branching point",
     surprise: "Moves outside the repertoire", s0: "Never", s1: "Sometimes (one game in three)", s2: "Often (two games in three)",
     anyNote: "The opponent draws from all your openings and may play a move your repertoire does not cover yet.",
-    hint: "Hint", why: "Why this move?", back: "Back to the game", replay: "Replay this line", new: "New game", prev: "Previous move (left arrow)", fwd: "Next move (right arrow)",
+    hint: "Hint", solution: "Show the move", why: "Why this move?", back: "Back to the game", replay: "Replay this line", new: "New game", prev: "Previous move (left arrow)", fwd: "Next move (right arrow)",
     turn: "Your move.", wait: "The opponent is playing…", wrong: m => `${m} is not in your repertoire. Try again.`, bad: m => `${m} is not recommended. The explanation is shown.`,
     piece: "Hint: move the highlighted piece.", pieces: "Hint: two possible moves, with the highlighted pieces.", answer: m => `The move to play is ${m}.`, or: " or ",
     other: (m, o) => `${m} is a good move from your repertoire, but it belongs to "${o}". Play the one from this opening.`,
@@ -144,7 +144,7 @@ const T = {
   es: { target: "Una apertura", any: "Cualquier rival", opening: "Apertura", case: "Caso a practicar", allCases: "Todos los casos", skip: "Empezar directamente en la bifurcación",
     surprise: "Jugadas fuera del repertorio", s0: "Nunca", s1: "A veces (una partida de cada tres)", s2: "A menudo (dos partidas de cada tres)",
     anyNote: "El rival elige entre todas tus aperturas y puede hacer una jugada que tu repertorio aún no cubre.",
-    hint: "Pista", why: "¿Por qué esta jugada?", back: "Volver a la partida", replay: "Repetir esta línea", new: "Nueva partida", prev: "Jugada anterior (flecha izquierda)", fwd: "Jugada siguiente (flecha derecha)",
+    hint: "Pista", solution: "Mostrar la jugada", why: "¿Por qué esta jugada?", back: "Volver a la partida", replay: "Repetir esta línea", new: "Nueva partida", prev: "Jugada anterior (flecha izquierda)", fwd: "Jugada siguiente (flecha derecha)",
     turn: "Te toca jugar.", wait: "El rival está jugando…", wrong: m => `${m} no está en tu repertorio. Inténtalo de nuevo.`, bad: m => `${m} no es recomendable. Se muestra la explicación.`,
     piece: "Pista: mueve la pieza resaltada.", pieces: "Pista: dos jugadas posibles, con las piezas resaltadas.", answer: m => `La jugada es ${m}.`, or: " o ",
     other: (m, o) => `${m} es una buena jugada de tu repertorio, pero se practica en «${o}». Haz la de esta apertura.`,
@@ -264,10 +264,11 @@ function play(from, to) {
   render();
 }
 const myTurn = () => game.state === "play" && game.view === null && white(game.epd);
-function hint() {
+// Niveau 1 : la pièce à jouer. Niveau 2 : le coup (ou les coups) et son explication.
+function hint(level) {
   const all = book(game.epd).filter(m => !m.bad);
   if (!myTurn() || !all.length) return;
-  fault(); game.hint = Math.min(2, game.hint + 1);
+  fault(); game.hint = level;
   const sanOf = b => DATA.positions[game.epd].legal[b.uci][0];
   game.hintMoves = all.map(b => b.uci); game.sel = null;
   game.msg = { cls: "warn", key: game.hint === 2 ? "answer" : all.length > 1 ? "pieces" : "piece", sans: all.map(sanOf) };
@@ -354,7 +355,8 @@ function render() {
   else if (game.msg) [msg, cls] = [messageText(), game.msg.cls];
   else if (white(game.epd)) msg = L.turn;
   $("status").textContent = msg; $("status").className = cls;
-  $("hint").disabled = !myTurn() || game.hint === 2;
+  $("hint").disabled = !myTurn() || game.hint > 0;
+  $("solution").disabled = !myTurn() || game.hint === 2;
   const at = game.view ?? game.moves.length - 1;
   $("prev").disabled = at < 0; $("fwd").disabled = game.view === null;
   $("whyBtn").disabled = at < 0;
@@ -453,7 +455,7 @@ function fillCases() {
 }
 function labels() {
   const L = t(); document.documentElement.lang = lang;
-  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", lOpening: "opening", lCase: "case", lSkip: "skip", lSurprise: "surprise", anyNote: "anyNote", hint: "hint", whyBtn: "why", back: "back", replay: "replay", new: "new", gapClear: "clear" })) $(id).textContent = L[k];
+  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", lOpening: "opening", lCase: "case", lSkip: "skip", lSurprise: "surprise", anyNote: "anyNote", hint: "hint", solution: "solution", whyBtn: "why", back: "back", replay: "replay", new: "new", gapClear: "clear" })) $(id).textContent = L[k];
   for (const id of ["prev", "fwd"]) { $(id).title = L[id]; $(id).setAttribute("aria-label", L[id]); }
   const s = $("surprise").value || String(store.get("surprise", 1));
   $("surprise").replaceChildren(...[0, 1, 2].map(i => new Option(L["s" + i], i))); $("surprise").value = s;
@@ -476,7 +478,7 @@ addEventListener("keydown", e => {
   if (!d || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.target.closest?.("select, input, .scroll")) return;
   e.preventDefault(); step(d);
 });
-$("hint").onclick = hint; $("whyBtn").onclick = why;
+$("hint").onclick = () => hint(1); $("solution").onclick = () => hint(2); $("whyBtn").onclick = why;
 $("back").onclick = () => { game.view = null; game.why = null; render(); };
 $("new").onclick = () => newGame();
 $("replay").onclick = () => newGame(game.moves.filter(m => !m.white).map(m => m.uci).slice(mode === "target" && $("skip").checked && game.cases ? Math.floor(game.cases.path.length / 2) : 0));
