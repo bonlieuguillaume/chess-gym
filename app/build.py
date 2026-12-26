@@ -3,10 +3,13 @@
 Format attendu des PGN :
 - [Event] = nom de l'ouverture, [Site] = lien de la vidéo ;
 - commentaire « [t=secondes] texte français » après le coup expliqué ;
-- coup blanc marqué $2, $4 ou $6 = coup déconseillé.
+- [Black "Répertoire"] = on joue les noirs ; sinon, on joue les blancs ;
+- coup du joueur marqué $2, $4 ou $6 = coup déconseillé ;
+- plusieurs coups du joueur dans une même position = tous acceptés.
 Le fichier repertoire/README.md (choix d'ouverture) est affiché sous l'échiquier.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -16,11 +19,17 @@ import chess.pgn
 import chess.svg
 
 APP = Path(__file__).resolve().parent
+REPERTOIRE = Path(os.environ.get("CHESS_GYM_REPERTOIRE", APP.parent / "repertoire"))  # la variable sert aux essais
 BAD = {chess.pgn.NAG_MISTAKE, chess.pgn.NAG_BLUNDER, chess.pgn.NAG_DUBIOUS_MOVE}
 
 # Coups adverses courants, pour que les surprises du mode général restent crédibles au début.
 # Ailleurs, la surprise est un coup légal quelconque.
 COMMON = {
+    "": "e4 d4 Nf3 c4 g3 b3 f4 Nc3",
+    "e4 d5": "exd5 e5 Nc3 d3 Nf3 d4",
+    "e4 d5 exd5 Qxd5": "Nc3 d4 Nf3 c4 Qf3",
+    "d4 d5": "c4 Nf3 Bf4 Nc3 e3 Bg5 g3 e4",
+    "d4 d5 c4 c6": "Nf3 Nc3 cxd5 e3 g3 Bf4 c5",
     "e4": "e5 c5 e6 c6 d5 d6 Nf6 g6 Nc6 b6 a6",
     "e4 e5 Nf3": "Nc6 Nf6 d6 Bc5 f6 Qf6 Qe7 d5 f5",
     "e4 e5 Nf3 Nc6 d4": "exd4 d6 Nxd4 f6 Nf6 Bd6",
@@ -48,19 +57,19 @@ def add_position(positions, board):
     return positions[key]
 
 
-def add_game(game, chapter, positions):
+def add_game(game, chapter, color, positions):
     def walk(node):
         board = node.board()
         pos = add_position(positions, board)
         for child in node.variations:
             uci = child.move.uci()
-            bad = board.turn == chess.WHITE and bool(BAD & child.nags)
+            bad = board.turn == color and bool(BAD & child.nags)
             info = explain(child)
             if bad:
                 line, n = [], child
                 while n.variations:
                     n = n.variations[0]
-                    line.append({"san": n.san(), "white": n.turn() == chess.BLACK, **explain(n)})
+                    line.append({"san": n.san(), **explain(n)})
                 info["refutation"] = line
             entry = pos["book"].setdefault(uci, {})
             old = entry.get(chapter)
@@ -73,11 +82,11 @@ def add_game(game, chapter, positions):
     walk(game)
 
 
-def find_cases(game):
+def find_cases(game, color):
     """Premier embranchement adverse du chapitre : ce sont les cas qu'on peut travailler seuls."""
     node = game
     while node.variations:
-        if node.turn() == chess.BLACK and len(node.variations) > 1:
+        if node.turn() != color and len(node.variations) > 1:
             return {
                 "epd": node.board().epd(),
                 "number": node.board().fullmove_number,
@@ -90,7 +99,7 @@ def find_cases(game):
 
 def read_choices():
     """Découpe repertoire/README.md en blocs simples : titres, paragraphes, listes et tableaux."""
-    path = APP.parent / "repertoire" / "README.md"
+    path = REPERTOIRE / "README.md"
     blocks = []
     if not path.exists():
         return blocks
@@ -126,31 +135,28 @@ def read_choices():
 def build():
     chapters, positions, texts = [], {}, set()
     warnings = []
-    for path in sorted((APP.parent / "repertoire").glob("*.pgn")):
+    for path in sorted(REPERTOIRE.glob("*.pgn")):
         with open(path, encoding="utf-8-sig") as f:
             while (game := chess.pgn.read_game(f)) is not None:
                 if game.errors:
                     sys.exit(f"{path.name} : {game.errors[0]}")
                 chapter = len(chapters)
-                add_game(game, chapter, positions)
+                black = game.headers.get("Black", "").strip().lower() == "répertoire"
+                color = chess.BLACK if black else chess.WHITE
+                add_game(game, chapter, color, positions)
                 chapters.append({
                     "name": game.headers.get("Event", path.stem),
                     "url": game.headers.get("Site", ""),
-                    "cases": find_cases(game),
+                    "color": "b" if black else "w",
+                    "cases": find_cases(game, color),
                 })
     if not chapters:
         sys.exit("Aucun répertoire trouvé dans repertoire/*.pgn")
 
-    for epd, pos in positions.items():
+    for pos in positions.values():
         for entry in pos["book"].values():
             for info in entry.values():
                 texts.update(x["text"] for x in [info, *info.get("refutation", [])] if x["text"])
-        if " w " in epd:
-            # Deux ouvertures peuvent donner chacune leur coup (Petrov, Caro-Kann) ; un même fichier, non.
-            for c, chapter in enumerate(chapters):
-                good = [pos["legal"][u][0] for u, e in pos["book"].items() if c in e and not e[c]["bad"]]
-                if len(good) > 1:
-                    warnings.append(f"{chapter['name']} : plusieurs réponses blanches ({', '.join(good)}) dans {epd}")
 
     choices = read_choices()
     texts.update(cell for b in choices for row in b["rows"] for cell in row if cell)
