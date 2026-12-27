@@ -8,4 +8,5 @@ if not exist "%PY%" (
   exit /b 1
 )
 "%PY%" app\build.py || (pause & exit /b 1)
-if not "%~1"=="--sans-ouvrir" start "" "app\chess-gym.html"
+if "%~1"=="--sans-ouvrir" exit /b 0
+start "chess-gym" /min "%PY%" app\serveur.py

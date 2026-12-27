@@ -6,6 +6,8 @@ Format attendu des PGN :
 - [Black "Répertoire"] = on joue les noirs ; sinon, on joue les blancs ;
 - coup du joueur marqué $2, $4 ou $6 = coup déconseillé ;
 - plusieurs coups du joueur dans une même position = tous acceptés.
+repertoire/mes-ajouts.pgn est écrit par l'explorateur : chaque partie y complète l'ouverture de même nom
+(et de même couleur), ou en crée une nouvelle.
 Le fichier repertoire/README.md (choix d'ouverture) est affiché sous l'échiquier.
 """
 import json
@@ -20,6 +22,8 @@ import chess.svg
 
 APP = Path(__file__).resolve().parent
 REPERTOIRE = Path(os.environ.get("CHESS_GYM_REPERTOIRE", APP.parent / "repertoire"))  # la variable sert aux essais
+OWN_FILE = "mes-ajouts.pgn"
+LEGAL = {}  # coups légaux déjà calculés, pour reconstruire vite quand le serveur tourne
 BAD = {chess.pgn.NAG_MISTAKE, chess.pgn.NAG_BLUNDER, chess.pgn.NAG_DUBIOUS_MOVE}
 
 # Coups adverses courants, pour que les surprises du mode général restent crédibles au début.
@@ -45,19 +49,27 @@ def explain(node):
     return {"text": text, "t": int(t[1]) if t else None}
 
 
-def add_position(positions, board):
+def describe(board):
+    """Coups légaux d'une position : notation et position obtenue."""
     key = board.epd()
-    if key not in positions:
+    if key not in LEGAL:
         legal = {}
         for move in board.legal_moves:
             after = board.copy(stack=False)
             after.push(move)
             legal[move.uci()] = [board.san(move), after.epd()]
-        positions[key] = {"legal": legal, "book": {}, "check": board.is_check(), "mate": board.is_checkmate()}
+        LEGAL[key] = {"legal": legal, "check": board.is_check(), "mate": board.is_checkmate()}
+    return LEGAL[key]
+
+
+def add_position(positions, board):
+    key = board.epd()
+    if key not in positions:
+        positions[key] = {**describe(board), "book": {}}
     return positions[key]
 
 
-def add_game(game, chapter, color, positions):
+def add_game(game, chapter, color, positions, own=False):
     def walk(node):
         board = node.board()
         pos = add_position(positions, board)
@@ -75,7 +87,8 @@ def add_game(game, chapter, color, positions):
             old = entry.get(chapter)
             if old and old["text"]:  # même position atteinte deux fois dans le fichier
                 info = {**info, "text": old["text"], "t": old["t"]}
-            entry[chapter] = {**info, "bad": bad}
+            if not (own and old and not old["bad"] and not old.get("own")):  # un ajout ne remplace pas l'existant
+                entry[chapter] = {**info, "bad": bad, **({"own": True} if own else {})}
             if not bad:
                 walk(child)
 
@@ -135,23 +148,35 @@ def read_choices():
 def build():
     chapters, positions, texts = [], {}, set()
     warnings = []
-    for path in sorted(REPERTOIRE.glob("*.pgn")):
+    for path in sorted(REPERTOIRE.glob("*.pgn"), key=lambda p: (p.name == OWN_FILE, p.name)):  # les ajouts en dernier
         with open(path, encoding="utf-8-sig") as f:
             while (game := chess.pgn.read_game(f)) is not None:
                 if game.errors:
                     sys.exit(f"{path.name} : {game.errors[0]}")
-                chapter = len(chapters)
+                own = path.name == OWN_FILE
                 black = game.headers.get("Black", "").strip().lower() == "répertoire"
                 color = chess.BLACK if black else chess.WHITE
-                add_game(game, chapter, color, positions)
+                name = game.headers.get("Event", path.stem)
+                chapter = len(chapters)
+                if own:
+                    same = (i for i, c in enumerate(chapters) if (c["name"], c["color"]) == (name, "b" if black else "w"))
+                    chapter = next(same, chapter)
+                add_game(game, chapter, color, positions, own)
+                if chapter < len(chapters):
+                    continue
                 chapters.append({
-                    "name": game.headers.get("Event", path.stem),
+                    "name": name,
                     "url": game.headers.get("Site", ""),
                     "color": "b" if black else "w",
                     "cases": find_cases(game, color),
                 })
     if not chapters:
         sys.exit("Aucun répertoire trouvé dans repertoire/*.pgn")
+
+    for i, chapter in enumerate(chapters):  # les réponses adverses ajoutées à l'embranchement sont des cas aussi
+        if cases := chapter["cases"]:
+            replies = positions[cases["epd"]]["book"].items()
+            cases["moves"] += [u for u, entry in replies if i in entry and u not in cases["moves"]]
 
     for pos in positions.values():
         for entry in pos["book"].values():

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>chess-gym</title></head>
+<body>
+<p>Ouverture de chess-gym…</p>
+<script>
+// La page s'ouvrait avant comme un simple fichier. Ses réglages et sa liste « À compléter » sont transmis
+// à la nouvelle adresse, qui ne les reprend que si elle n'a encore rien enregistré.
+const old = {};
+try {
+  for (const k of Object.keys(localStorage)) if (k.startsWith("chess-gym.")) old[k] = localStorage.getItem(k);
+} catch { /* stockage indisponible */ }
+location.replace("http://127.0.0.1:8765/#reglages=" + encodeURIComponent(JSON.stringify(old)));
+</script>
+</body>
+</html>

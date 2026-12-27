@@ -66,6 +66,9 @@ label.c { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
 .list .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; position: sticky; top: 0; z-index: 1; background: var(--panel); padding: 8px 0 4px; font-weight: 600; }
 .list .head button { font-weight: 400; font-size: .9rem; min-height: 32px; padding: 4px 10px; }
 .list label { display: flex; gap: 8px; align-items: center; padding: 5px 0; cursor: pointer; }
+#add textarea, #add input { display: block; width: 100%; margin-top: 4px; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+#add p { margin: 0; } #add .note { margin-top: 12px; } #add .main { margin-top: 12px; width: 100%; } #addError { color: var(--bad); }
+#gaps li { margin-bottom: 8px; } #gaps button { min-height: 32px; padding: 2px 10px; margin-left: 8px; }
 .note { color: var(--soft); font-size: .9rem; margin: 12px 0 0; }
 #moves { display: grid; grid-template-columns: 2.2em 1fr 1fr; gap: 2px 4px; max-height: 210px; overflow: auto; margin-top: 12px; align-items: center; font-variant-numeric: tabular-nums; }
 #moves span { color: var(--soft); }
@@ -106,6 +109,16 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
     </section>
     <section class="panel" id="whyPanel" hidden aria-live="polite"><div id="why"></div></section>
     <section class="panel book" id="book" hidden></section>
+    <section class="panel" id="add" hidden>
+      <h2 id="addTitle"></h2><p id="addLine"></p>
+      <div id="addForm">
+        <label class="f"><span id="lAddTo"></span><select id="addTo"></select></label>
+        <label class="f" id="addNameRow"><span id="lAddName"></span><input id="addName" maxlength="80"></label>
+        <label class="f"><span id="lAddWhy"></span><textarea id="addWhy" rows="2" maxlength="1000"></textarea></label>
+        <button class="main" id="addSave"></button>
+      </div>
+      <p class="note" id="addNote"></p><p id="addError" role="alert"></p>
+    </section>
     <section class="panel">
       <div class="modes"><button id="mTarget"></button><button id="mAny"></button><button id="mExplore"></button></div>
       <div id="targetOpts">
@@ -121,6 +134,7 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
       </div>
       <div id="exploreOpts">
         <label class="f"><span id="lExploreSide"></span><select id="exploreSide"></select></label>
+        <label class="c"><input type="checkbox" id="arrows"><span id="lArrows"></span></label>
         <p class="note" id="exploreNote"></p>
       </div>
     </section>
@@ -133,6 +147,15 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
 "use strict";
 const DATA = /*DATA*/null;
 
+// Réglages transmis par ouvrir.html, repris seulement au tout premier lancement.
+if (location.hash.startsWith("#reglages=")) {
+  try {
+    if (!Object.keys(localStorage).some(k => k.startsWith("chess-gym.")))
+      for (const [k, v] of Object.entries(JSON.parse(decodeURIComponent(location.hash.slice(10))))) if (k.startsWith("chess-gym.") && JSON.parse(v) !== undefined) localStorage.setItem(k, v);
+  } catch { /* réglages illisibles : on garde ceux par défaut */ }
+  history.replaceState(null, "", location.pathname);
+}
+
 // Que faire quand l'adversaire sort du répertoire. "stop" : la partie s'arrête et la position est
 // notée. Pour continuer avec un moteur, ajouter ici un autre comportement et le choisir ci-dessous.
 const OFF_BOOK = { stop: () => { game.state = "offbook"; saveGap(); } };
@@ -142,7 +165,11 @@ const T = {
   fr: { explore: "Explorer", exploreSide: "Répertoire à explorer", a: "Les deux", restart: "Revenir au début",
     exploreNote: "Joue les coups des deux camps, sur l'échiquier ou en cliquant dans la liste. Reviens en arrière avec ← pour essayer une autre branche.",
     toPlay: "À jouer", reply: "Réponse adverse", avoid: "Déconseillé", among: n => `${n} ouvertures`, turnW: "Aux blancs de jouer.", turnB: "Aux noirs de jouer.",
-    end: "Ton répertoire s'arrête ici.", outside: "Ce coup n'est pas dans ton répertoire. Reviens en arrière avec ← pour continuer.",
+    end: "Ton répertoire s'arrête ici.", outside: "Hors de ton répertoire.", mate: "Échec et mat.", needServer: "Lance jouer.bat pour continuer à jouer et compléter ton répertoire.",
+    arrows: "Montrer les flèches", addTitle: "Nouvelle ligne", addTo: "Ouverture à compléter", newOpening: "Nouvelle ouverture…", addName: "Nom de l'ouverture", myAdds: "Mes ajouts",
+    addWhy: "Pourquoi ce dernier coup ? (facultatif)", addW: "Ajouter à mon répertoire avec les blancs", addB: "Ajouter à mon répertoire avec les noirs",
+    addMine: "Pour ajouter cette ligne, termine-la par un de tes coups.", addBad: m => `Cette ligne contient ${m}, déconseillé dans ton répertoire.`, addAll: "Tous tes coups de cette ligne seront acceptés à l'entraînement.",
+    own: "Ajouté par toi", ownNone: "Coup ajouté par toi, sans explication.", drop: "Retirer", dropAsk: m => `Retirer ${m} et toute sa suite de tes ajouts ?`, offline: "La fenêtre de chess-gym est fermée. Relance jouer.bat.", complete: "Compléter",
     target: "Ouvertures choisies", any: "Adversaire quelconque", opening: "Ouvertures à travailler", all: "Tout cocher", nothing: "Tout décocher", noPick: "Coche au moins une ouverture.", picked: n => `${n} ouvertures cochées : chaque partie en tire une au hasard.`, case: "Cas travaillé", allCases: "Tous les cas", skip: "Commencer directement à l'embranchement",
     side: "Je joue", w: "Les blancs", b: "Les noirs", r: "Au hasard", withW: "Avec les blancs", withB: "Avec les noirs", source: "Voir la source",
     surprise: "Coups hors répertoire", s0: "Jamais", s1: "Parfois (une partie sur trois)", s2: "Souvent (deux parties sur trois)",
@@ -158,7 +185,11 @@ const T = {
   en: { explore: "Explore", exploreSide: "Repertoire to explore", a: "Both", restart: "Back to the start",
     exploreNote: "Play the moves for both sides, on the board or by clicking in the list. Go back with ← to try another branch.",
     toPlay: "Your move", reply: "Opponent's reply", avoid: "Not recommended", among: n => `${n} openings`, turnW: "White to move.", turnB: "Black to move.",
-    end: "Your repertoire stops here.", outside: "This move is not in your repertoire. Go back with ← to continue.",
+    end: "Your repertoire stops here.", outside: "Outside your repertoire.", mate: "Checkmate.", needServer: "Run jouer.bat to keep playing and complete your repertoire.",
+    arrows: "Show the arrows", addTitle: "New line", addTo: "Opening to complete", newOpening: "New opening…", addName: "Name of the opening", myAdds: "My additions",
+    addWhy: "Why this last move? (optional)", addW: "Add to my White repertoire", addB: "Add to my Black repertoire",
+    addMine: "To add this line, finish it with one of your moves.", addBad: m => `This line contains ${m}, which your repertoire does not recommend.`, addAll: "All your moves in this line will be accepted in training.",
+    own: "Added by you", ownNone: "Move added by you, without an explanation.", drop: "Remove", dropAsk: m => `Remove ${m} and everything after it from your additions?`, offline: "The chess-gym window is closed. Run jouer.bat again.", complete: "Complete",
     target: "Chosen openings", any: "Any opponent", opening: "Openings to practise", all: "Select all", nothing: "Clear all", noPick: "Select at least one opening.", picked: n => `${n} openings selected: each game draws one at random.`, case: "Line to practise", allCases: "All lines", skip: "Start directly at the branching point",
     side: "I play", w: "White", b: "Black", r: "Random", withW: "With White", withB: "With Black", source: "See the source",
     surprise: "Moves outside the repertoire", s0: "Never", s1: "Sometimes (one game in three)", s2: "Often (two games in three)",
@@ -174,7 +205,11 @@ const T = {
   es: { explore: "Explorar", exploreSide: "Repertorio a explorar", a: "Los dos", restart: "Volver al inicio",
     exploreNote: "Haz las jugadas de los dos bandos, en el tablero o con un clic en la lista. Retrocede con ← para probar otra rama.",
     toPlay: "Tu jugada", reply: "Respuesta del rival", avoid: "No recomendable", among: n => `${n} aperturas`, turnW: "Juegan las blancas.", turnB: "Juegan las negras.",
-    end: "Tu repertorio termina aquí.", outside: "Esta jugada no está en tu repertorio. Retrocede con ← para continuar.",
+    end: "Tu repertorio termina aquí.", outside: "Fuera de tu repertorio.", mate: "Jaque mate.", needServer: "Ejecuta jouer.bat para seguir jugando y completar tu repertorio.",
+    arrows: "Mostrar las flechas", addTitle: "Nueva línea", addTo: "Apertura a completar", newOpening: "Nueva apertura…", addName: "Nombre de la apertura", myAdds: "Mis añadidos",
+    addWhy: "¿Por qué esta última jugada? (opcional)", addW: "Añadir a mi repertorio con blancas", addB: "Añadir a mi repertorio con negras",
+    addMine: "Para añadir esta línea, termínala con una de tus jugadas.", addBad: m => `Esta línea contiene ${m}, no recomendable en tu repertorio.`, addAll: "Todas tus jugadas de esta línea se aceptarán en el entrenamiento.",
+    own: "Añadida por ti", ownNone: "Jugada añadida por ti, sin explicación.", drop: "Quitar", dropAsk: m => `¿Quitar ${m} y todo lo que sigue de tus añadidos?`, offline: "La ventana de chess-gym está cerrada. Vuelve a ejecutar jouer.bat.", complete: "Completar",
     target: "Aperturas elegidas", any: "Cualquier rival", opening: "Aperturas a practicar", all: "Marcar todas", nothing: "Desmarcar todas", noPick: "Marca al menos una apertura.", picked: n => `${n} aperturas marcadas: cada partida elige una al azar.`, case: "Caso a practicar", allCases: "Todos los casos", skip: "Empezar directamente en la bifurcación",
     side: "Juego con", w: "Las blancas", b: "Las negras", r: "Al azar", withW: "Con blancas", withB: "Con negras", source: "Ver la fuente",
     surprise: "Jugadas fuera del repertorio", s0: "Nunca", s1: "A veces (una partida de cada tres)", s2: "A menudo (dos partidas de cada tres)",
@@ -189,7 +224,7 @@ const T = {
     score: (l, c) => `Líneas terminadas: ${l}, ${c} sin errores`, gaps: n => `Por completar (${n})`, clear: "Vaciar la lista", noGaps: "Ninguna posición anotada.", white: "Tú", black: "Rival" },
 };
 // Raccourcis clavier, les mêmes dans les trois langues : [touche, bouton, texte affiché].
-const KEYS = [["i", "hint"], ["m", "solution"], ["p", "whyBtn"], ["r", "replay"], ["n", "new"], ["escape", "back", { fr: "Échap", en: "Esc", es: "Esc" }], ["arrowleft", "prev"], ["arrowright", "fwd"]];
+const KEYS = [["i", "hint"], ["m", "solution"], ["p", "whyBtn"], ["r", "replay"], ["n", "new"], ["escape", "back", { fr: "Échap", en: "Esc", es: "Esc" }], ["f", "lArrows"], ["arrowleft", "prev"], ["arrowright", "fwd"]];
 const LETTERS = { fr: { K: "R", Q: "D", R: "T", B: "F", N: "C" }, en: {}, es: { K: "R", Q: "D", R: "T", B: "A", N: "C" } };
 
 const $ = id => document.getElementById(id);
@@ -225,6 +260,19 @@ function book(epd) {
   }
   return out;
 }
+
+// Une position notée n'est plus à compléter dès que le répertoire y propose un coup.
+function toComplete(line) {
+  let epd = DATA.start;
+  for (const s of line) {
+    const next = Object.values(DATA.positions[epd]?.legal || {}).find(l => l[0] === s);
+    if (!next) return true;
+    epd = next[1];
+  }
+  const color = white(epd) ? "w" : "b";
+  return !Object.values(DATA.positions[epd]?.book || {}).some(e => Object.entries(e).some(([c, i]) => DATA.chapters[c].color === color && !i.bad));
+}
+gaps = gaps.filter(toComplete); store.set("gaps", gaps);
 
 /* ---------- Partie ---------- */
 // Au hasard, en favorisant ce qui a été le moins vu depuis l'ouverture de la page.
@@ -344,7 +392,72 @@ function explore(uci) {
     game.moves.splice(i, Infinity, { uci, san: s, from: game.epd, epd, white: white(game.epd) });
   }
   game.view = i === game.moves.length - 1 ? null : i;
+  render(); loadMoves();
+}
+// Ouverte par jouer.bat, la page peut demander les coups légaux de toute position et modifier le répertoire.
+const SERVER = location.protocol === "http:";
+async function loadMoves() {
+  const epd = game.epd;
+  if (!SERVER || DATA.positions[epd]) return true;
+  try {
+    const r = await fetch("/coups?epd=" + encodeURIComponent(epd));
+    if (!r.ok) throw 0;
+    DATA.positions[epd] ||= { ...(await r.json()), book: {}, outside: true };
+    if (mode === "explore" && game.epd === epd) render();
+    return true;
+  } catch { $("addError").textContent = t().offline; return false; }
+}
+// Ouvre une ligne (coups en notation anglaise) dans l'explorateur, tournée vers le camp « color ».
+async function openLine(line, color) {
+  mode = "explore"; store.set("mode", mode);
+  if (color) { $("exploreSide").value = color; store.set("exploreSide", color); }
+  labels(); newGame();
+  const opened = game;
+  for (const s of line) {
+    const hit = Object.entries(DATA.positions[game.epd]?.legal || {}).find(([, l]) => l[0] === s);
+    if (!hit) break;
+    game.moves.push({ uci: hit[0], san: s, from: game.epd, epd: hit[1][1], white: white(game.epd) });
+    game.epd = hit[1][1];
+    if (!await loadMoves()) break;
+    if (game !== opened) return; // une autre partie a commencé entre-temps
+  }
   render();
+}
+async function change(path, body) {
+  $("addError").textContent = "";
+  try {
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) { $("addError").textContent = (await r.json()).error; return; }
+  } catch { $("addError").textContent = t().offline; return; }
+  // Le serveur reconstruit la page ; on y rouvre la même ligne.
+  sessionStorage.setItem("chess-gym.line", JSON.stringify(shownLine().map(m => m.san)));
+  location.reload();
+}
+const shownLine = () => game.moves.slice(0, (game.view ?? game.moves.length - 1) + 1);
+const infosFor = (m, color) => Object.entries(DATA.positions[m.from]?.book[m.uci] || {}).filter(([c]) => DATA.chapters[c].color === color);
+let addKey = null, addColor = null;
+// Propose d'ajouter la ligne affichée quand elle contient un coup nouveau pour ce répertoire.
+function drawAdd() {
+  const L = t(), line = mode === "explore" ? shownLine() : [], last = line.at(-1), side = $("exploreSide").value;
+  const color = !last ? "w" : side === "a" ? (last.white ? "w" : "b") : side;
+  const from = line.findIndex(m => !infosFor(m, color).some(([, i]) => !i.bad));
+  const show = SERVER && from >= 0, key = show ? [lang, color, ...line.map(m => m.uci)].join() : null;
+  $("add").hidden = !show && !$("addError").textContent;
+  if (key === addKey) return;
+  addKey = key; addColor = color; $("addError").textContent = ""; $("add").hidden = !show;
+  if (!show) return;
+  const isMine = last.white === (color === "w");
+  const bad = line.find(m => m.white === (color === "w") && infosFor(m, color).length && infosFor(m, color).every(([, i]) => i.bad));
+  $("addLine").textContent = lineText(line.map(m => m.san));
+  $("addForm").hidden = !isMine || !!bad;
+  $("addNote").textContent = bad ? L.addBad(san(bad.san)) : isMine ? L.addAll : L.addMine;
+  $("addSave").textContent = color === "w" ? L.addW : L.addB;
+  // Ouvertures qui passent par le dernier coup connu, puis une nouvelle.
+  const known = from ? infosFor(line[from - 1], color).filter(([, i]) => !i.bad).map(([c]) => +c) : [];
+  $("addTo").replaceChildren(...known.map(c => new Option(DATA.chapters[c].name, c)), new Option(L.newOpening, "new"));
+  $("addTo").value = known.length && known.length <= 3 ? known[0] : "new";
+  $("addName").value = L.myAdds; $("addWhy").value = "";
+  $("addNameRow").hidden = $("addTo").value !== "new";
 }
 // Coups du répertoire exploré dans la position, avec leur rôle pour chaque couleur ; les déconseillés à la fin.
 function exploreMoves() {
@@ -370,7 +483,10 @@ function drawExplorer(moves) {
       const info = infos.find(i => i.text) || infos[0];
       const where = infos.length > 3 ? L.among(infos.length) : infos.map(i => DATA.chapters[i.chapter].name).join(", ");
       const who = $("exploreSide").value === "a" ? `${color === "w" ? L.withW : L.withB} : ${L[role].toLowerCase()}` : L[role];
-      return [el("p", {}, el("strong", { textContent: who, className: role === "avoid" ? "bad" : "" }), ` (${where})`), ...(info.text ? explanation(info) : [])];
+      const own = infos.filter(i => i.own), s = DATA.positions[game.epd].legal[m.uci][0];
+      return [el("p", {}, el("strong", { textContent: who, className: role === "avoid" ? "bad" : "" }), ` (${where})`), ...(info.text ? explanation(info) : []),
+        ...own.map(i => el("p", {}, `${L.own}${own.length > 1 ? ` (${DATA.chapters[i.chapter].name})` : ""} `, ...(SERVER ? [el("button", { textContent: L.drop,
+          onclick: () => confirm(L.dropAsk(san(s))) && change("/retirer", { name: DATA.chapters[i.chapter].name, color, epd: game.epd, uci: m.uci }) })] : [])))];
     }))));
 }
 
@@ -400,12 +516,12 @@ function explainMove(m) {
 }
 function explanation(info) {
   const box = [];
-  box.push(el("p", { textContent: info?.text ? translate(info.text) : t().none }));
+  box.push(el("p", { textContent: info?.text ? translate(info.text) : info?.own ? t().ownNone : t().none }));
   if (info?.refutation?.length) {
     const parts = info.refutation.map(r => san(r.san) + (r.text ? ` (${translate(r.text).replace(/\.$/, "")})` : ""));
     box.push(el("p", { textContent: `${t().follow} : ${parts.join(", ")}.` }));
   }
-  if (info) box.push(videoLink(info));
+  if (info && !info.own) box.push(videoLink(info));
   return box;
 }
 function squares(epd) {
@@ -435,7 +551,7 @@ function drawBoard() {
     if (pcs[name]) sq.append(el("div", { className: "pc", innerHTML: DATA.pieces[pcs[name]] }));
     board.append(sq);
   }
-  const arrows = mode === "explore" ? exploreMoves().filter(m => !m.bad).map(m => m.uci) : myTurn() && game.hint === 2 ? game.hintMoves : [];
+  const arrows = mode === "explore" ? !$("arrows").checked ? [] : exploreMoves().filter(m => !m.bad).map(m => m.uci) : myTurn() && game.hint === 2 ? game.hintMoves : [];
   if (arrows.length) {
     const c = s => ["abcdefgh".indexOf(s[0]) * 10 + 5, (8 - s[1]) * 10 + 5].map(v => (flip ? 80 - v : v));
     const lines = arrows.map(u => {
@@ -458,10 +574,14 @@ function render() {
   const L = t(), last = game.moves.at(-1);
   let msg = L.wait, cls = "";
   const moves = exploring ? exploreMoves() : [];
-  drawExplorer(moves);
+  drawExplorer(moves); drawAdd();
   if (exploring) {
     if (moves.length) msg = white(game.epd) ? L.turnW : L.turnB;
-    else [msg, cls] = [DATA.positions[game.epd] ? L.end : L.outside, "warn"];
+    else {
+      const pos = DATA.positions[game.epd];
+      [msg, cls] = [pos?.mate ? L.mate : !pos || pos.outside ? L.outside : L.end, "warn"];
+      if (!pos && !SERVER) msg += " " + L.needServer;
+    }
   } else if (game.view !== null) msg = L.view;
   else if (game.state === "offbook") [msg, cls] = [L.off(numbered(number(game.moves.length - 1), last.white, last.san)), "warn"];
   else if (game.state === "done") [msg, cls] = [game.faults ? L.doneF(game.faults) : L.done, "good"];
@@ -470,7 +590,7 @@ function render() {
   $("status").textContent = msg; $("status").className = cls;
   $("hint").disabled = exploring || !myTurn() || game.hint > 0;
   $("solution").disabled = exploring || !myTurn() || game.hint === 2;
-  for (const id of ["hint", "solution", "whyBtn", "replay", "back", "score", "gapPanel"]) $(id).hidden = exploring;
+  for (const id of ["hint", "solution", "whyBtn", "replay", "back", "score"]) $(id).hidden = exploring;
   const at = game.view ?? game.moves.length - 1;
   $("prev").disabled = at < 0; $("fwd").disabled = game.view === null;
   $("whyBtn").disabled = exploring || at < 0;
@@ -493,7 +613,7 @@ function render() {
   else if (cur.bottom > box.bottom) $("moves").scrollTop += cur.bottom - box.bottom;
   else if (cur.top < box.top) $("moves").scrollTop -= box.top - cur.top;
   $("gapTitle").textContent = L.gaps(gaps.length);
-  $("gaps").replaceChildren(...(gaps.length ? gaps.map(g => el("li", { textContent: lineText(g) })) : [L.noGaps]));
+  $("gaps").replaceChildren(...(gaps.length ? gaps.map(g => el("li", {}, lineText(g), el("button", { textContent: L.complete, onclick: () => { openLine(g, g.length % 2 ? "b" : "w"); scrollTo(0, 0); } }))) : [L.noGaps]));
   $("gapClear").hidden = !gaps.length;
 }
 const described = i => ({ ...game.moves[i], number: number(i) });
@@ -593,7 +713,7 @@ function setChecked(ids, on) {
 }
 function labels() {
   const L = t(); document.documentElement.lang = lang;
-  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", mExplore: "explore", lExploreSide: "exploreSide", exploreNote: "exploreNote", lCase: "case", lSkip: "skip", lSurprise: "surprise", lSide: "side", anyNote: "anyNote", hint: "hint", solution: "solution", whyBtn: "why", back: "back", replay: "replay", new: mode === "explore" ? "restart" : "new", gapClear: "clear" })) $(id).textContent = L[k];
+  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", mExplore: "explore", lExploreSide: "exploreSide", exploreNote: "exploreNote", lArrows: "arrows", addTitle: "addTitle", lAddTo: "addTo", lAddName: "addName", lAddWhy: "addWhy", lCase: "case", lSkip: "skip", lSurprise: "surprise", lSide: "side", anyNote: "anyNote", hint: "hint", solution: "solution", whyBtn: "why", back: "back", replay: "replay", new: mode === "explore" ? "restart" : "new", gapClear: "clear" })) $(id).textContent = L[k];
   for (const [key, id, name] of KEYS) {
     if (id === "prev" || id === "fwd") continue;
     $(id).append(el("kbd", { textContent: name?.[lang] || key.toUpperCase(), ariaHidden: "true" }));
@@ -623,6 +743,13 @@ if (!DATA.chapters.some(c => c.color === "b")) { $("side").value = "w"; $("side"
 $("exploreSide").append(...["a", "w", "b"].map(v => new Option("", v)));
 $("exploreSide").value = store.get("exploreSide", "a");
 $("exploreSide").onchange = () => { store.set("exploreSide", $("exploreSide").value); game.color = $("exploreSide").value === "b" ? "b" : "w"; render(); };
+$("arrows").checked = store.get("arrows", true);
+$("arrows").onchange = () => { store.set("arrows", $("arrows").checked); render(); };
+$("addTo").onchange = () => { $("addNameRow").hidden = $("addTo").value !== "new"; };
+$("addSave").onclick = () => change("/ajouter", {
+  name: $("addTo").value === "new" ? $("addName").value : DATA.chapters[$("addTo").value].name,
+  color: addColor, moves: shownLine().map(m => m.uci), comment: $("addWhy").value,
+});
 const setMode = m => { mode = m; if (!checked.size) checked.add(0); store.set("mode", m); labels(); newGame(); };
 $("mTarget").onclick = () => setMode("target"); $("mAny").onclick = () => setMode("any"); $("mExplore").onclick = () => setMode("explore");
 $("case").onchange = $("skip").onchange = () => newGame();
@@ -630,9 +757,9 @@ $("side").onchange = () => { store.set("side", $("side").value); newGame(); };
 $("surprise").onchange = () => { store.set("surprise", +$("surprise").value); newGame(); };
 $("prev").onclick = () => step(-1); $("fwd").onclick = () => step(1);
 addEventListener("keydown", e => {
-  if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.("select")) return;
+  if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.("select, textarea, #addName")) return;
   const hit = KEYS.find(k => k[0] === e.key.toLowerCase()), arrow = e.key.startsWith("Arrow");
-  if (!hit || (e.repeat && !arrow) || (arrow && e.target.closest?.(".scroll"))) return;
+  if (!hit || (e.repeat && !arrow) || (arrow && e.target.closest?.(".scroll")) || !$(hit[1]).offsetParent) return;
   e.preventDefault(); $(hit[1]).click();
 });
 // Une liste gardant le focus capterait les touches : on le rend après chaque choix.
@@ -647,6 +774,8 @@ $("replay").onclick = () => {
 };
 $("gapClear").onclick = () => { gaps = []; store.set("gaps", gaps); render(); };
 labels(); newGame();
+const reopen = sessionStorage.getItem("chess-gym.line");
+if (reopen) { sessionStorage.removeItem("chess-gym.line"); openLine(JSON.parse(reopen)); }
 </script>
 </body>
 </html>
