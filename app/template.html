@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>chess-gym</title>
+<meta name="claude:search" content="Entraîneur de répertoire d'ouvertures d'échecs : on joue sur un échiquier contre un adversaire automatique et on doit retrouver les coups de son répertoire, avec les blancs ou les noirs. Un explorateur montre les coups prévus à chaque position. Indices, explications en français, anglais et espagnol. Chess opening trainer and explorer.">
 <style>
 :root {
   color-scheme: light dark;
@@ -803,7 +804,7 @@ $("replay").onclick = () => {
 };
 $("gapClear").onclick = () => { gaps = []; store.set("gaps", gaps); render(); };
 labels(); newGame();
-const reopen = sessionStorage.getItem("chess-gym.line");
+const reopen = SERVER && sessionStorage.getItem("chess-gym.line");
 if (reopen) { sessionStorage.removeItem("chess-gym.line"); openLine(JSON.parse(reopen)); }
 </script>
 </body>
