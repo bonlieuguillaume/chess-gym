@@ -41,6 +41,7 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 24px; ma
 .co.f { right: 4px; bottom: 0; } .co.r { left: 4px; top: 0; }
 #arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
 #status { min-height: 3.2em; margin: 12px 0 0; font-weight: 600; }
+#status.tour { border: 2px solid var(--accent); border-radius: 8px; padding: 12px 16px; font-size: 1.1rem; }
 #status.bad { color: var(--bad); } #status.warn { color: var(--warn); } #status.good { color: var(--accent); }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
 button, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
@@ -186,9 +187,10 @@ const OFF_BOOK_CHOICE = "stop";
 
 const T = {
   fr: { review: "Révision complète", reviewChapter: "Ouverture à réviser", reviewCase: "Partie à réviser", whole: "Toute l'ouverture", nextLine: "Variante suivante", reset: "Repartir de zéro", resetAsk: "Clique encore pour effacer la progression",
-    lines: n => `${n} variante${n > 1 ? "s" : ""}`, fromStart: "Rejouer chaque variante depuis le début", reviewNote: "Sans cette case, chaque variante commence là où elle diffère des précédentes. Les coups ratés sont reposés à la fin. Ta progression est gardée : tu peux t'arrêter et reprendre quand tu veux.",
+    lines: n => `${n} variante${n > 1 ? "s" : ""}`, fromStart: "Rejouer chaque variante depuis le début", reviewNote: "Sans cette case, chaque variante commence là où elle diffère des précédentes. Les coups ratés sont reposés à la fin, en jouant leur variante jusqu'au bout. Ta progression est gardée : tu peux t'arrêter et reprendre quand tu veux.",
     progress: (d, n, m) => `${d} sur ${n} variante${n > 1 ? "s" : ""}` + (m ? ` · ${m} coup${m > 1 ? "s" : ""} à revoir` : ""), again: n => `Il reste ${n} coup${n > 1 ? "s" : ""} raté${n > 1 ? "s" : ""} à revoir.`,
-    lineDone: "Variante terminée sans faute. La suivante arrive…", lineDoneF: "Variante terminée. Relis l'explication si besoin, puis passe à la suivante.", reviewed: "Révision terminée : tu as joué toutes les variantes.",
+    lineDone: "Variante terminée sans faute. La suivante arrive…", lineDoneF: "Variante terminée. Relis l'explication si besoin, puis passe à la suivante.", tour: (n, m) => `Tu as fait le tour ${n > 1 ? `des ${n} variantes` : "de la variante"} ! Il ne reste qu'à repasser sur ${m > 1 ? `les ${m} coups que tu as ratés` : "le coup que tu as raté"}.`, tourStart: "Revoir mes erreurs", errors: "Tour des erreurs", nextError: "Erreur suivante", errorDone: "Coup retrouvé.", errorAgain: "Encore raté : ce coup reviendra.",
+    reviewed: "Révision terminée : tu as joué toutes les variantes.",
     already: m => `${m} est bon, mais déjà révisé. Trouve l'autre coup prévu dans cette position.`, elsewhere: (m, o) => `${m} est un bon coup de ton répertoire, mais dans « ${o} ». Joue celui de l'ouverture révisée.`,
     explore: "Explorer", exploreSide: "Répertoire à explorer", a: "Les deux", restart: "Revenir au début",
     exploreNote: "Joue les coups des deux camps, sur l'échiquier ou en cliquant dans la liste. Reviens en arrière avec ← pour essayer une autre branche.",
@@ -212,9 +214,10 @@ const T = {
     none: "Pas d'explication dans la source pour ce coup.", video: "Voir ce passage de la vidéo", follow: "La suite", untranslated: "",
     score: (l, c) => `Lignes terminées : ${l}, dont ${c} sans faute`, gaps: n => `À compléter (${n})`, clear: "Vider la liste", noGaps: "Aucune position notée.", white: "Toi", black: "Adversaire" },
   en: { review: "Full review", reviewChapter: "Opening to review", reviewCase: "Part to review", whole: "The whole opening", nextLine: "Next line", reset: "Start over", resetAsk: "Click again to erase the progress",
-    lines: n => `${n} line${n > 1 ? "s" : ""}`, fromStart: "Replay each line from the start", reviewNote: "Without this box, each line starts where it differs from the previous ones. Missed moves are asked again at the end. Your progress is kept: you can stop and come back whenever you like.",
+    lines: n => `${n} line${n > 1 ? "s" : ""}`, fromStart: "Replay each line from the start", reviewNote: "Without this box, each line starts where it differs from the previous ones. Missed moves are asked again at the end, playing their line to its end. Your progress is kept: you can stop and come back whenever you like.",
     progress: (d, n, m) => `${d} of ${n} line${n > 1 ? "s" : ""}` + (m ? ` · ${m} move${m > 1 ? "s" : ""} to go over again` : ""), again: n => `${n} missed move${n > 1 ? "s" : ""} left to go over.`,
-    lineDone: "Line completed without a mistake. Here comes the next one…", lineDoneF: "Line completed. Read the explanation again if needed, then go to the next one.", reviewed: "Review complete: you have played every line.",
+    lineDone: "Line completed without a mistake. Here comes the next one…", lineDoneF: "Line completed. Read the explanation again if needed, then go to the next one.", tour: (n, m) => `You have been through ${n > 1 ? `all ${n} lines` : "the line"}! All that is left is to go over the ${m > 1 ? `${m} moves` : "move"} you missed.`, tourStart: "Go over my mistakes", errors: "Going over mistakes", nextError: "Next mistake", errorDone: "Move found.", errorAgain: "Missed again: this move will come back.",
+    reviewed: "Review complete: you have played every line.",
     already: m => `${m} is good, but already reviewed. Find the other move planned in this position.`, elsewhere: (m, o) => `${m} is a good move from your repertoire, but in "${o}". Play the one from the opening under review.`,
     explore: "Explore", exploreSide: "Repertoire to explore", a: "Both", restart: "Back to the start",
     exploreNote: "Play the moves for both sides, on the board or by clicking in the list. Go back with ← to try another branch.",
@@ -238,9 +241,10 @@ const T = {
     none: "The source gives no explanation for this move.", video: "Watch this part of the video", follow: "What follows", untranslated: "(not translated yet) ",
     score: (l, c) => `Lines completed: ${l}, ${c} without a mistake`, gaps: n => `To complete (${n})`, clear: "Clear the list", noGaps: "No position saved.", white: "You", black: "Opponent" },
   es: { review: "Repaso completo", reviewChapter: "Apertura a repasar", reviewCase: "Parte a repasar", whole: "Toda la apertura", nextLine: "Variante siguiente", reset: "Empezar de cero", resetAsk: "Haz clic otra vez para borrar el progreso",
-    lines: n => `${n} variante${n > 1 ? "s" : ""}`, fromStart: "Repetir cada variante desde el principio", reviewNote: "Sin esta casilla, cada variante empieza donde se distingue de las anteriores. Las jugadas falladas se repiten al final. Tu progreso se guarda: puedes parar y seguir cuando quieras.",
+    lines: n => `${n} variante${n > 1 ? "s" : ""}`, fromStart: "Repetir cada variante desde el principio", reviewNote: "Sin esta casilla, cada variante empieza donde se distingue de las anteriores. Las jugadas falladas se repiten al final, jugando su variante hasta el final. Tu progreso se guarda: puedes parar y seguir cuando quieras.",
     progress: (d, n, m) => `${d} de ${n} variante${n > 1 ? "s" : ""}` + (m ? ` · ${m} jugada${m > 1 ? "s" : ""} por repasar` : ""), again: n => `Queda${n > 1 ? "n" : ""} ${n} jugada${n > 1 ? "s" : ""} fallada${n > 1 ? "s" : ""} por repasar.`,
-    lineDone: "Variante terminada sin errores. Ahora viene la siguiente…", lineDoneF: "Variante terminada. Relee la explicación si hace falta y pasa a la siguiente.", reviewed: "Repaso terminado: has jugado todas las variantes.",
+    lineDone: "Variante terminada sin errores. Ahora viene la siguiente…", lineDoneF: "Variante terminada. Relee la explicación si hace falta y pasa a la siguiente.", tour: (n, m) => `¡Has recorrido ${n > 1 ? `las ${n} variantes` : "la variante"}! Solo queda repasar ${m > 1 ? `las ${m} jugadas que has fallado` : "la jugada que has fallado"}.`, tourStart: "Repasar mis errores", errors: "Repaso de errores", nextError: "Error siguiente", errorDone: "Jugada encontrada.", errorAgain: "Fallada otra vez: esta jugada volverá.",
+    reviewed: "Repaso terminado: has jugado todas las variantes.",
     already: m => `${m} es buena, pero ya está repasada. Encuentra la otra jugada prevista en esta posición.`, elsewhere: (m, o) => `${m} es una buena jugada de tu repertorio, pero en «${o}». Haz la de la apertura que repasas.`,
     explore: "Explorar", exploreSide: "Repertorio a explorar", a: "Los dos", restart: "Volver al inicio",
     exploreNote: "Haz las jugadas de los dos bandos, en el tablero o con un clic en la lista. Retrocede con ← para probar otra rama.",
@@ -353,6 +357,13 @@ function leading(g, todo) {
   return ok;
 }
 const useful = (g, epd, todo, ok) => { const n = g.nodes.get(epd); return n ? n.moves.filter(m => (n.mine && todo.has(m.key)) || ok.has(m.to)) : []; };
+// Coups à jouer ou à attendre dans la ligne en cours. Pendant le tour des erreurs, la variante va jusqu'au
+// bout même quand il n'y a plus rien à revoir (sauf si la position s'est déjà présentée : on tournerait en rond).
+function choices(r, epd = game.epd) {
+  const wanted = useful(r.g, epd, r.todo, r.ok);
+  if (wanted.length || game.firstTour || game.moves.some(m => m.from === epd)) return wanted;
+  return r.g.nodes.get(epd)?.moves || [];
+}
 function countLines(g, todo) {
   todo = new Set(todo);
   let lines = 0;
@@ -369,13 +380,14 @@ function reviewState() {
   const g = graph(chapter, only ? [...c.cases.path, only] : []);
   const saved = progress[c.name] ||= { seen: [], missed: [] }, seen = new Set(saved.seen), missed = new Set(saved.missed);
   const fresh = g.items.filter(i => !seen.has(i)), again = g.items.filter(i => missed.has(i));
-  const todo = new Set(fresh.length ? fresh : again);
+  const todo = new Set(fresh.length ? fresh : game?.firstTour ? [] : again); // la dernière variante s'arrête avant le tour des erreurs
   return { chapter, c, only, g, saved, fresh, again, todo, ok: leading(g, todo) };
 }
 function newReviewLine() {
   clearTimeout(timer);
+  if (game) game.firstTour = false;
   const r = reviewState();
-  game = { color: r.c.color, chapter: r.chapter, epd: DATA.start, moves: [], faults: 0, missed: false, hint: 0, state: "play", view: null, sel: null, only: null, cases: null, why: null, forced: null, surpriseAt: -1, oppPly: 0, msg: null };
+  game = { firstTour: r.fresh.length > 0, color: r.c.color, chapter: r.chapter, epd: DATA.start, moves: [], faults: 0, missed: false, hint: 0, state: "play", view: null, sel: null, only: null, cases: null, why: null, forced: null, surpriseAt: -1, oppPly: 0, msg: null };
   if (!r.todo.size) { game.state = "reviewed"; return render(); }
   // Avance sans rien demander jusqu'au premier coup à réviser, en laissant l'adversaire jouer le dernier.
   const path = [], seen = new Set();
@@ -401,7 +413,11 @@ function drawReview() {
   $("reviewBar").firstElementChild.style.width = (r.g.total ? 100 * done / r.g.total : 100) + "%";
   $("reviewText").textContent = L.progress(done, r.g.total, r.again.length);
   $("reviewReset").disabled = !r.g.items.some(i => r.saved.seen.includes(i));
-  $("new").disabled = !r.todo.size;
+  // Les deux temps de la révision : toutes les variantes, puis les erreurs.
+  const errors = !r.fresh.length && r.again.length > 0;
+  if (errors && !game.firstTour) $("reviewText").textContent = `${L.errors} · ${L.again(r.again.length)}`;
+  $("new").firstChild.textContent = !errors ? L.nextLine : game.firstTour ? L.tourStart : L.nextError;
+  $("new").disabled = !r.fresh.length && !r.again.length;
 }
 function fillReview() {
   const L = t(), keep = $("reviewChapter").value || String(Math.max(0, DATA.chapters.findIndex(c => c.name === store.get("reviewChapter", "")))), kept = $("reviewCase").value;
@@ -462,11 +478,12 @@ function next() {
   const replies = book(game.epd).filter(m => !m.bad);
   if (mode === "review") {
     const r = reviewState();
-    if (!r.ok.has(game.epd)) {
+    if (!choices(r).length) {
       finish(); render();
       // Sans faute, on enchaîne ; sinon on laisse le temps de relire.
-      if (!game.faults && r.todo.size) timer = setTimeout(newGame, 1600);
-      else if (!r.todo.size) { game.state = "reviewed"; render(); }
+      const left = r.fresh.length || r.again.length, tour = game.firstTour && !r.fresh.length;
+      if (!game.faults && left && !tour) timer = setTimeout(newGame, 1600);
+      else if (!left) { game.state = "reviewed"; render(); }
       return;
     }
   }
@@ -490,7 +507,7 @@ function opponent() {
     }
     if (!uci) {
       if (!replies.length) { finish(); return render(); }
-      if (mode === "review") { const r = reviewState(); uci = useful(r.g, game.epd, r.todo, r.ok)[0].uci; }
+      if (mode === "review") { const r = reviewState(); uci = choices(r)[0].uci; }
       else if (game.only && game.epd === game.cases.epd) uci = game.only;
       else {
         // D'abord les coups de l'ouverture tirée au sort, tant qu'on y est encore.
@@ -519,7 +536,7 @@ function play(from, to) {
   if (mode === "explore") return explore(uci);
   const b = book(game.epd).find(m => m.uci === uci), s = pos.legal[uci][0];
   if (b && !b.bad && mode === "review") {
-    const r = reviewState(), wanted = useful(r.g, game.epd, r.todo, r.ok);
+    const wanted = choices(reviewState());
     // Deux bons coups dans cette position : chacun doit être joué une fois.
     if (!wanted.some(m => m.uci === uci)) { game.msg = { cls: "warn", key: "already", san: s }; game.why = null; return render(); }
     recordReview(uci);
@@ -540,7 +557,7 @@ const myTurn = () => mode === "explore" ? !!DATA.positions[game.epd] : game.stat
 // Niveau 1 : la pièce à jouer. Niveau 2 : le coup (ou les coups) et son explication.
 function hint(level) {
   let all = book(game.epd).filter(m => !m.bad);
-  if (mode === "review" && myTurn()) { const r = reviewState(), wanted = useful(r.g, game.epd, r.todo, r.ok); all = all.filter(b => wanted.some(m => m.uci === b.uci)); }
+  if (mode === "review" && myTurn()) { const wanted = choices(reviewState()); all = all.filter(b => wanted.some(m => m.uci === b.uci)); }
   if (!myTurn() || !all.length) return;
   fault(); game.hint = level;
   const sanOf = b => DATA.positions[game.epd].legal[b.uci][0];
@@ -782,11 +799,13 @@ function render() {
   else if (game.state === "reviewed") [msg, cls] = [L.reviewed, "good"];
   else if (game.state === "done" && mode === "review") {
     const r = reviewState();
-    [msg, cls] = [(game.faults ? L.lineDoneF : L.lineDone) + (r.fresh.length ? "" : " " + L.again(r.again.length)), "good"];
+    if (r.fresh.length) [msg, cls] = [game.faults ? L.lineDoneF : L.lineDone, "good"];
+    else if (game.firstTour) [msg, cls] = [L.tour(r.g.total, r.again.length), "good tour"];
+    else [msg, cls] = [`${game.faults ? L.errorAgain : L.errorDone} ${L.again(r.again.length)}`, game.faults ? "warn" : "good"];
   }
   else if (game.state === "done") [msg, cls] = [game.faults ? L.doneF(game.faults) : L.done, "good"];
   else if (game.msg) [msg, cls] = [messageText(), game.msg.cls];
-  else if (mine(game.epd)) msg = L.turn;
+  else if (mine(game.epd)) msg = mode === "review" && !game.firstTour ? `${L.errors}. ${L.turn}` : L.turn;
   $("status").textContent = msg; $("status").className = cls;
   $("hint").disabled = exploring || !myTurn() || game.hint > 0;
   $("solution").disabled = exploring || !myTurn() || game.hint === 2;
