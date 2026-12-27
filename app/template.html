@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>chess-gym</title>
-<meta name="claude:search" content="Entraîneur de répertoire d'ouvertures d'échecs : on joue sur un échiquier contre un adversaire automatique et on doit retrouver les coups de son répertoire, avec les blancs ou les noirs. Un explorateur montre les coups prévus à chaque position. Indices, explications en français, anglais et espagnol. Chess opening trainer and explorer.">
+<meta name="claude:search" content="Entraîneur de répertoire d'ouvertures d'échecs : on joue sur un échiquier contre un adversaire automatique et on doit retrouver les coups de son répertoire, avec les blancs ou les noirs. Un mode révision fait jouer toutes les variantes d'une ouverture. Un explorateur montre les coups prévus à chaque position. Indices, explications en français, anglais et espagnol. Chess opening trainer and explorer.">
 <style>
 :root {
   color-scheme: light dark;
@@ -53,7 +53,7 @@ button.main, button[aria-pressed="true"] { background: var(--accent); color: var
 kbd { font-family: inherit; font-size: .8rem; border: 1px solid currentColor; border-radius: 4px; padding: 2px 5px; margin-left: 6px; opacity: .65; }
 @media (hover: none) { kbd { display: none; } } /* pas de clavier sur téléphone */
 .nav { margin-bottom: 8px; } #prev, #fwd { flex: 1 1 72px; }
-.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .modes button { padding: 8px 4px; font-size: .9rem; }
 .book { max-height: 60vh; overflow: auto; }
 .book h2 { margin: 0; }
@@ -80,6 +80,8 @@ label.c { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
 textarea, #add input { display: block; width: 100%; margin-top: 4px; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
 #add p { margin: 0; } #add .note { margin-top: 12px; } #add .main { margin-top: 12px; width: 100%; } #error { color: var(--bad); }
 #gaps li { margin-bottom: 8px; } #gaps button { min-height: 32px; padding: 2px 10px; margin-left: 8px; }
+#reviewBar { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin-top: 16px; } #reviewBar i { display: block; height: 100%; background: var(--accent); }
+#reviewText { margin: 8px 0 0; font-weight: 600; } #reviewReset { margin-top: 12px; }
 .note { color: var(--soft); font-size: .9rem; margin: 12px 0 0; }
 #moves { display: grid; grid-template-columns: 2.2em 1fr 1fr; gap: 2px 4px; max-height: 210px; overflow: auto; margin-top: 12px; align-items: center; font-variant-numeric: tabular-nums; }
 #moves span { color: var(--soft); }
@@ -133,7 +135,7 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
       <p class="note" id="addNote"></p>
     </section>
     <section class="panel">
-      <div class="modes"><button id="mTarget"></button><button id="mAny"></button><button id="mExplore"></button></div>
+      <div class="modes"><button id="mTarget"></button><button id="mReview"></button><button id="mAny"></button><button id="mExplore"></button></div>
       <div id="targetOpts">
         <div class="list" id="chapters" role="group"></div>
         <p class="note" id="pickNote" role="status"></p>
@@ -144,6 +146,14 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
         <label class="f"><span id="lSide"></span><select id="side"></select></label>
         <label class="f"><span id="lSurprise"></span><select id="surprise"></select></label>
         <p class="note" id="anyNote"></p>
+      </div>
+      <div id="reviewOpts">
+        <label class="f"><span id="lReviewChapter"></span><select id="reviewChapter"></select></label>
+        <label class="f" id="reviewCaseRow"><span id="lReviewCase"></span><select id="reviewCase"></select></label>
+        <label class="c"><input type="checkbox" id="fromStart"><span id="lFromStart"></span></label>
+        <div id="reviewBar"><i></i></div><p id="reviewText"></p>
+        <p class="note" id="reviewNote"></p>
+        <button id="reviewReset"></button>
       </div>
       <div id="exploreOpts">
         <label class="f"><span id="lExploreSide"></span><select id="exploreSide"></select></label>
@@ -175,7 +185,12 @@ const OFF_BOOK = { stop: () => { game.state = "offbook"; saveGap(); } };
 const OFF_BOOK_CHOICE = "stop";
 
 const T = {
-  fr: { explore: "Explorer", exploreSide: "Répertoire à explorer", a: "Les deux", restart: "Revenir au début",
+  fr: { review: "Révision complète", reviewChapter: "Ouverture à réviser", reviewCase: "Partie à réviser", whole: "Toute l'ouverture", nextLine: "Variante suivante", reset: "Repartir de zéro", resetAsk: "Clique encore pour effacer la progression",
+    lines: n => `${n} variante${n > 1 ? "s" : ""}`, fromStart: "Rejouer chaque variante depuis le début", reviewNote: "Sans cette case, chaque variante commence là où elle diffère des précédentes. Les coups ratés sont reposés à la fin. Ta progression est gardée : tu peux t'arrêter et reprendre quand tu veux.",
+    progress: (d, n, m) => `${d} sur ${n} variante${n > 1 ? "s" : ""}` + (m ? ` · ${m} coup${m > 1 ? "s" : ""} à revoir` : ""), again: n => `Il reste ${n} coup${n > 1 ? "s" : ""} raté${n > 1 ? "s" : ""} à revoir.`,
+    lineDone: "Variante terminée sans faute. La suivante arrive…", lineDoneF: "Variante terminée. Relis l'explication si besoin, puis passe à la suivante.", reviewed: "Révision terminée : tu as joué toutes les variantes.",
+    already: m => `${m} est bon, mais déjà révisé. Trouve l'autre coup prévu dans cette position.`, elsewhere: (m, o) => `${m} est un bon coup de ton répertoire, mais dans « ${o} ». Joue celui de l'ouverture révisée.`,
+    explore: "Explorer", exploreSide: "Répertoire à explorer", a: "Les deux", restart: "Revenir au début",
     exploreNote: "Joue les coups des deux camps, sur l'échiquier ou en cliquant dans la liste. Reviens en arrière avec ← pour essayer une autre branche.",
     toPlay: "À jouer", reply: "Réponse adverse", avoid: "Déconseillé", among: n => `${n} ouvertures`, turnW: "Aux blancs de jouer.", turnB: "Aux noirs de jouer.",
     end: "Ton répertoire s'arrête ici.", outside: "Hors de ton répertoire.", mate: "Échec et mat.", needServer: "Lance jouer.bat pour continuer à jouer et compléter ton répertoire.",
@@ -196,7 +211,12 @@ const T = {
     off: m => `L'adversaire joue ${m} : ton répertoire ne couvre pas ce coup. La position est notée dans « À compléter ».`, view: "Tu regardes une position passée.",
     none: "Pas d'explication dans la source pour ce coup.", video: "Voir ce passage de la vidéo", follow: "La suite", untranslated: "",
     score: (l, c) => `Lignes terminées : ${l}, dont ${c} sans faute`, gaps: n => `À compléter (${n})`, clear: "Vider la liste", noGaps: "Aucune position notée.", white: "Toi", black: "Adversaire" },
-  en: { explore: "Explore", exploreSide: "Repertoire to explore", a: "Both", restart: "Back to the start",
+  en: { review: "Full review", reviewChapter: "Opening to review", reviewCase: "Part to review", whole: "The whole opening", nextLine: "Next line", reset: "Start over", resetAsk: "Click again to erase the progress",
+    lines: n => `${n} line${n > 1 ? "s" : ""}`, fromStart: "Replay each line from the start", reviewNote: "Without this box, each line starts where it differs from the previous ones. Missed moves are asked again at the end. Your progress is kept: you can stop and come back whenever you like.",
+    progress: (d, n, m) => `${d} of ${n} line${n > 1 ? "s" : ""}` + (m ? ` · ${m} move${m > 1 ? "s" : ""} to go over again` : ""), again: n => `${n} missed move${n > 1 ? "s" : ""} left to go over.`,
+    lineDone: "Line completed without a mistake. Here comes the next one…", lineDoneF: "Line completed. Read the explanation again if needed, then go to the next one.", reviewed: "Review complete: you have played every line.",
+    already: m => `${m} is good, but already reviewed. Find the other move planned in this position.`, elsewhere: (m, o) => `${m} is a good move from your repertoire, but in "${o}". Play the one from the opening under review.`,
+    explore: "Explore", exploreSide: "Repertoire to explore", a: "Both", restart: "Back to the start",
     exploreNote: "Play the moves for both sides, on the board or by clicking in the list. Go back with ← to try another branch.",
     toPlay: "Your move", reply: "Opponent's reply", avoid: "Not recommended", among: n => `${n} openings`, turnW: "White to move.", turnB: "Black to move.",
     end: "Your repertoire stops here.", outside: "Outside your repertoire.", mate: "Checkmate.", needServer: "Run jouer.bat to keep playing and complete your repertoire.",
@@ -217,7 +237,12 @@ const T = {
     off: m => `The opponent plays ${m}: your repertoire does not cover this move. The position is saved under "To complete".`, view: "You are looking at an earlier position.",
     none: "The source gives no explanation for this move.", video: "Watch this part of the video", follow: "What follows", untranslated: "(not translated yet) ",
     score: (l, c) => `Lines completed: ${l}, ${c} without a mistake`, gaps: n => `To complete (${n})`, clear: "Clear the list", noGaps: "No position saved.", white: "You", black: "Opponent" },
-  es: { explore: "Explorar", exploreSide: "Repertorio a explorar", a: "Los dos", restart: "Volver al inicio",
+  es: { review: "Repaso completo", reviewChapter: "Apertura a repasar", reviewCase: "Parte a repasar", whole: "Toda la apertura", nextLine: "Variante siguiente", reset: "Empezar de cero", resetAsk: "Haz clic otra vez para borrar el progreso",
+    lines: n => `${n} variante${n > 1 ? "s" : ""}`, fromStart: "Repetir cada variante desde el principio", reviewNote: "Sin esta casilla, cada variante empieza donde se distingue de las anteriores. Las jugadas falladas se repiten al final. Tu progreso se guarda: puedes parar y seguir cuando quieras.",
+    progress: (d, n, m) => `${d} de ${n} variante${n > 1 ? "s" : ""}` + (m ? ` · ${m} jugada${m > 1 ? "s" : ""} por repasar` : ""), again: n => `Queda${n > 1 ? "n" : ""} ${n} jugada${n > 1 ? "s" : ""} fallada${n > 1 ? "s" : ""} por repasar.`,
+    lineDone: "Variante terminada sin errores. Ahora viene la siguiente…", lineDoneF: "Variante terminada. Relee la explicación si hace falta y pasa a la siguiente.", reviewed: "Repaso terminado: has jugado todas las variantes.",
+    already: m => `${m} es buena, pero ya está repasada. Encuentra la otra jugada prevista en esta posición.`, elsewhere: (m, o) => `${m} es una buena jugada de tu repertorio, pero en «${o}». Haz la de la apertura que repasas.`,
+    explore: "Explorar", exploreSide: "Repertorio a explorar", a: "Los dos", restart: "Volver al inicio",
     exploreNote: "Haz las jugadas de los dos bandos, en el tablero o con un clic en la lista. Retrocede con ← para probar otra rama.",
     toPlay: "Tu jugada", reply: "Respuesta del rival", avoid: "No recomendable", among: n => `${n} aperturas`, turnW: "Juegan las blancas.", turnB: "Juegan las negras.",
     end: "Tu repertorio termina aquí.", outside: "Fuera de tu repertorio.", mate: "Jaque mate.", needServer: "Ejecuta jouer.bat para seguir jugando y completar tu repertorio.",
@@ -263,7 +288,7 @@ const names = store.get("openings", []);
 const checked = new Set(DATA.chapters.flatMap((c, i) => (names.includes(c.name) ? [i] : [])));
 if (!checked.size) checked.add(0);
 // Les ouvertures acceptées dans la partie en cours : toutes celles de ma couleur, ou celles cochées.
-const chapterOn = c => DATA.chapters[c].color === game.color && (game.chapter === null || c === game.chapter || checked.has(c));
+const chapterOn = c => mode === "review" ? c === game.chapter : DATA.chapters[c].color === game.color && (game.chapter === null || c === game.chapter || checked.has(c));
 // Coups du répertoire dans une position, limités aux ouvertures travaillées.
 function book(epd) {
   const out = [];
@@ -290,6 +315,113 @@ function toComplete(line) {
 }
 gaps = gaps.filter(toComplete); store.set("gaps", gaps);
 
+/* ---------- Révision complète ---------- */
+// À réviser : chaque coup que je dois jouer dans l'ouverture, une fois par position. Deux ordres de coups
+// qui mènent à la même position ne la font donc pas répéter. Une « variante » est un chemin qui apporte
+// au moins un coup nouveau. La progression garde les coups vus et ceux ratés, par nom d'ouverture.
+const progress = store.get("review", {});
+const graphs = {};
+const item = (epd, uci) => epd + " " + uci;
+// Positions de l'ouverture, avec leurs coups dans l'ordre du répertoire. « lead » : coups imposés avant
+// la partie à réviser ; ils y mènent sans en faire partie.
+function graph(chapter, lead = []) {
+  const key = [chapter, ...lead].join();
+  if (graphs[key]) return graphs[key];
+  const color = DATA.chapters[chapter].color, nodes = new Map(), order = [];
+  let root = DATA.start;
+  const before = lead.map(uci => { const from = root; root = DATA.positions[from].legal[uci][1]; return [from, { uci, to: root, key: item(from, uci) }]; });
+  (function walk(epd) {
+    const moves = Object.entries(DATA.positions[epd]?.book || {}).filter(([, e]) => e[chapter] && !e[chapter].bad)
+      .map(([uci]) => ({ uci, to: DATA.positions[epd].legal[uci][1], key: item(epd, uci) }));
+    nodes.set(epd, { mine: (white(epd) ? "w" : "b") === color, moves });
+    for (const m of moves) if (!nodes.has(m.to)) walk(m.to);
+    order.push(epd);
+  })(root);
+  const items = order.flatMap(e => (nodes.get(e).mine ? nodes.get(e).moves.map(m => m.key) : []));
+  for (const [from, move] of before.reverse()) { nodes.set(from, { mine: (white(from) ? "w" : "b") === color, moves: [move] }); order.push(from); }
+  const g = graphs[key] = { nodes, order, root: DATA.start, items };
+  g.total = countLines(g, new Set(items));
+  return g;
+}
+// Positions depuis lesquelles il reste au moins un coup de « todo » à jouer.
+function leading(g, todo) {
+  const ok = new Set();
+  for (let more = true; more;) {
+    more = false;
+    for (const e of g.order) if (!ok.has(e) && useful(g, e, todo, ok).length) { ok.add(e); more = true; }
+  }
+  return ok;
+}
+const useful = (g, epd, todo, ok) => { const n = g.nodes.get(epd); return n ? n.moves.filter(m => (n.mine && todo.has(m.key)) || ok.has(m.to)) : []; };
+function countLines(g, todo) {
+  todo = new Set(todo);
+  let lines = 0;
+  while (todo.size) {
+    const ok = leading(g, todo), before = todo.size, seen = new Set();
+    for (let epd = g.root, m; !seen.has(epd) && (m = useful(g, epd, todo, ok)[0]); epd = m.to) { seen.add(epd); todo.delete(m.key); }
+    if (todo.size === before) break;
+    lines++;
+  }
+  return lines;
+}
+function reviewState() {
+  const chapter = +$("reviewChapter").value, c = DATA.chapters[chapter], only = c.cases && $("reviewCase").value;
+  const g = graph(chapter, only ? [...c.cases.path, only] : []);
+  const saved = progress[c.name] ||= { seen: [], missed: [] }, seen = new Set(saved.seen), missed = new Set(saved.missed);
+  const fresh = g.items.filter(i => !seen.has(i)), again = g.items.filter(i => missed.has(i));
+  const todo = new Set(fresh.length ? fresh : again);
+  return { chapter, c, only, g, saved, fresh, again, todo, ok: leading(g, todo) };
+}
+function newReviewLine() {
+  clearTimeout(timer);
+  const r = reviewState();
+  game = { color: r.c.color, chapter: r.chapter, epd: DATA.start, moves: [], faults: 0, missed: false, hint: 0, state: "play", view: null, sel: null, only: null, cases: null, why: null, forced: null, surpriseAt: -1, oppPly: 0, msg: null };
+  if (!r.todo.size) { game.state = "reviewed"; return render(); }
+  // Avance sans rien demander jusqu'au premier coup à réviser, en laissant l'adversaire jouer le dernier.
+  const path = [], seen = new Set();
+  if (!$("fromStart").checked) for (let epd = r.g.root, m; !seen.has(epd) && (m = useful(r.g, epd, r.todo, r.ok)[0]); epd = m.to) {
+    seen.add(epd);
+    if (r.g.nodes.get(epd).mine && useful(r.g, epd, r.todo, r.ok).some(x => r.todo.has(x.key))) break;
+    path.push(m.uci);
+  }
+  if (path.length && mine(r.g.root) === (path.length % 2 === 0)) path.pop();
+  for (const u of path) push(u);
+  next();
+}
+// Note le coup trouvé ; raté ou aidé, il sera reposé une fois toutes les variantes vues.
+function recordReview(uci) {
+  const { saved, fresh } = reviewState(), key = item(game.epd, uci), drop = saved.missed.indexOf(key);
+  if (!saved.seen.includes(key)) saved.seen.push(key);
+  if (game.missed) { if (drop < 0) saved.missed.push(key); }
+  else if (drop >= 0 && !fresh.length) saved.missed.splice(drop, 1);
+  store.set("review", progress);
+}
+function drawReview() {
+  const L = t(), r = reviewState(), left = countLines(r.g, new Set(r.fresh)), done = Math.max(0, r.g.total - left);
+  $("reviewBar").firstElementChild.style.width = (r.g.total ? 100 * done / r.g.total : 100) + "%";
+  $("reviewText").textContent = L.progress(done, r.g.total, r.again.length);
+  $("reviewReset").disabled = !r.g.items.some(i => r.saved.seen.includes(i));
+  $("new").disabled = !r.todo.size;
+}
+function fillReview() {
+  const L = t(), keep = $("reviewChapter").value || String(Math.max(0, DATA.chapters.findIndex(c => c.name === store.get("reviewChapter", "")))), kept = $("reviewCase").value;
+  $("reviewChapter").replaceChildren(...["w", "b"].map(color => {
+    const group = el("optgroup", { label: color === "w" ? L.withW : L.withB });
+    DATA.chapters.forEach((c, i) => { if (c.color === color) group.append(new Option(`${c.name} (${L.lines(graph(i).total)})`, i)); });
+    return group;
+  }).filter(g => g.children.length));
+  $("reviewChapter").value = keep;
+  const chapter = +$("reviewChapter").value, c = DATA.chapters[chapter].cases;
+  $("reviewCase").replaceChildren(new Option(`${L.whole} (${L.lines(graph(chapter).total)})`, ""));
+  for (const u of c?.moves || []) {
+    const s = DATA.positions[c.epd].legal[u][0], n = graph(chapter, [...c.path, u]).total;
+    if (n) $("reviewCase").add(new Option(`${numbered(c.number, white(c.epd), s)} (${L.lines(n)})`, u));
+  }
+  $("reviewCase").value = kept; if ($("reviewCase").selectedIndex < 0) $("reviewCase").value = "";
+  $("reviewCaseRow").hidden = $("reviewCase").options.length < 3;
+  $("reviewReset").textContent = L.reset; delete $("reviewReset").dataset.sure;
+}
+
 /* ---------- Partie ---------- */
 // Au hasard, en favorisant ce qui a été le moins vu depuis l'ouverture de la page.
 function pickLeastSeen(items, key) {
@@ -298,6 +430,7 @@ function pickLeastSeen(items, key) {
   return items.find((_, i) => (r -= w[i]) <= 0) ?? items[0];
 }
 function newGame(forced, color, chapter = null) {
+  if (mode === "review") return newReviewLine();
   if (mode === "target") {
     if (chapter === null) {
       if (!checked.size) return;
@@ -327,6 +460,16 @@ function push(uci) {
 }
 function next() {
   const replies = book(game.epd).filter(m => !m.bad);
+  if (mode === "review") {
+    const r = reviewState();
+    if (!r.ok.has(game.epd)) {
+      finish(); render();
+      // Sans faute, on enchaîne ; sinon on laisse le temps de relire.
+      if (!game.faults && r.todo.size) timer = setTimeout(newGame, 1600);
+      else if (!r.todo.size) { game.state = "reviewed"; render(); }
+      return;
+    }
+  }
   if (mine(game.epd)) {
     if (!replies.length) finish();
     return render();
@@ -347,7 +490,8 @@ function opponent() {
     }
     if (!uci) {
       if (!replies.length) { finish(); return render(); }
-      if (game.only && game.epd === game.cases.epd) uci = game.only;
+      if (mode === "review") { const r = reviewState(); uci = useful(r.g, game.epd, r.todo, r.ok)[0].uci; }
+      else if (game.only && game.epd === game.cases.epd) uci = game.only;
       else {
         // D'abord les coups de l'ouverture tirée au sort, tant qu'on y est encore.
         const drawn = replies.filter(u => { const e = pos.book[u][game.chapter]; return e && !e.bad; });
@@ -374,11 +518,17 @@ function play(from, to) {
   if (!uci) return render();
   if (mode === "explore") return explore(uci);
   const b = book(game.epd).find(m => m.uci === uci), s = pos.legal[uci][0];
+  if (b && !b.bad && mode === "review") {
+    const r = reviewState(), wanted = useful(r.g, game.epd, r.todo, r.ok);
+    // Deux bons coups dans cette position : chacun doit être joué une fois.
+    if (!wanted.some(m => m.uci === uci)) { game.msg = { cls: "warn", key: "already", san: s }; game.why = null; return render(); }
+    recordReview(uci);
+  }
   if (b && !b.bad) { game.msg = null; game.why = null; push(uci); return next(); }
   // Bon coup, mais d'une autre ouverture que celle qu'on travaille : signalé, sans compter de faute.
   const other = Object.entries(pos.book[uci] || {}).find(([c, i]) => !chapterOn(+c) && !i.bad);
   if (!b && other) {
-    game.msg = { cls: "warn", key: "other", san: s, opening: DATA.chapters[other[0]].name }; game.why = null;
+    game.msg = { cls: "warn", key: mode === "review" ? "elsewhere" : "other", san: s, opening: DATA.chapters[other[0]].name }; game.why = null;
     return render();
   }
   fault();
@@ -389,7 +539,8 @@ function play(from, to) {
 const myTurn = () => mode === "explore" ? !!DATA.positions[game.epd] : game.state === "play" && game.view === null && mine(game.epd);
 // Niveau 1 : la pièce à jouer. Niveau 2 : le coup (ou les coups) et son explication.
 function hint(level) {
-  const all = book(game.epd).filter(m => !m.bad);
+  let all = book(game.epd).filter(m => !m.bad);
+  if (mode === "review" && myTurn()) { const r = reviewState(), wanted = useful(r.g, game.epd, r.todo, r.ok); all = all.filter(b => wanted.some(m => m.uci === b.uci)); }
   if (!myTurn() || !all.length) return;
   fault(); game.hint = level;
   const sanOf = b => DATA.positions[game.epd].legal[b.uci][0];
@@ -628,6 +779,11 @@ function render() {
     }
   } else if (game.view !== null) msg = L.view;
   else if (game.state === "offbook") [msg, cls] = [L.off(numbered(number(game.moves.length - 1), last.white, last.san)), "warn"];
+  else if (game.state === "reviewed") [msg, cls] = [L.reviewed, "good"];
+  else if (game.state === "done" && mode === "review") {
+    const r = reviewState();
+    [msg, cls] = [(game.faults ? L.lineDoneF : L.lineDone) + (r.fresh.length ? "" : " " + L.again(r.again.length)), "good"];
+  }
   else if (game.state === "done") [msg, cls] = [game.faults ? L.doneF(game.faults) : L.done, "good"];
   else if (game.msg) [msg, cls] = [messageText(), game.msg.cls];
   else if (mine(game.epd)) msg = L.turn;
@@ -635,11 +791,13 @@ function render() {
   $("hint").disabled = exploring || !myTurn() || game.hint > 0;
   $("solution").disabled = exploring || !myTurn() || game.hint === 2;
   for (const id of ["hint", "solution", "whyBtn", "replay", "back", "score"]) $(id).hidden = exploring;
+  $("replay").hidden = exploring || mode === "review";
+  if (mode === "review") drawReview();
   const at = game.view ?? game.moves.length - 1;
   $("prev").disabled = at < 0; $("fwd").disabled = game.view === null;
   $("whyBtn").disabled = exploring || at < 0;
   $("back").disabled = exploring || game.view === null;
-  $("replay").disabled = exploring || !game.moves.some(m => !m.mine);
+  $("replay").disabled = exploring || mode === "review" || !game.moves.some(m => !m.mine);
   $("why").replaceChildren(...(game.why ? [].concat(game.why).flatMap(explainMove) : []));
   $("whyPanel").hidden = !game.why;
   $("score").textContent = L.score(score.lines, score.clean);
@@ -661,7 +819,10 @@ function render() {
   $("gapClear").hidden = !gaps.length;
 }
 const described = i => ({ ...game.moves[i], number: number(i) });
+// Regarder un coup ou une explication retient la variante suivante, qui sinon arrive toute seule.
+const stay = () => { if (mode === "review" && game.state === "done") clearTimeout(timer); };
 function show(i) {
+  stay();
   game.view = i === game.moves.length - 1 ? null : i; game.sel = null;
   game.why = described(i); render();
 }
@@ -669,12 +830,14 @@ function show(i) {
 function step(d) {
   const last = game.moves.length - 1, i = Math.max(-1, Math.min(last, (game.view ?? last) + d));
   if (i === (game.view ?? last)) return;
+  stay();
   game.view = i === last ? null : i; game.sel = null; drag = null;
   // Si une explication est ouverte, elle suit le coup affiché.
   game.why = game.why && i >= 0 ? described(i) : null;
   render();
 }
 function why() {
+  stay();
   if (game.view !== null) { game.why = described(game.view); return render(); }
   // Mon dernier coup, et la réponse adverse si elle a déjà été jouée.
   const i = game.moves.findLastIndex(m => m.mine);
@@ -757,7 +920,7 @@ function setChecked(ids, on) {
 }
 function labels() {
   const L = t(); document.documentElement.lang = lang;
-  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", mExplore: "explore", lExploreSide: "exploreSide", exploreNote: "exploreNote", lArrows: "arrows", addTitle: "addTitle", lAddTo: "addTo", lAddName: "addName", lAddWhy: "addWhy", lCase: "case", lSkip: "skip", lSurprise: "surprise", lSide: "side", anyNote: "anyNote", hint: "hint", solution: "solution", whyBtn: "why", back: "back", replay: "replay", new: mode === "explore" ? "restart" : "new", gapClear: "clear" })) $(id).textContent = L[k];
+  for (const [id, k] of Object.entries({ mTarget: "target", mAny: "any", mExplore: "explore", lExploreSide: "exploreSide", exploreNote: "exploreNote", lArrows: "arrows", addTitle: "addTitle", lAddTo: "addTo", lAddName: "addName", lAddWhy: "addWhy", lCase: "case", lSkip: "skip", lSurprise: "surprise", lSide: "side", anyNote: "anyNote", hint: "hint", solution: "solution", whyBtn: "why", back: "back", replay: "replay", mReview: "review", lFromStart: "fromStart", lReviewChapter: "reviewChapter", lReviewCase: "reviewCase", reviewNote: "reviewNote", new: mode === "explore" ? "restart" : mode === "review" ? "nextLine" : "new", gapClear: "clear" })) $(id).textContent = L[k];
   for (const [key, id, name] of KEYS) {
     if (id === "prev" || id === "fwd") continue;
     $(id).append(el("kbd", { textContent: name?.[lang] || key.toUpperCase(), ariaHidden: "true" }));
@@ -767,10 +930,10 @@ function labels() {
   for (const o of [...$("side").options, ...$("exploreSide").options]) o.textContent = L[o.value];
   const s = $("surprise").value || String(store.get("surprise", 1));
   $("surprise").replaceChildren(...[0, 1, 2].map(i => new Option(L["s" + i], i))); $("surprise").value = s;
-  $("mTarget").setAttribute("aria-pressed", mode === "target"); $("mAny").setAttribute("aria-pressed", mode === "any"); $("mExplore").setAttribute("aria-pressed", mode === "explore");
-  $("targetOpts").hidden = mode !== "target"; $("anyOpts").hidden = mode !== "any"; $("exploreOpts").hidden = mode !== "explore";
+  $("mTarget").setAttribute("aria-pressed", mode === "target"); $("mAny").setAttribute("aria-pressed", mode === "any"); $("mExplore").setAttribute("aria-pressed", mode === "explore"); $("mReview").setAttribute("aria-pressed", mode === "review");
+  $("targetOpts").hidden = mode !== "target"; $("anyOpts").hidden = mode !== "any"; $("exploreOpts").hidden = mode !== "explore"; $("reviewOpts").hidden = mode !== "review";
   for (const b of $("langs").children) b.setAttribute("aria-pressed", b.value === lang);
-  fillCases(); drawChapters(); drawChoices();
+  fillCases(); drawChapters(); fillReview(); drawChoices();
 }
 for (const [v, name] of [["fr", "Français"], ["en", "English"], ["es", "Español"]])
   $("langs").append(el("button", { value: v, textContent: name, onclick: () => { lang = v; store.set("lang", v); labels(); render(); } }));
@@ -794,8 +957,19 @@ $("addSave").onclick = () => change("/ajouter", {
   name: $("addTo").value === "new" ? $("addName").value : DATA.chapters[$("addTo").value].name,
   color: addColor, moves: shownLine().map(m => m.uci), comment: $("addWhy").value,
 });
+$("reviewChapter").onchange = () => { store.set("reviewChapter", DATA.chapters[$("reviewChapter").value].name); fillReview(); newGame(); };
+$("fromStart").checked = store.get("fromStart", false);
+$("fromStart").onchange = () => { store.set("fromStart", $("fromStart").checked); newGame(); };
+$("reviewCase").onchange = () => { fillReview(); newGame(); };
+$("reviewReset").onclick = () => {
+  const b = $("reviewReset");
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = t().resetAsk; return; }
+  const { saved, g } = reviewState(), here = new Set(g.items);
+  for (const k of ["seen", "missed"]) saved[k] = saved[k].filter(i => !here.has(i));
+  store.set("review", progress); fillReview(); newGame();
+};
 const setMode = m => { mode = m; if (!checked.size) checked.add(0); store.set("mode", m); labels(); newGame(); };
-$("mTarget").onclick = () => setMode("target"); $("mAny").onclick = () => setMode("any"); $("mExplore").onclick = () => setMode("explore");
+$("mTarget").onclick = () => setMode("target"); $("mAny").onclick = () => setMode("any"); $("mReview").onclick = () => setMode("review"); $("mExplore").onclick = () => setMode("explore");
 $("case").onchange = $("skip").onchange = () => newGame();
 $("side").onchange = () => { store.set("side", $("side").value); newGame(); };
 $("surprise").onchange = () => { store.set("surprise", +$("surprise").value); newGame(); };
