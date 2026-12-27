@@ -727,9 +727,9 @@
     "en": "An in-between move that also threatens mate on f2.",
     "es": "Jugada intermedia que además amenaza mate en f2."
   },
-  "Coup préventif très utile : sans lui, h6, g5 et Fg4 peuvent enfermer la dame. Ensuite Tfe1, puis Ce2-d4-f5 vers le roi noir.": {
-    "en": "A very useful preventive move: without it, h6, g5 and Bg4 can trap the queen. Next come Rfe1, then Ne2-d4-f5 towards the black king.",
-    "es": "Jugada preventiva muy útil: sin ella, h6, g5 y Ag4 pueden encerrar la dama. Después Tfe1 y luego Ce2-d4-f5 hacia el rey negro."
+  "Coup préventif très utile : sans lui, h6, g5 et Fg4 peuvent enfermer la dame. Les plans ensuite : 1) Tfe1 pour prendre la colonne ouverte, puis l'autre tour au centre. 2) Ce2-d4, qui attaque le pion c6, puis Cf5 vers le roi noir. 3) c3 si besoin : contrôle d4 et donne au fou d3 une case de repli en c2 contre c5-c4. Le but est d'avoir cinq pièces braquées sur le roi noir : les deux fous, la dame, le cavalier en f5 et la tour e1. 4) Si les noirs jouent h6, regarde toujours le sacrifice Fxh6 : après gxh6, la dame et les autres pièces peuvent attaquer le roi. Il ne marche pas à chaque fois, mais il devient bien plus fort avec un cavalier en f5.": {
+    "en": "A very useful preventive move: without it, h6, g5 and Bg4 can trap the queen. The plans that follow: 1) Rfe1 to take the open file, then the other rook to the centre. 2) Ne2-d4, which attacks the c6 pawn, then Nf5 towards the black king. 3) c3 if needed: it controls d4 and gives the d3 bishop a retreat square on c2 against c5-c4. The aim is to have five pieces trained on the black king: both bishops, the queen, the knight on f5 and the e1 rook. 4) If Black plays h6, always look at the Bxh6 sacrifice: after gxh6, the queen and the other pieces can attack the king. It does not work every time, but it becomes much stronger with a knight on f5.",
+    "es": "Una jugada preventiva muy útil: sin ella, h6, g5 y Ag4 pueden encerrar la dama. Los planes siguientes: 1) Tfe1 para tomar la columna abierta y luego la otra torre al centro. 2) Ce2-d4, que ataca el peón de c6, y luego Cf5 hacia el rey negro. 3) c3 si hace falta: controla d4 y da al alfil de d3 una casilla de retirada en c2 contra c5-c4. El objetivo es tener cinco piezas apuntando al rey negro: los dos alfiles, la dama, el caballo en f5 y la torre de e1. 4) Si las negras juegan h6, mira siempre el sacrificio Axh6: después de gxh6, la dama y las demás piezas pueden atacar al rey. No funciona siempre, pero es mucho más fuerte con un caballo en f5."
   },
   "Coups rares": {
     "en": "Rare moves",
@@ -4142,10 +4142,6 @@
   "Reculer pour mieux sauter : ensuite b3, De2, f4, et le fou revient.": {
     "en": "One step back, two steps forward: next come b3, Qe2, f4, and the bishop returns.",
     "es": "Retroceder para tomar impulso: después b3, De2, f4, y el alfil vuelve."
-  },
-  "Regarde toujours si le sacrifice Fxh6 marche.": {
-    "en": "Always check whether the Bxh6 sacrifice works.",
-    "es": "Mira siempre si funciona el sacrificio Axh6."
   },
   "Relie les tours.": {
     "en": "Connects the rooks.",
