@@ -8,6 +8,8 @@ Format attendu des PGN :
 - plusieurs coups du joueur dans une même position = tous acceptés.
 repertoire/mes-ajouts.pgn est écrit par l'explorateur : chaque partie y complète l'ouverture de même nom
 (et de même couleur), ou en crée une nouvelle.
+repertoire/mes-commentaires.json contient les commentaires écrits dans l'explorateur :
+couleur du répertoire → position (EPD) → coup → texte.
 Le fichier repertoire/README.md (choix d'ouverture) est affiché sous l'échiquier.
 """
 import json
@@ -23,6 +25,7 @@ import chess.svg
 APP = Path(__file__).resolve().parent
 REPERTOIRE = Path(os.environ.get("CHESS_GYM_REPERTOIRE", APP.parent / "repertoire"))  # la variable sert aux essais
 OWN_FILE = "mes-ajouts.pgn"
+NOTES = REPERTOIRE / "mes-commentaires.json"
 LEGAL = {}  # coups légaux déjà calculés, pour reconstruire vite quand le serveur tourne
 BAD = {chess.pgn.NAG_MISTAKE, chess.pgn.NAG_BLUNDER, chess.pgn.NAG_DUBIOUS_MOVE}
 
@@ -110,6 +113,10 @@ def find_cases(game, color):
     return None
 
 
+def read_notes():
+    return json.loads(NOTES.read_text(encoding="utf-8")) if NOTES.exists() else {}
+
+
 def read_choices():
     """Découpe repertoire/README.md en blocs simples : titres, paragraphes, listes et tableaux."""
     path = REPERTOIRE / "README.md"
@@ -172,6 +179,14 @@ def build():
                 })
     if not chapters:
         sys.exit("Aucun répertoire trouvé dans repertoire/*.pgn")
+
+    for color, by_position in read_notes().items():
+        for epd, by_move in by_position.items():
+            for uci, note in by_move.items():
+                for i, info in positions.get(epd, {"book": {}})["book"].get(uci, {}).items():
+                    if chapters[i]["color"] == color:
+                        info["note"] = note
+                        texts.add(note)
 
     for i, chapter in enumerate(chapters):  # les réponses adverses ajoutées à l'embranchement sont des cas aussi
         if cases := chapter["cases"]:

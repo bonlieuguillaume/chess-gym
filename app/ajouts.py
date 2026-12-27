@@ -1,8 +1,10 @@
-"""Ajoute ou retire des lignes dans repertoire/mes-ajouts.pgn, le fichier rempli par l'explorateur.
+"""Enregistre ce que l'explorateur modifie : les lignes ajoutées (repertoire/mes-ajouts.pgn) et les
+commentaires sur n'importe quel coup (repertoire/mes-commentaires.json).
 
 Une partie par ouverture : [Event] reprend le nom d'une ouverture existante pour la compléter, ou en
 crée une nouvelle. Les autres fichiers du répertoire ne sont jamais modifiés.
 """
+import json
 import os
 import re
 
@@ -39,10 +41,14 @@ def save(games):
     if not games:
         FILE.unlink(missing_ok=True)
         return
-    # Écrit à côté puis remplace, pour ne jamais laisser un fichier à moitié écrit.
-    temp = FILE.with_suffix(".tmp")
-    temp.write_text("\n\n".join(str(g) for g in games) + "\n", encoding="utf-8")
-    os.replace(temp, FILE)
+    write(FILE, "\n\n".join(str(g) for g in games) + "\n")
+
+
+def write(path, text):
+    """Écrit à côté puis remplace, pour ne jamais laisser un fichier à moitié écrit."""
+    temp = path.with_suffix(".tmp")
+    temp.write_text(text, encoding="utf-8")
+    os.replace(temp, path)
 
 
 def color_of(game):
@@ -53,13 +59,14 @@ def add(name, color, moves, comment=""):
     name = re.sub(r'["\\]', "'", clean(name, 80))
     if not name or color not in ("w", "b") or not isinstance(moves, list) or not 0 < len(moves) <= 200:
         raise Refused("Ligne ou nom d'ouverture manquant.")
-    board, parsed = chess.Board(), []
+    board, parsed, before = chess.Board(), [], None
     for uci in moves:
         try:
             move = board.parse_uci(str(uci))
         except ValueError:
             raise Refused(f"Coup impossible : {uci}") from None
         parsed.append(move)
+        before = board.epd()
         board.push(move)
     if board.turn == (chess.WHITE if color == "w" else chess.BLACK):
         raise Refused("La ligne doit se terminer par un de tes coups.")
@@ -76,9 +83,51 @@ def add(name, color, moves, comment=""):
     node = game
     for move in parsed:
         node = node.variation(move) if node.has_variation(move) else node.add_variation(move)
-    if comment := clean(comment, 1000):
-        node.comments = [comment]
     save(games)
+    if clean(comment, 1000):
+        note(color, before, parsed[-1].uci(), comment)
+
+
+def matches(game, epd, uci):
+    """Les coups d'une partie joués dans cette position, sans descendre sous un coup trouvé."""
+    found, stack = [], [game]
+    while stack:
+        node = stack.pop()
+        if node.parent and node.move.uci() == uci and node.parent.board().epd() == epd:
+            found.append(node)
+        else:
+            stack.extend(node.variations)
+    return found
+
+
+def note(color, epd, uci, text):
+    """Écrit le commentaire d'un coup, ou l'efface si le texte est vide."""
+    board = chess.Board()
+    try:
+        board.set_epd(str(epd))
+        board.parse_uci(str(uci))
+    except ValueError:
+        raise Refused("Coup ou position invalide.") from None
+    if color not in ("w", "b"):
+        raise Refused("Couleur invalide.")
+    epd, text = board.epd(), clean(text, 1000)
+    notes = build.read_notes()
+    moves = notes.setdefault(color, {}).setdefault(epd, {})
+    moves[uci] = text
+    # Un commentaire vide n'est pas gardé, ni les positions et couleurs qui n'en ont plus.
+    notes = {c: kept for c, by in notes.items() if (kept := {e: k for e, m in by.items() if (k := {u: t for u, t in m.items() if t})})}
+    if notes:
+        write(build.NOTES, json.dumps(notes, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+    else:
+        build.NOTES.unlink(missing_ok=True)
+    # Les premiers ajouts gardaient leur commentaire dans le PGN : le nouveau le remplace.
+    games, changed = load(), False
+    for game in games:
+        for node in matches(game, epd, uci) if color_of(game) == color else []:
+            if node.comments:
+                node.comments, changed = [], True
+    if changed:
+        save(games)
 
 
 def remove(name, color, epd, uci):
@@ -88,14 +137,7 @@ def remove(name, color, epd, uci):
         if game.headers.get("Event") != name or color_of(game) != color:
             continue
         side = chess.WHITE if color == "w" else chess.BLACK
-        nodes, stack = [], [game]
-        while stack:
-            node = stack.pop()
-            if node.parent and node.move.uci() == uci and node.parent.board().epd() == epd:
-                nodes.append(node)
-            else:
-                stack.extend(node.variations)
-        for node in nodes:
+        for node in matches(game, epd, uci):
             found, parent = True, node.parent
             parent.remove_variation(node)
             # Une réponse adverse restée sans suite n'apprend rien : elle part aussi.

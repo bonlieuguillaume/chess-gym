@@ -5,6 +5,7 @@ Lancé par jouer.bat. La page est reconstruite à chaque ouverture ou rechargeme
 import json
 import sys
 import threading
+import time
 import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,6 +18,8 @@ import build
 
 PORT = 8765  # fixe : le navigateur range les réglages de la page par adresse
 LOCK = threading.Lock()
+# Change dès qu'un de ces programmes est mis à jour : relancer jouer.bat remplace alors l'ancien serveur.
+VERSION = max((build.APP / f).stat().st_mtime for f in ("serveur.py", "ajouts.py", "build.py"))
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -50,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(500, f"Répertoire illisible : {e}".encode(), "text/plain")
             self.reply(200, page, "text/html")
         elif url.path == "/ping":
-            self.reply(200, {"app": "chess-gym"})
+            self.reply(200, {"app": "chess-gym", "version": VERSION})
         elif url.path == "/coups":
             try:
                 board = chess.Board()
@@ -74,6 +77,10 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 if self.path == "/ajouter":
                     ajouts.add(q["name"], q["color"], q["moves"], q.get("comment"))
+                elif self.path == "/commenter":
+                    ajouts.note(q["color"], q["epd"], q["uci"], q.get("text"))
+                elif self.path == "/arreter":
+                    threading.Thread(target=self.server.shutdown).start()
                 elif self.path == "/retirer":
                     ajouts.remove(q["name"], q["color"], q["epd"], q["uci"])
                 else:
@@ -95,6 +102,24 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = False  # sous Windows, True laisserait deux serveurs sur le même port
 
 
+def replace_old(port):
+    """Le port est pris : None si c'est ce même serveur, sinon arrête l'ancienne version et la remplace."""
+    base = f"http://127.0.0.1:{port}"
+    with urllib.request.urlopen(base + "/ping", timeout=5) as r:
+        info = json.load(r)
+    if info["app"] != "chess-gym":
+        raise ValueError
+    if info["version"] == VERSION:
+        return None
+    urllib.request.urlopen(urllib.request.Request(base + "/arreter", b"{}", {"Content-Type": "application/json"}), timeout=5).close()
+    for _ in range(50):
+        try:
+            return Server(("127.0.0.1", port), Handler)
+        except OSError:
+            time.sleep(0.1)
+    raise TimeoutError
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     port = int(sys.argv[1]) if len(sys.argv) > 1 else PORT
@@ -104,18 +129,19 @@ def main():
         server = Server(("127.0.0.1", port), Handler)
     except OSError:
         try:
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/ping", timeout=5) as r:
-                assert json.load(r)["app"] == "chess-gym"
+            server = replace_old(port)
         except Exception:
-            input(f"Un autre programme utilise déjà l'adresse 127.0.0.1:{port}. Ferme-le, puis relance jouer.bat.")
+            input(f"L'adresse 127.0.0.1:{port} est déjà prise, sans doute par une ancienne fenêtre de chess-gym. Ferme-la, puis relance jouer.bat.")
             sys.exit(1)
-        webbrowser.open(address)  # déjà lancé : on rouvre seulement la page
-        return
+        if server is None:
+            webbrowser.open(address)  # déjà lancé : on rouvre seulement la page
+            return
     print("chess-gym est ouvert dans le navigateur.")
     print("Garde cette fenêtre ouverte pendant que tu joues, puis ferme-la.")
     if "--sans-ouvrir" not in sys.argv:
         webbrowser.open(address)
     server.serve_forever()
+    server.server_close()
 
 
 if __name__ == "__main__":
