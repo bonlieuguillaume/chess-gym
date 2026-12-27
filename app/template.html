@@ -56,10 +56,19 @@ kbd { font-family: inherit; font-size: .8rem; border: 1px solid currentColor; bo
 .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .modes button { padding: 8px 4px; font-size: .9rem; }
 .book { max-height: 60vh; overflow: auto; }
-.book > div + div { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
-.book button { font-weight: 600; min-width: 88px; }
-.book p { margin: 6px 0 0; } .book p button { min-width: 0; min-height: 32px; padding: 2px 10px; font-weight: 400; margin-right: 8px; } .book h2 { margin: 0; }
-.mynote { border-left: 3px solid var(--accent); padding-left: 10px; white-space: pre-line; } .book .bad { color: var(--bad); }
+.book h2 { margin: 0; }
+/* Un cadre par coup : le coup en bandeau, puis tout ce qui le concerne en dessous. */
+.move { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 12px; }
+.move .go { display: flex; justify-content: space-between; width: 100%; border: 0; border-radius: 0; background: var(--bg); font-size: 1.1rem; font-weight: 700; padding: 8px 12px; text-align: left; }
+.move .go:hover { background: var(--accent); color: var(--on-accent); }
+.about { padding: 4px 12px 12px; } .about + .about { border-top: 1px dashed var(--line); }
+.about p, #played p { margin: 8px 0 0; } .bad { color: var(--bad); }
+.about .role { color: var(--soft); font-size: .9rem; }
+.mynote { white-space: pre-line; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; } .acts > .editing { flex: 1 1 100%; }
+.acts button { min-height: 32px; padding: 2px 10px; font-size: .9rem; } .editing textarea { margin: 0 0 8px; } .editing button { margin-right: 8px; }
+#played { border: 2px solid var(--accent); } #played .about { padding: 0; } #played .about + .about { padding-top: 8px; margin-top: 12px; }
+#played h2 { display: flex; align-items: center; gap: 12px; } #played h2 b { background: var(--accent); color: var(--on-accent); border-radius: 6px; padding: 4px 12px; font-size: 1.1rem; }
 label.f { display: block; margin-top: 12px; font-size: .9rem; color: var(--soft); }
 label.f select { display: block; width: 100%; margin-top: 4px; color: var(--text); }
 label.c { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
@@ -111,6 +120,7 @@ header .row { flex-wrap: nowrap; } h1 { white-space: nowrap; }
     </section>
     <section class="panel" id="whyPanel" hidden aria-live="polite"><div id="why"></div></section>
     <p class="panel" id="error" role="alert" hidden></p>
+    <section class="panel" id="played" hidden></section>
     <section class="panel book" id="book" hidden></section>
     <section class="panel" id="add" hidden>
       <h2 id="addTitle"></h2><p id="addLine"></p>
@@ -169,7 +179,7 @@ const T = {
     exploreNote: "Joue les coups des deux camps, sur l'échiquier ou en cliquant dans la liste. Reviens en arrière avec ← pour essayer une autre branche.",
     toPlay: "À jouer", reply: "Réponse adverse", avoid: "Déconseillé", among: n => `${n} ouvertures`, turnW: "Aux blancs de jouer.", turnB: "Aux noirs de jouer.",
     end: "Ton répertoire s'arrête ici.", outside: "Hors de ton répertoire.", mate: "Échec et mat.", needServer: "Lance jouer.bat pour continuer à jouer et compléter ton répertoire.",
-    played: "Coup joué", note: "Ton commentaire", noteAdd: "Commenter", noteEdit: "Modifier le commentaire", noteSave: "Enregistrer", noteCancel: "Annuler",
+    played: "Coup joué", nextMoves: n => (n > 1 ? `Coups suivants (${n} possibles)` : "Coup suivant"), note: "Ton commentaire", noteAdd: "Commenter", noteEdit: "Modifier le commentaire", noteSave: "Enregistrer", noteCancel: "Annuler",
     oldServer: "chess-gym a été mis à jour. Ferme sa petite fenêtre réduite, puis relance jouer.bat.", arrows: "Montrer les flèches", addTitle: "Nouvelle ligne", addTo: "Ouverture à compléter", newOpening: "Nouvelle ouverture…", addName: "Nom de l'ouverture", myAdds: "Mes ajouts",
     addWhy: "Commentaire sur ce dernier coup (facultatif)", addW: "Ajouter à mon répertoire avec les blancs", addB: "Ajouter à mon répertoire avec les noirs",
     addMine: "Pour ajouter cette ligne, termine-la par un de tes coups.", addBad: m => `Cette ligne contient ${m}, déconseillé dans ton répertoire.`, addAll: "Tous tes coups de cette ligne seront acceptés à l'entraînement.",
@@ -190,7 +200,7 @@ const T = {
     exploreNote: "Play the moves for both sides, on the board or by clicking in the list. Go back with ← to try another branch.",
     toPlay: "Your move", reply: "Opponent's reply", avoid: "Not recommended", among: n => `${n} openings`, turnW: "White to move.", turnB: "Black to move.",
     end: "Your repertoire stops here.", outside: "Outside your repertoire.", mate: "Checkmate.", needServer: "Run jouer.bat to keep playing and complete your repertoire.",
-    played: "Move played", note: "Your comment", noteAdd: "Comment", noteEdit: "Edit the comment", noteSave: "Save", noteCancel: "Cancel",
+    played: "Move played", nextMoves: n => (n > 1 ? `Next moves (${n} possible)` : "Next move"), note: "Your comment", noteAdd: "Comment", noteEdit: "Edit the comment", noteSave: "Save", noteCancel: "Cancel",
     oldServer: "chess-gym has been updated. Close its small minimised window, then run jouer.bat again.", arrows: "Show the arrows", addTitle: "New line", addTo: "Opening to complete", newOpening: "New opening…", addName: "Name of the opening", myAdds: "My additions",
     addWhy: "Comment on this last move (optional)", addW: "Add to my White repertoire", addB: "Add to my Black repertoire",
     addMine: "To add this line, finish it with one of your moves.", addBad: m => `This line contains ${m}, which your repertoire does not recommend.`, addAll: "All your moves in this line will be accepted in training.",
@@ -211,7 +221,7 @@ const T = {
     exploreNote: "Haz las jugadas de los dos bandos, en el tablero o con un clic en la lista. Retrocede con ← para probar otra rama.",
     toPlay: "Tu jugada", reply: "Respuesta del rival", avoid: "No recomendable", among: n => `${n} aperturas`, turnW: "Juegan las blancas.", turnB: "Juegan las negras.",
     end: "Tu repertorio termina aquí.", outside: "Fuera de tu repertorio.", mate: "Jaque mate.", needServer: "Ejecuta jouer.bat para seguir jugando y completar tu repertorio.",
-    played: "Jugada hecha", note: "Tu comentario", noteAdd: "Comentar", noteEdit: "Editar el comentario", noteSave: "Guardar", noteCancel: "Cancelar",
+    played: "Jugada hecha", nextMoves: n => (n > 1 ? `Jugadas siguientes (${n} posibles)` : "Jugada siguiente"), note: "Tu comentario", noteAdd: "Comentar", noteEdit: "Editar el comentario", noteSave: "Guardar", noteCancel: "Cancelar",
     oldServer: "chess-gym se ha actualizado. Cierra su pequeña ventana minimizada y vuelve a ejecutar jouer.bat.", arrows: "Mostrar las flechas", addTitle: "Nueva línea", addTo: "Apertura a completar", newOpening: "Nueva apertura…", addName: "Nombre de la apertura", myAdds: "Mis añadidos",
     addWhy: "Comentario sobre esta última jugada (opcional)", addW: "Añadir a mi repertorio con blancas", addB: "Añadir a mi repertorio con negras",
     addMine: "Para añadir esta línea, termínala con una de tus jugadas.", addBad: m => `Esta línea contiene ${m}, no recomendable en tu repertorio.`, addAll: "Todas tus jugadas de esta línea se aceptarán en el entrenamiento.",
@@ -484,33 +494,37 @@ function drawExplorer(moves) {
   const L = t(), n = number((game.view ?? game.moves.length - 1) + 1);
   // Le coup qu'on vient de jouer reste affiché en tête, pour le relire ou le commenter.
   const last = mode === "explore" ? shownLine().at(-1) : null, played = last && exploreMoves(last.from).find(m => m.uci === last.uci);
-  $("book").hidden = !moves.length && !played;
+  $("played").hidden = !played;
+  $("played").replaceChildren(...(played ? [el("h2", {}, L.played, el("b", { textContent: numbered(number(shownLine().length - 1), last.white, last.san) })), ...describe(played, last.from)] : []));
+  $("book").hidden = !moves.length;
   $("book").scrollTop = 0;
-  $("book").replaceChildren(
-    ...(played ? [el("div", {}, el("h2", { textContent: `${L.played} : ${numbered(number(shownLine().length - 1), last.white, last.san)}` }), ...describe(played, last.from))] : []),
-    ...moves.map(m => el("div", {},
-      el("button", { textContent: numbered(n, white(game.epd), DATA.positions[game.epd].legal[m.uci][0]), onclick: () => explore(m.uci) }),
-      ...describe(m, game.epd))));
+  $("book").replaceChildren(el("h2", { textContent: L.nextMoves(moves.length) }), ...moves.map(m => el("div", { className: "move" },
+    el("button", { className: "go", onclick: () => explore(m.uci) }, numbered(n, white(game.epd), DATA.positions[game.epd].legal[m.uci][0]), el("span", { textContent: "→", ariaHidden: "true" })),
+    ...describe(m, game.epd))));
 }
 // Rôle, explication, commentaire et boutons d'un coup du répertoire joué dans la position « epd ».
 function describe(m, epd) {
   const L = t();
-  return m.roles.flatMap(({ color, infos, role }) => {
+  return m.roles.map(({ color, infos, role }) => {
       const info = infos.find(i => i.text) || infos[0];
       const where = infos.length > 3 ? L.among(infos.length) : infos.map(i => DATA.chapters[i.chapter].name).join(", ");
       const who = $("exploreSide").value === "a" ? `${color === "w" ? L.withW : L.withB} : ${L[role].toLowerCase()}` : L[role];
       const own = infos.filter(i => i.own), s = DATA.positions[epd].legal[m.uci][0];
-      return [el("p", {}, el("strong", { textContent: who, className: role === "avoid" ? "bad" : "" }), ` (${where})`), ...(info.text || info.note ? explanation(info) : []), ...(SERVER ? [noteEditor(info, color, epd, m.uci)] : []),
-        ...own.map(i => el("p", {}, `${L.own}${own.length > 1 ? ` (${DATA.chapters[i.chapter].name})` : ""} `, ...(SERVER ? [el("button", { textContent: L.drop,
-          onclick: () => confirm(L.dropAsk(san(s))) && change("/retirer", { name: DATA.chapters[i.chapter].name, color, epd, uci: m.uci }) })] : [])))];
+      const drop = own.map(i => el("button", { textContent: `${L.drop} ${san(s)}${own.length > 1 ? ` (${DATA.chapters[i.chapter].name})` : ""}`,
+        onclick: () => confirm(L.dropAsk(san(s))) && change("/retirer", { name: DATA.chapters[i.chapter].name, color, epd, uci: m.uci }) }));
+      return el("div", { className: "about" },
+        el("p", { className: "role" }, el("strong", { textContent: who, className: role === "avoid" ? "bad" : "" }), ` · ${where}${own.length ? ` · ${L.own.toLowerCase()}` : ""}`),
+        ...(info.text || info.note ? explanation(info) : []),
+        ...(SERVER ? [el("div", { className: "acts" }, noteEditor(info, color, epd, m.uci, san(s)), ...drop)] : []));
   });
 }
 // Bouton qui ouvre sur place la zone de texte du commentaire ; un texte vide l'efface.
-function noteEditor(info, color, epd, uci) {
-  const L = t(), old = info.note || (info.own ? info.text : ""), box = el("p");
-  const closed = () => box.replaceChildren(el("button", { textContent: old ? L.noteEdit : L.noteAdd, onclick: open }));
+function noteEditor(info, color, epd, uci, name) {
+  const L = t(), old = info.note || (info.own ? info.text : ""), box = el("div");
+  const closed = () => { box.className = ""; box.replaceChildren(el("button", { textContent: old ? L.noteEdit : `${L.noteAdd} ${name}`, onclick: open })); };
   const open = () => {
-    const area = el("textarea", { rows: 3, maxLength: 1000, value: old, ariaLabel: L.noteAdd });
+    const area = el("textarea", { rows: 3, maxLength: 1000, value: old, ariaLabel: `${L.noteAdd} ${name}`, placeholder: `${L.noteAdd} ${name}` });
+    box.className = "editing";
     box.replaceChildren(area, el("button", { textContent: L.noteSave, onclick: () => (area.value.trim() === old ? closed() : change("/commenter", { color, epd, uci, text: area.value })) }),
       el("button", { textContent: L.noteCancel, onclick: closed }));
     area.focus();
